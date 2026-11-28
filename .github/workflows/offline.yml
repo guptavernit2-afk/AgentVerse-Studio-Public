@@ -42,7 +42,13 @@ jobs:
           $exe = if ($IsWindows) { "gitleaks.exe" } else { "gitleaks" }
           "STUDIO_GITLEAKS=$(Join-Path $scanner $exe)" >> $env:GITHUB_ENV
       - name: Run mandatory offline checks
-        run: node scripts/verify.mjs 8d-offline
+        run: |
+          if ($IsWindows) {
+            # Use the runner's full temp path for disposable Git repositories.
+            $env:TEMP = $env:RUNNER_TEMP
+            $env:TMP = $env:RUNNER_TEMP
+          }
+          node scripts/verify.mjs 8d-offline
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
