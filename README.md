@@ -4,7 +4,7 @@ AgentVerse Studio is a local coding workbench for one developer. Bring a small b
 
 [Try a finished app](#run-a-finished-app) · [Start the workbench](#start-the-workbench) · [Follow a build](#plan-build-and-review-a-form) · [See the architecture](#architecture) · [Read the verification results](#verification)
 
-**Trying it from GitHub?** Download the [Shelf Finder ZIP](https://raw.githubusercontent.com/guptavernit2-afk/AgentVerse-Studio-Public/local-preview-1/examples/shelf-finder.zip), extract it, and run `node server.mjs` from that folder with Node **26.13.1**. Then open [Shelf Finder on your computer](http://127.0.0.1:3000). The example needs no API key, model download or dependency installation.
+**Trying it from GitHub?** [Open the current release](https://github.com/guptavernit2-afk/AgentVerse-Studio-Public/releases/tag/local-preview-2) for the workbench and both example apps. Download the [Shelf Finder ZIP](https://raw.githubusercontent.com/guptavernit2-afk/AgentVerse-Studio-Public/local-preview-2/examples/shelf-finder.zip), extract it, and run `node server.mjs` from that folder with Node **26.13.1**. Then open [Shelf Finder on your computer](http://127.0.0.1:3000). The example needs no API key, model download or dependency installation.
 
 ![Harbor District with the Shelf Finder build status, interactive map and agent roster](docs/phases/evidence/ui-review/harbor.png)
 
@@ -57,10 +57,10 @@ Shelf Finder stores its records in `form.sqlite` in the directory you run it fro
 
 ### Open Harbor District
 
-To get the reviewed GitHub version, clone the `local-preview-1` tag. If you already have this version, start in the directory containing this README and `package.json`.
+To get the reviewed GitHub version, clone the `local-preview-2` tag. If you already have this version, start in the directory containing this README and `package.json`.
 
 ~~~powershell
-git clone --branch local-preview-1 --depth 1 https://github.com/guptavernit2-afk/AgentVerse-Studio-Public.git
+git clone --branch local-preview-2 --depth 1 https://github.com/guptavernit2-afk/AgentVerse-Studio-Public.git
 cd AgentVerse-Studio-Public
 ~~~
 
