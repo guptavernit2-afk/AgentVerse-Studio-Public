@@ -28,9 +28,11 @@ import {
 } from "./workspace.ts";
 import type { IdeaPlan } from "./idea-plan.ts";
 import {
+	addInputValidation,
 	repairInstruction,
 	repairedModule,
 	repairSchema,
+	validationRepairAction,
 } from "./form-repair.ts";
 
 export const formProfile = {
@@ -111,7 +113,10 @@ function workerSource(
 	raw: string,
 	form: FormPlan,
 	structuredRepair: boolean,
+	validation?: { action: string; prior: string },
 ) {
+	if (validation)
+		return addInputValidation(form, validation.action, raw, validation.prior);
 	if (structuredRepair) return repairedModule(form, raw);
 	if (file !== backend) return generatedSource(raw);
 	const wrapped = functionSource(signature, raw);
@@ -158,17 +163,22 @@ async function worker(
 	feedback: string,
 	signal: AbortSignal,
 	useBodyRepair = false,
+	validationAction?: string,
 ) {
 	const role = file === backend ? "backend" : "frontend";
 	const structuredRepair = file === backend && !!feedback && !useBodyRepair;
-	const system = structuredRepair
-		? repairInstruction
-		: file === backend
-			? "You are the backend engineer. Write the BODY of a JavaScript function as an array of source lines. Its parameters action, values and store already exist. Do not write an outer declaration, import, export or wrapper. Return a primitive string."
-			: "You are the local frontend engineer. Return only a complete HTML document.";
-	const prior = existsSync(join(repo, file))
-		? readFileSync(join(repo, file), "utf8")
-		: "";
+	const system = validationAction
+		? "Repair input validation for the specified button. All valid calculations already pass. Choose finite number for finite numeric inputs, or positive whole number for positive integer counts. Use the approved invalid-input message. The retained calculation handles valid inputs."
+		: structuredRepair
+			? repairInstruction
+			: file === backend
+				? "You are the backend engineer. Write the BODY of a JavaScript function as an array of source lines. Its parameters action, values and store already exist. Do not write an outer declaration, import, export or wrapper. Return a primitive string."
+				: "You are the local frontend engineer. Return only a complete HTML document.";
+	const prior = validationAction
+		? snapshot(repo, git(repo, "rev-parse", "HEAD").trim(), file)
+		: existsSync(join(repo, file))
+			? readFileSync(join(repo, file), "utf8")
+			: "";
 	mkdirSync(dir);
 	let diagnosis = "";
 	let reviewer = null;
@@ -202,9 +212,14 @@ async function worker(
 		structuredRepair &&
 			"Approved inputs and exact results: " + JSON.stringify(form.steps),
 		structuredRepair &&
+			!validationAction &&
 			"In expression use " +
 				form.fields.map((field, i) => "abcd"[i] + " for " + field).join(", ") +
-				". Output an expression such as a+b with no statements.",
+				". Write the expression for the approved calculation.",
+		validationAction &&
+			"Only repair validation for button " +
+				JSON.stringify(validationAction) +
+				".",
 		"Input mapping: " +
 			form.fields.map((label, i) => "values[" + i + "] is " + label).join(", "),
 		!structuredRepair && directions[file],
@@ -219,6 +234,7 @@ async function worker(
 		feedback && "Verifier feedback: " + feedback,
 		diagnosis && "Local reviewer's diagnosis:\n" + diagnosis,
 		feedback &&
+			!validationAction &&
 			"Produce a corrected replacement addressing each reported failure.",
 	]
 		.filter(Boolean)
@@ -230,7 +246,7 @@ async function worker(
 		dir,
 		signal,
 		structuredRepair
-			? repairSchema(form)
+			? repairSchema(form, validationAction)
 			: file === backend
 				? functionBodySchema
 				: undefined,
@@ -239,7 +255,13 @@ async function worker(
 	writeFileSync(join(dir, "response.txt"), out.raw);
 	let source: string;
 	try {
-		source = workerSource(file, out.raw, form, structuredRepair);
+		source = workerSource(
+			file,
+			out.raw,
+			form,
+			structuredRepair,
+			validationAction ? { action: validationAction, prior } : undefined,
+		);
 	} catch (err) {
 		throw new InvalidFormSubmission(
 			file +
@@ -258,6 +280,7 @@ async function worker(
 	const receipt = {
 		role,
 		structuredRepair,
+		validationAction,
 		reviewer,
 		file,
 		runtime: out.runtime,
@@ -395,13 +418,14 @@ function proveFiles(root: string, repo: string, r: Report, form: FormPlan) {
 	for (const [file, source] of assets(form))
 		if (snapshot(repo, r.sha, file) !== source)
 			throw Error("Runtime scaffold differs from the checked source");
-	for (const file of [frontend, backend]) {
-		const sourceHash = sha256(snapshot(repo, r.sha, file));
+	function proveWorkerFile(file: string, revision: string): string {
+		const sourceHash = sha256(snapshot(repo, revision, file));
 		const turn = r.turns.findLast(
 			(t) =>
 				t.receipt.file === file &&
 				t.receipt.sourceHash === sourceHash &&
-				git(repo, "merge-base", t.receipt.sha, r.sha).trim() === t.receipt.sha,
+				git(repo, "merge-base", t.receipt.sha, revision).trim() ===
+					t.receipt.sha,
 		);
 		if (!turn || !/^turn-\d+$/.test(turn.folder))
 			throw Error("Missing local worker receipt");
@@ -415,8 +439,23 @@ function proveFiles(root: string, repo: string, r: Report, form: FormPlan) {
 					reviewer.responseHash)
 		)
 			throw Error("Local reviewer evidence changed");
-		const bytes = readFileSync(join(root, turn.folder, "response.txt"), "utf8"),
-			source = workerSource(file, bytes, form, !!turn.receipt.structuredRepair);
+		const bytes = readFileSync(join(root, turn.folder, "response.txt"), "utf8");
+		const action = turn.receipt.validationAction;
+		const source = workerSource(
+			file,
+			bytes,
+			form,
+			!!turn.receipt.structuredRepair,
+			action
+				? {
+						action,
+						prior: proveWorkerFile(
+							file,
+							git(repo, "rev-parse", turn.receipt.sha + "^").trim(),
+						),
+					}
+				: undefined,
+		);
 		if (
 			turn.receipt.model !== weightsHash ||
 			sha256(bytes) !== turn.receipt.responseHash ||
@@ -424,10 +463,12 @@ function proveFiles(root: string, repo: string, r: Report, form: FormPlan) {
 			sha256(readFileSync(join(root, turn.folder, "prompt.txt"))) !==
 				turn.receipt.promptHash ||
 			snapshot(repo, turn.receipt.sha, file) !== source ||
-			snapshot(repo, r.sha, file) !== source
+			sha256(source) !== sourceHash
 		)
 			throw Error("Candidate differs from the local worker response");
+		return source;
 	}
+	for (const file of [frontend, backend]) proveWorkerFile(file, r.sha);
 }
 export function readFormReview(state: string, id: string, digest: string) {
 	const db = new DatabaseSync(join(state, "ideas.sqlite"), { readOnly: true });
@@ -607,6 +648,9 @@ export async function buildForm(
 						feedback,
 						signal,
 						useBodyRepair,
+						file === backend && best && !useBodyRepair
+							? validationRepairAction(form, best.checks.backend)
+							: undefined,
 					);
 					turns.push({ folder, receipt });
 				} catch (err) {

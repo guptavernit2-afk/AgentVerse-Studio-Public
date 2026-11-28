@@ -14,6 +14,11 @@ import { openIdea } from "../src/idea-store.ts";
 import { parseForm } from "../src/form-plan.ts";
 import { exampleConstraints } from "../src/form-constraints.ts";
 import { compareFormChecks } from "../src/form-retention.ts";
+import {
+	addInputValidation,
+	repairSchema,
+	validationRepairAction,
+} from "../src/form-repair.ts";
 import { freshStamp, inspectProjectRepository } from "../src/workspace.ts";
 const form = {
 	title: "Reverser",
@@ -26,6 +31,64 @@ const form = {
 		{ action: "Reverse", values: ["xyz"], expected: "zyx" },
 	],
 };
+test("MOCK an invalid-input repair preserves the retained calculation and other buttons", () => {
+	const steps = [
+		["5", "15"],
+		["3", "9"],
+		["2.5", "Invalid"],
+		["0", "Invalid"],
+	].map(([input, expected]) => ({
+		action: "Triple",
+		values: [input],
+		expected,
+	}));
+	const plan = {
+		...form,
+		actions: ["Triple", "Reverse"],
+		steps: [...steps, ...form.steps],
+	};
+	const checks = plan.steps.map((step, i) => ({
+		step: i + 1,
+		passed: i !== 2,
+		detail: step.expected,
+	}));
+	assert.equal(validationRepairAction(plan, checks), "Triple");
+	assert.equal(validationRepairAction(plan, checks.slice(1)), undefined);
+	assert.equal(
+		validationRepairAction(
+			plan,
+			checks.map((c) => ({ ...c, passed: c.passed && c.step !== 1 })),
+		),
+		undefined,
+	);
+	assert.equal(
+		validationRepairAction(
+			plan,
+			checks.map((c) => ({ ...c, passed: c.passed && c.step !== 5 })),
+		),
+		undefined,
+	);
+	assert.equal(
+		validationRepairAction({ ...plan, persistent: true }, checks),
+		undefined,
+	);
+	const schema = JSON.parse(repairSchema(plan, "Triple"));
+	assert.deepEqual(schema.required, ["fields", "invalid"]);
+	const head = "export function operate(action, values, store) {";
+	const body =
+		'\n  if (action === "Triple") return String(3 * parseInt(values[0], 10));\n  return values[0].split("").reverse().join("");\n}\n';
+	const raw = JSON.stringify({
+		fields: { Input: "positive whole number" },
+		invalid: "Invalid",
+	});
+	const src = addInputValidation(plan, "Triple", raw, head + body);
+	assert.ok(src.startsWith(head + '\n  if (action === "Triple") {'));
+	assert.match(src, /!Number\.isSafeInteger\(a\)/);
+	assert.ok(src.endsWith(body));
+	assert.throws(() =>
+		addInputValidation(plan, "Triple", raw, "invalid module"),
+	);
+});
 test("MOCK repairs retain the passing cases in each lane and reject ties, lost cases and failed startup", () => {
 	const obs = (steps) =>
 		steps.map((step) => ({ step, passed: true, detail: "ok" }));
