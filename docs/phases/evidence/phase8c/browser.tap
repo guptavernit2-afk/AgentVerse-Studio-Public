@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: open | Empty Journal Test
+ok 1 - open | Empty Journal Test
+  ---
+  duration_ms: 1006.2076
+  type: 'test'
+  ...
+# Subtest: record | Record 10 mm on January 1st, 2023
+ok 2 - record | Record 10 mm on January 1st, 2023
+  ---
+  duration_ms: 1593.1949
+  type: 'test'
+  ...
+# Subtest: sum | Rain Journal Total Calculation
+ok 3 - sum | Rain Journal Total Calculation
+  ---
+  duration_ms: 1929.526
+  type: 'test'
+  ...
+# Subtest: reject | Record Negative Measurement
+ok 4 - reject | Record Negative Measurement
+  ---
+  duration_ms: 618.2694
+  type: 'test'
+  ...
+# Subtest: window | Test Vector 1
+ok 5 - window | Test Vector 1
+  ---
+  duration_ms: 2611.3703
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8323.2645

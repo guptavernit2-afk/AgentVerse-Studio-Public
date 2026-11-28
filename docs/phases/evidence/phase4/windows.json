@@ -1,0 +1,253 @@
+{
+  "result": "PASS",
+  "gate": "4",
+  "platformCommit": "40c0746d6176886d4a501aad7cedc27ce7e4d7d6",
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "node": "v26.13.1"
+  },
+  "startedUtc": "2026-11-27T14:59:33.958Z",
+  "steps": [
+    {
+      "name": "Gate 0A",
+      "argv": [
+        "node",
+        "scripts/verify.mjs",
+        "0A"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "Protected suite tamper control",
+      "argv": [
+        "node",
+        "scripts/check-gate-failure.mjs"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "Phase 1 offline regressions",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/phase1.test.ts"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - enrollment refuses dirty trees, unsafe paths, protected test files and overlapping roots",
+        "ok 2 - junction or symlink to the original cannot enroll or escape into a worker",
+        "ok 3 - out-of-scope proposals and a worker with modified checks cannot produce a commit",
+        "ok 4 - SQLite rejects duplicate dispatch, forged transitions, invalid JSON and sequence gaps",
+        "ok 5 - reopening a crashed supervisor records uncertainty once and never redispatches",
+        "ok 6 - process timeout kills and reaps the actual child",
+        "ok 7 - another CLI process cancels an active child; late completion cannot create a candidate",
+        "ok 8 - one bounded repair, durable diff review, unchanged original, artifact tamper detection",
+        "ok 9 - a green baseline and exhausted attempt budget both stop the run"
+      ]
+    },
+    {
+      "name": "Docker MOCK and cancellation",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/phase1-docker.test.ts"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - MOCK patch passes the repository test and an independent Docker invocation at the exact SHA",
+        "ok 2 - an active native test has the isolation profile; cancellation removes its container"
+      ]
+    },
+    {
+      "name": "Replay exact real-model candidate",
+      "argv": [
+        "node",
+        "scripts/attest-phase1.ts",
+        "<private-state>",
+        "<id>"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "Phase 2 planner and scheduler controls",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/phase2.test.ts"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - malformed proposals, unknown roles/checks, altered criteria, unsafe fields, missing dependencies and cycles fail closed",
+        "ok 2 - planner gets at most one validation correction and preserves invalid observations",
+        "ok 3 - enrollment freezes check examples from Git and rejects escaped or dirty source",
+        "ok 4 - approval binds requirement, criterion and scope revision; stale workers cannot complete a revised task",
+        "ok 5 - two independent processes overlap under the shared cap; duplicate dispatch and premature integration cannot acquire leases",
+        "ok 6 - competing start requests for the same task reserve one attempt across connections",
+        "ok 7 - failed, cancelled and exhausted tasks cannot be redispatched or promoted by narration",
+        "ok 8 - crashed lease owner is quarantined after restart with no repeat dispatch",
+        "ok 9 - a LOCAL_QWEN lease rejects MOCK integration and unverified candidate claims"
+      ]
+    },
+    {
+      "name": "Replay local planner and two independent coding candidates",
+      "argv": [
+        "node",
+        "scripts/attest-phase2.ts",
+        "<private-state>",
+        "<id>",
+        "<private-state>",
+        "<id>"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "Phase 3 Git and contract controls",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/phase3.test.ts"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - two independent candidate commits integrate in a private branch with exact parents and no target changes",
+        "ok 2 - same-line conflict leaves unmerged index entries and the integration branch at the safe base",
+        "ok 3 - protected file edits are rejected even when reverted before the candidate tip",
+        "ok 4 - stale original and unexpected private branch HEAD both fence promotion",
+        "ok 5 - contract versions require exact approval; dispatch locks the interface and missing handoffs block merge",
+        "ok 6 - unregistered export, invalid stage count, unauthorized fields and corrupted registry bytes are rejected"
+      ]
+    },
+    {
+      "name": "Phase 3 merged failure and crash controls",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/phase3-docker.test.ts"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - green component suites cannot promote a failing merged feature check",
+        "ok 2 - process death after Git publication and before SQLite commit reconciles exactly once"
+      ]
+    },
+    {
+      "name": "Independent replay of both merged local-model trees",
+      "argv": [
+        "node",
+        "scripts/attest-phase3.ts",
+        "<private-state>"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "Phase 4 repair and manual evidence controls",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/phase4-docker.test.ts"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - MOCK: independently failing exact criterion opens one fenced repair; new SHA passes protected definition",
+        "ok 2 - MOCK: owner observation is specific to a manual criterion, exact artifact and SHA"
+      ]
+    },
+    {
+      "name": "Proof registry, review boundary and invariants",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/phase4.test.ts"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - Registry property: for each bounded pipeline length exactly one result per stage is required",
+        "ok 2 - Protected definitions reject command injection, criteria substitution and model-supplied pass flags",
+        "ok 3 - Guardian output admits only a bounded finding and verdict; a reviewer cannot submit patches, proofs or identity",
+        "ok 4 - Frozen owner rule is idempotent and stale plans cannot register checks or read a current proof"
+      ]
+    },
+    {
+      "name": "Exact-criterion proof, missing-proof denial and independent local Guardian",
+      "argv": [
+        "node",
+        "scripts/attest-phase4.ts",
+        "<private-state>"
+      ],
+      "exit": 0
+    }
+  ],
+  "live": {
+    "id": "3f8a9f70-8585-4d48-9488-8e4a608262f4",
+    "base": "6d5b1c94ddab6b3d027f1db4be4596ad2cb92158",
+    "candidate": "33f37b61020d6c781030d8a9c37ec77a3b9eeaa8",
+    "patchSha256": "dde760d41771fda6294b9a78902089f50f631ff9d9c383b9a64e9c4f0cce02df"
+  },
+  "phase2Mission": "e5568a68-2acd-42db-ba2e-0ce1fc8f4d90",
+  "integrated": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+  "finishedUtc": "2026-11-27T15:06:35.248Z"
+}

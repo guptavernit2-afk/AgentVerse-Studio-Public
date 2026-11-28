@@ -1,0 +1,103 @@
+# Local workbench inventory
+
+The Windows offline store reported 95 package entries from `pnpm licenses list --json` using the lockfile and prepared store. These are installed package metadata declarations. Preserve upstream license notices when redistributing assets. The exported lending and subtitle projects use Node built-ins and include the source files that were present in the enrolled Git tree.
+
+The workbench bundles Space Grotesk and IBM Plex Mono from the listed font packages. The town, characters and tool-lending starter use repository-authored artwork, markup and styles. The CPU runner, model weights, scanner, Node distribution, Docker engine and browser are separately installed tools. The release archive does not redistribute those binaries. See the [local runtime record](../adr/0004-local-engineering.md) for pinned model and runner identities.
+
+| Package and version | Declared license |
+| --- | --- |
+| @biomejs/biome@2.3.10 | MIT OR Apache-2.0 |
+| @biomejs/cli-win32-x64@2.3.10 | MIT OR Apache-2.0 |
+| @esbuild/win32-x64@0.25.12 | MIT |
+| @fontsource-variable/space-grotesk@5.3.0 | OFL-1.1 |
+| @fontsource/ibm-plex-mono@5.3.0 | OFL-1.1 |
+| @pixi/accessibility@7.4.3 | MIT |
+| @pixi/app@7.4.3 | MIT |
+| @pixi/assets@7.4.3 | MIT |
+| @pixi/canvas-display@7.4.3 | MIT |
+| @pixi/canvas-extract@7.4.3 | MIT |
+| @pixi/canvas-graphics@7.4.3 | MIT |
+| @pixi/canvas-mesh@7.4.3 | MIT |
+| @pixi/canvas-particle-container@7.4.3 | MIT |
+| @pixi/canvas-prepare@7.4.3 | MIT |
+| @pixi/canvas-renderer@7.4.3 | MIT |
+| @pixi/canvas-sprite-tiling@7.4.3 | MIT |
+| @pixi/canvas-sprite@7.4.3 | MIT |
+| @pixi/canvas-text@7.4.3 | MIT |
+| @pixi/color@7.4.3 | MIT |
+| @pixi/colord@2.9.6 | MIT |
+| @pixi/compressed-textures@7.4.3 | MIT |
+| @pixi/constants@7.4.3 | MIT |
+| @pixi/core@7.4.3 | MIT |
+| @pixi/display@7.4.3 | MIT |
+| @pixi/events@7.4.3 | MIT |
+| @pixi/extensions@7.4.3 | MIT |
+| @pixi/extract@7.4.3 | MIT |
+| @pixi/filter-alpha@7.4.3 | MIT |
+| @pixi/filter-blur@7.4.3 | MIT |
+| @pixi/filter-color-matrix@7.4.3 | MIT |
+| @pixi/filter-displacement@7.4.3 | MIT |
+| @pixi/filter-fxaa@7.4.3 | MIT |
+| @pixi/filter-noise@7.4.3 | MIT |
+| @pixi/graphics@7.4.3 | MIT |
+| @pixi/math@7.4.3 | MIT |
+| @pixi/mesh-extras@7.4.3 | MIT |
+| @pixi/mesh@7.4.3 | MIT |
+| @pixi/mixin-cache-as-bitmap@7.4.3 | MIT |
+| @pixi/mixin-get-child-by-name@7.4.3 | MIT |
+| @pixi/mixin-get-global-position@7.4.3 | MIT |
+| @pixi/particle-container@7.4.3 | MIT |
+| @pixi/prepare@7.4.3 | MIT |
+| @pixi/runner@7.4.3 | MIT |
+| @pixi/settings@7.4.3 | MIT |
+| @pixi/sprite-animated@7.4.3 | MIT |
+| @pixi/sprite-tiling@7.4.3 | MIT |
+| @pixi/sprite@7.4.3 | MIT |
+| @pixi/spritesheet@7.4.3 | MIT |
+| @pixi/text-bitmap@7.4.3 | MIT |
+| @pixi/text-html@7.4.3 | MIT |
+| @pixi/text@7.4.3 | MIT |
+| @pixi/ticker@7.4.3 | MIT |
+| @pixi/utils@7.4.3 | MIT |
+| @types/css-font-loading-module@0.0.12 | MIT |
+| @types/earcut@2.1.4 | MIT |
+| @types/node@26.0.0 | MIT |
+| @types/react-dom@19.3.0 | MIT |
+| @types/react@19.3.3 | MIT |
+| @types/ws@8.18.2 | MIT |
+| call-bind-apply-helpers@1.0.2 | MIT |
+| call-bound@1.0.4 | MIT |
+| csstype@3.2.4 | MIT |
+| dunder-proto@1.0.1 | MIT |
+| earcut@2.2.4 | ISC |
+| es-define-property@1.0.1 | MIT |
+| es-errors@1.3.0 | MIT |
+| es-object-atoms@1.1.2 | MIT |
+| esbuild@0.25.12 | MIT |
+| eventemitter3@4.0.7 | MIT |
+| function-bind@1.1.2 | MIT |
+| get-intrinsic@1.3.0 | MIT |
+| get-proto@1.0.1 | MIT |
+| gopd@1.2.0 | MIT |
+| has-symbols@1.1.0 | MIT |
+| hasown@2.0.4 | MIT |
+| ismobilejs@1.1.1 | MIT |
+| lucide-react@0.545.0 | ISC |
+| math-intrinsics@1.1.0 | MIT |
+| object-inspect@1.14.0 | MIT |
+| pixi.js-legacy@7.4.3 | MIT |
+| pixi.js@7.4.3 | MIT |
+| playwright-core@1.58.2 | Apache-2.0 |
+| punycode@1.4.1 | MIT |
+| qs@6.17.1 | BSD-3-Clause |
+| react-dom@19.3.1 | MIT |
+| react@19.3.1 | MIT |
+| scheduler@0.28.0 | MIT |
+| side-channel-list@1.0.1 | MIT |
+| side-channel-map@1.0.1 | MIT |
+| side-channel-weakmap@1.0.2 | MIT |
+| side-channel@1.1.1 | MIT |
+| typescript@5.9.3 | Apache-2.0 |
+| undici-types@8.3.0 | MIT |
+| url@0.11.4 | MIT |
+| ws@8.23.0 | MIT |

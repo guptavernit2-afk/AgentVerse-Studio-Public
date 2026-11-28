@@ -1,0 +1,12 @@
+diff --git a/cue.mjs b/cue.mjs
+index e5e3944..c450b1f 100644
+--- a/cue.mjs
++++ b/cue.mjs
+@@ -2,6 +2,6 @@
+ // Cues are {start, end, text} with integer milliseconds. Start is inclusive and end is exclusive.
+ export function activeCues(cues, ms) {
+ 	return cues
+-		.filter((cue) => ms >= cue.start && ms <= cue.end)
++		.filter((cue) => ms >= cue.start && ms < cue.end) // Adjusted to exclude the end time
+ 		.map((cue) => cue.text);
+ }

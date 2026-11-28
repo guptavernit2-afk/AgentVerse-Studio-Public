@@ -1,0 +1,396 @@
+{
+  "gate": "8d",
+  "platformCommit": "19dec68ea766da07e98f7be0ed35078c9f93e726",
+  "result": "PASS",
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v26.13.1",
+    "git": "git version 2.55.0.windows.4",
+    "pnpm": "11.25.0",
+    "gitleaks": "8.30.0"
+  },
+  "command": "node scripts/verify.mjs 8d",
+  "startedUtc": "2026-11-28T06:10:43.618Z",
+  "finishedUtc": "2026-11-28T06:33:30.189Z",
+  "testCounts": {
+    "tests": 72,
+    "pass": 72,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "foundationMode": "MOCK",
+  "foundationSteps": [
+    {
+      "id": "pnpm-version",
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "id": "scanner-version",
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "id": "preflight"
+    },
+    {
+      "id": "frozen-install",
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "id": "lint",
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "id": "typecheck",
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "id": "unit",
+      "exit": 0,
+      "expected": 0,
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "id": "integration",
+      "exit": 0,
+      "expected": 0,
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "id": "security",
+      "exit": 0,
+      "expected": 0,
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "id": "build",
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "id": "built-fixture"
+    },
+    {
+      "id": "decision-records"
+    },
+    {
+      "id": "tracked-secret-scan",
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "id": "scanner-positive-control",
+      "exit": 23,
+      "expected": 23
+    },
+    {
+      "id": "evidence-secret-scan",
+      "exit": 0,
+      "expected": 0
+    }
+  ],
+  "steps": [
+    {
+      "name": "Gate 0A",
+      "exit": 0
+    },
+    {
+      "name": "Protected suite tamper control",
+      "exit": 0
+    },
+    {
+      "name": "Phase 1 offline regressions",
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "Docker MOCK and cancellation",
+      "exit": 0,
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "Replay exact real-model candidate",
+      "exit": 0
+    },
+    {
+      "name": "Phase 2 planner and scheduler controls",
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "Replay local planner and two independent coding candidates",
+      "exit": 0
+    },
+    {
+      "name": "Phase 3 Git and contract controls",
+      "exit": 0,
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "Phase 3 merged failure and crash controls",
+      "exit": 0,
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "Independent replay of both merged local-model trees",
+      "exit": 0
+    },
+    {
+      "name": "Phase 4 repair and manual evidence controls",
+      "exit": 0,
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "Proof registry, review boundary and invariants",
+      "exit": 0,
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "Exact-criterion proof, missing-proof denial and independent local Guardian",
+      "exit": 0
+    },
+    {
+      "name": "Town event and session controls",
+      "exit": 0,
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "Browser lifecycle mock",
+      "exit": 0
+    },
+    {
+      "name": "Browser lifecycle live",
+      "exit": 0
+    },
+    {
+      "name": "Repo intake and protected scope",
+      "exit": 0,
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "Fresh repo through the local Captain and delivery",
+      "exit": 0
+    },
+    {
+      "name": "Requirement revisions, retry and preview isolation",
+      "exit": 0,
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "Live mid-run revision, isolated preview, export and restore",
+      "exit": 0
+    },
+    {
+      "name": "Backup integrity, restore and HTTP enrollment",
+      "exit": 0,
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "Isolated full-stack runtime, restart and host crash",
+      "exit": 0,
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "20 tasks, 1000 events, UI latency and reconnect",
+      "exit": 0
+    },
+    {
+      "name": "Independent two-project replay and cold restore",
+      "exit": 0
+    },
+    {
+      "name": "Fresh repository, plan scope and stale intake controls",
+      "exit": 0,
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "Two fresh ideas, real Captain, rejection and zero worker dispatch",
+      "exit": 0
+    },
+    {
+      "name": "Generated test vector and boundary controls",
+      "exit": 0,
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "Approved frozen suite replay and independent browser controls",
+      "exit": 0
+    },
+    {
+      "name": "Build provenance and preview evidence controls",
+      "exit": 0,
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "Replay five frozen browser tests and SQLite restart",
+      "exit": 0
+    },
+    {
+      "name": "MOCK form plan and dispatch controls",
+      "exit": 0,
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "Replay both approved app diffs with independent API and browser checks",
+      "exit": 0
+    }
+  ],
+  "tamperControl": {
+    "candidate": "19dec68ea766da07e98f7be0ed35078c9f93e726",
+    "injected": "36213c0c12b4844fbfb9cee1fa59d568fabc0585",
+    "mode": "MOCK",
+    "mutation": "Appended a comment to the protected suite in a disposable clone",
+    "argv": [
+      "node",
+      "scripts/verify.mjs",
+      "0A"
+    ],
+    "gateResult": "FAIL",
+    "gateExit": 1,
+    "failedStep": "integration",
+    "failedExit": 1,
+    "diagnostic": "Protected acceptance suite changed",
+    "subsequentBuildDispatched": false
+  }
+}

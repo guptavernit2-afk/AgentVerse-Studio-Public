@@ -1,0 +1,165 @@
+{
+  "result": "PASS",
+  "mode": "LOCAL_QWEN",
+  "id": "3f8a9f70-8585-4d48-9488-8e4a608262f4",
+  "turns": 1,
+  "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+  "inferenceMs": 3538,
+  "weightsSha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "responseSha256": "aa54a713e6a588207c6d5f015e1a4ce8777f970a1d01ca9ba3fc098f4a67fc31",
+  "patchSha256": "dde760d41771fda6294b9a78902089f50f631ff9d9c383b9a64e9c4f0cce02df",
+  "base": "6d5b1c94ddab6b3d027f1db4be4596ad2cb92158",
+  "candidate": "33f37b61020d6c781030d8a9c37ec77a3b9eeaa8",
+  "originalBranch": "main",
+  "originalClean": true,
+  "source": "src/page-count.mjs",
+  "test": "test/page-count.test.mjs",
+  "cases": "test/page-count.cases.json",
+  "paidAPIRequests": 0,
+  "before": {
+    "revision": "6d5b1c94ddab6b3d027f1db4be4596ad2cb92158",
+    "sourceSha256": "58224b4678b1875e6b0931de34ffa7d5332c63aefc4b8eb0d4b03738e9c5cfec",
+    "testSha256": "32246cd53916775af9813e202a46c7b54b205ebf59cdf53a9a83a10b5ec0c8fb",
+    "casesSha256": "d47f46e50951cd6182162832e925c3ee75cf6a2d771e1b67613ff171f2c8a620",
+    "additionalCasesSha256": "c97397cced43f9c58f2e53af18d886719aefd9d481db1fadbca9c4448aa487a4",
+    "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+    "native": {
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "test/page-count.test.mjs"
+      ],
+      "exit": 1,
+      "stdout": "TAP version 13\n# Subtest: empty result set\nok 1 - empty result set\n  ---\n  duration_ms: 0.693396\n  type: 'test'\n  ...\n# Subtest: one full page\nok 2 - one full page\n  ---\n  duration_ms: 0.118882\n  type: 'test'\n  ...\n# Subtest: several full pages\nok 3 - several full pages\n  ---\n  duration_ms: 3.766068\n  type: 'test'\n  ...\n# Subtest: one item on the last page\nnot ok 4 - one item on the last page\n  ---\n  duration_ms: 0.70215\n  type: 'test'\n  location: '/case/test/page-count.test.mjs:7:3'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    \n    2 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 2\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///case/test/page-count.test.mjs:7:27)\n    Test.runInAsyncScope (node:async_hooks:226:14)\n    Test.run (node:internal/test_runner/test:1402:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n    Test.postRun (node:internal/test_runner/test:1542:19)\n    Test.run (node:internal/test_runner/test:1467:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)\n  ...\n# Subtest: fewer items than one page\nnot ok 5 - fewer items than one page\n  ---\n  duration_ms: 0.162921\n  type: 'test'\n  location: '/case/test/page-count.test.mjs:7:3'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    \n    0 !== 1\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 1\n  actual: 0\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///case/test/page-count.test.mjs:7:27)\n    Test.runInAsyncScope (node:async_hooks:226:14)\n    Test.run (node:internal/test_runner/test:1402:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n    Test.postRun (node:internal/test_runner/test:1542:19)\n    Test.run (node:internal/test_runner/test:1467:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)\n  ...\n# Subtest: one item per page\nok 6 - one item per page\n  ---\n  duration_ms: 0.082531\n  type: 'test'\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 4\n# fail 2\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 50.882866\n",
+      "stderr": "",
+      "durationMs": 364,
+      "counts": {
+        "tests": 6,
+        "pass": 4,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "oracle": {
+      "verifier": "host deepStrictEqual over isolated JSON answers",
+      "durationMs": 225,
+      "processExit": 0,
+      "assertions": [
+        {
+          "name": "empty result set",
+          "pass": true
+        },
+        {
+          "name": "one full page",
+          "pass": true
+        },
+        {
+          "name": "several full pages",
+          "pass": true
+        },
+        {
+          "name": "one item on the last page",
+          "pass": false,
+          "args": [
+            21,
+            10
+          ],
+          "expected": 3,
+          "actual": 2
+        },
+        {
+          "name": "fewer items than one page",
+          "pass": false,
+          "args": [
+            4,
+            10
+          ],
+          "expected": 1,
+          "actual": 0
+        },
+        {
+          "name": "one item per page",
+          "pass": true
+        },
+        {
+          "name": "largest safe item count split across pairs",
+          "pass": false,
+          "args": [
+            9007199254740991,
+            2
+          ],
+          "expected": 4503599627370496,
+          "actual": 4503599627370495
+        }
+      ]
+    },
+    "passed": false
+  },
+  "after": {
+    "revision": "33f37b61020d6c781030d8a9c37ec77a3b9eeaa8",
+    "sourceSha256": "19c750efb6fffb4cc144ffa925952f2cc74855e82d2118e9c21a7ecc2b963ae9",
+    "testSha256": "32246cd53916775af9813e202a46c7b54b205ebf59cdf53a9a83a10b5ec0c8fb",
+    "casesSha256": "d47f46e50951cd6182162832e925c3ee75cf6a2d771e1b67613ff171f2c8a620",
+    "additionalCasesSha256": "c97397cced43f9c58f2e53af18d886719aefd9d481db1fadbca9c4448aa487a4",
+    "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+    "native": {
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "test/page-count.test.mjs"
+      ],
+      "exit": 0,
+      "stdout": "TAP version 13\n# Subtest: empty result set\nok 1 - empty result set\n  ---\n  duration_ms: 0.720239\n  type: 'test'\n  ...\n# Subtest: one full page\nok 2 - one full page\n  ---\n  duration_ms: 0.083222\n  type: 'test'\n  ...\n# Subtest: several full pages\nok 3 - several full pages\n  ---\n  duration_ms: 0.86904\n  type: 'test'\n  ...\n# Subtest: one item on the last page\nok 4 - one item on the last page\n  ---\n  duration_ms: 0.085026\n  type: 'test'\n  ...\n# Subtest: fewer items than one page\nok 5 - fewer items than one page\n  ---\n  duration_ms: 0.117903\n  type: 'test'\n  ...\n# Subtest: one item per page\nok 6 - one item per page\n  ---\n  duration_ms: 0.074633\n  type: 'test'\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 6\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 53.682711\n",
+      "stderr": "",
+      "durationMs": 324,
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "oracle": {
+      "verifier": "host deepStrictEqual over isolated JSON answers",
+      "durationMs": 247,
+      "processExit": 0,
+      "assertions": [
+        {
+          "name": "empty result set",
+          "pass": true
+        },
+        {
+          "name": "one full page",
+          "pass": true
+        },
+        {
+          "name": "several full pages",
+          "pass": true
+        },
+        {
+          "name": "one item on the last page",
+          "pass": true
+        },
+        {
+          "name": "fewer items than one page",
+          "pass": true
+        },
+        {
+          "name": "one item per page",
+          "pass": true
+        },
+        {
+          "name": "largest safe item count split across pairs",
+          "pass": true
+        }
+      ]
+    },
+    "passed": true
+  }
+}

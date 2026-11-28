@@ -1,0 +1,26 @@
+{
+	"export": "wireStatus",
+	"cases": [
+		{
+			"name": "open DTO",
+			"args": ["OUT"],
+			"expected": {
+				"status": "open"
+			}
+		},
+		{
+			"name": "return DTO",
+			"args": ["BACK"],
+			"expected": {
+				"status": "returned"
+			}
+		},
+		{
+			"name": "late DTO",
+			"args": ["LATE"],
+			"expected": {
+				"status": "overdue"
+			}
+		}
+	]
+}

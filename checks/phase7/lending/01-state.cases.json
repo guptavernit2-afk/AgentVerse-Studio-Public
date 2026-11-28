@@ -1,0 +1,38 @@
+{
+	"export": "loanState",
+	"cases": [
+		{
+			"name": "open",
+			"args": [
+				{
+					"due": "2026-01-15",
+					"today": "2026-01-15",
+					"returned": false
+				}
+			],
+			"expected": "OUT"
+		},
+		{
+			"name": "past due",
+			"args": [
+				{
+					"due": "2026-01-14",
+					"today": "2026-01-15",
+					"returned": false
+				}
+			],
+			"expected": "LATE"
+		},
+		{
+			"name": "returned",
+			"args": [
+				{
+					"due": "2026-01-13",
+					"today": "2026-01-15",
+					"returned": true
+				}
+			],
+			"expected": "BACK"
+		}
+	]
+}

@@ -1,0 +1,6 @@
+{
+  "export": "pageCount",
+  "cases": [
+    { "name": "largest safe item count split across pairs", "args": [9007199254740991, 2], "expected": 4503599627370496 }
+  ]
+}

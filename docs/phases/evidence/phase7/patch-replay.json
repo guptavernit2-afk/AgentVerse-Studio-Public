@@ -1,0 +1,20 @@
+[
+  {
+    "key": "subtitle",
+    "baseline": "2f5ff824831572c134f37c1e71a9d68f89962958",
+    "candidate": "3306b6e78db4410bc7ced5a916551b0a5c2a5373",
+    "patchSha256": "434a1835969b343fc25f6ff6c6cc620fbcac539af7c5fc3864f24e30f841dbbc",
+    "result": "PASS",
+    "tree": "3d72602c74c17040983210b9b982a4ccbbdf492c",
+    "comparedFiles": 3
+  },
+  {
+    "key": "lending",
+    "baseline": "8007a40fbf79c20f5811117af9aa987a0c8a10ea",
+    "candidate": "4efd994bd507e7d988ac20f6b27819e979a6288b",
+    "patchSha256": "5cfdced9c32d06b1f1a85b9a5c347ed3c34061ac32ffbcf28ac3224feec26849",
+    "result": "PASS",
+    "tree": "a476b9e1c4a6cf458cb067531c1f4715aaa93556",
+    "comparedFiles": 14
+  }
+]

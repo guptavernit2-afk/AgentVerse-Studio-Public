@@ -1,0 +1,55 @@
+[
+  {
+    "key": "shelf-finder",
+    "digest": "b986960145d9841c6bd614c21ee0af6e34b365b34cb101596e70ca4da649ef45",
+    "sha": "e71bbbe2ce8ec5f48e2083e4bc9c7b9781169527",
+    "staleCandidate": 409,
+    "stalePlan": 409,
+    "exportStatus": 200,
+    "files": [
+      "AGENTVERSE-DELIVERY.json",
+      "AGENTVERSE-README.txt",
+      "client/form.css",
+      "client/form.js",
+      "client/index.html",
+      "server.mjs",
+      "server/operation.mjs"
+    ],
+    "archiveSha256": "375bd58a364f3ee81fb1a4325c5abc0ad259518bb14886846ac85c3fe6f7726b",
+    "bytes": 4283,
+    "gitBlobsMatched": 5
+  },
+  {
+    "key": "seed-trays",
+    "digest": "04f997b6556855651c7e55c11852a4e3b1a28926e338391850118e9accbd1501",
+    "sha": "d7f64920c9c6b899eba3bc2a50cdae79b6a76dbd",
+    "staleCandidate": 409,
+    "stalePlan": 409,
+    "exportStatus": 200,
+    "files": [
+      "AGENTVERSE-DELIVERY.json",
+      "AGENTVERSE-README.txt",
+      "client/form.css",
+      "client/form.js",
+      "client/index.html",
+      "server.mjs",
+      "server/operation.mjs"
+    ],
+    "archiveSha256": "355ddaaa4c6ec67fe32c82c7cdb2bf2d5c372af93683b48acddf7173e08866c0",
+    "bytes": 4298,
+    "gitBlobsMatched": 5,
+    "changedEvidence": 409
+  },
+  {
+    "key": "cue-clock",
+    "digest": "f6687b4ee944ad96968992da38a9ac81206248ba57f0900c76b7d5133049f5df",
+    "sha": "22932e3e8a35a2add29d81073fed42a01269dc06",
+    "partialExport": 409
+  },
+  {
+    "key": "ticket-desk",
+    "digest": "736408a1c805709569f24d5fb80ad3cc8d997bc63b887f09a685acd9f88f3513",
+    "sha": "9df02d5337cbe3dfa9f1f1059fc7c96c21fea081",
+    "partialExport": 409
+  }
+]

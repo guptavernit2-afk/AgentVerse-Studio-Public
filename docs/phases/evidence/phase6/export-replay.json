@@ -1,0 +1,27 @@
+{
+  "result": "PASS",
+  "candidate": "b85d89bb6715f40e47a4fd3c3bcaed5de8620a75",
+  "archiveSha256": "c63df5c7644b7c7ceb6223a68be40f2092161b2d4f914a3788124ff285edcab2",
+  "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+  "network": "none",
+  "readonly": true,
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "net-weight.test.mjs",
+    "weight-label.test.mjs"
+  ],
+  "tests": 6,
+  "passed": 6,
+  "failed": 0,
+  "cases": [
+    "ok 1 - loaded crate",
+    "ok 2 - empty crate",
+    "ok 3 - tare exceeds gross",
+    "ok 4 - loaded display",
+    "ok 5 - zero display",
+    "ok 6 - small display"
+  ],
+  "archiveSecretScanExit": 0
+}

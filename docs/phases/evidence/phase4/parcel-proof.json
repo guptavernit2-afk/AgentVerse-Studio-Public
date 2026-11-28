@@ -1,0 +1,309 @@
+{
+  "result": "PASS",
+  "missing": {
+    "mission": "3247917f-db2c-4955-96de-63830f61cb45",
+    "revision": 1,
+    "plan": "dc6f42a8e2c2d3ac038062f0a53d114b617fa823efa2249c8c849672ff2b0432",
+    "contract": "a18a16450d76fa9c2c7b3dae93124f2e8e5d869cd1735b4d71b102612d6a861d",
+    "base": "86d7556ba777349250ba0343a7a555cdc5613651",
+    "sha": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+    "runner": "6edba77833568c23823fa1767095ad0cd03224b8c141a2d395150fc4c01c4eeb",
+    "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+    "binding": "59fe7280e217220b065653c3ffaa025a9845ac0fd2d979dc6c65726b7b31538d",
+    "artifact": "852acbadb02ad2a78804074d80e44dbc2e5f6c4fc2a1bd4ecd24cd50b6a5b47a",
+    "verifiedAt": "2026-11-27T15:05:08.047Z",
+    "guardian": null,
+    "criteria": [
+      {
+        "id": "badge",
+        "requirement": "Update the badge to display 'empty' when there are no remaining slots and 'available' when there are slots available.",
+        "criterion": "Given parcelBadge(0), expect \"empty\".",
+        "role": "frontend",
+        "workerRun": "e6683317-f024-4575-ba3f-54d9122611b4",
+        "workerCommit": "b008f056a78b2549f32265fe5b1225ca24dbce8f",
+        "commit": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+        "check": {
+          "example": {
+            "name": "empty",
+            "args": [
+              0
+            ],
+            "expected": "empty"
+          },
+          "test": "badge.test.mjs",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "badge.test.mjs"
+          ],
+          "exit": 0,
+          "durationMs": 360,
+          "testHash": "2f318b8620f63fe96131871f12fba19b62d6a832c8e4fefd595ece6dec5b6652",
+          "suiteHash": "0fe88f9399824c073fe9c208cf12116401b3adb967c896f8e8f7ab9123a8bea4",
+          "result": {
+            "name": "empty",
+            "pass": true
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "reserve",
+        "requirement": "Implement the logic to reserve a locker slot and update the badge accordingly.",
+        "criterion": "Given remainingSlots(8, 3), expect 5.",
+        "role": "backend",
+        "workerRun": "9984e009-d9e0-4f34-a49e-797af1bf8b1d",
+        "workerCommit": "72549421923319cd219709d1a61bd6f98a653a0f",
+        "commit": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+        "check": {
+          "example": {
+            "name": "partial",
+            "args": [
+              8,
+              3
+            ],
+            "expected": 5
+          },
+          "test": "reserve.test.mjs",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "reserve.test.mjs"
+          ],
+          "exit": 0,
+          "durationMs": 368,
+          "testHash": "354d268b42217cd4bef9aaf74c0df4227602e29c602fea98d41f550cd72ff06f",
+          "suiteHash": "ffc0d06c1798bb0eb748ae19ee5812c530d4d3005ffe4d48a418cb8914fe97eb",
+          "result": {
+            "name": "partial",
+            "pass": true
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "handoff",
+        "requirement": "Verify that the combined customer experience after both changes is as expected.",
+        "criterion": "Given a capacity of 5 with 5 reserved, expect zero remaining slots and an empty badge.",
+        "role": "integration",
+        "workerRun": null,
+        "workerCommit": null,
+        "commit": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+        "check": {
+          "pipeline": "a18a16450d76fa9c2c7b3dae93124f2e8e5d869cd1735b4d71b102612d6a861d",
+          "example": null,
+          "exit": 0,
+          "observation": null
+        },
+        "status": "MISSING"
+      }
+    ],
+    "covered": 2,
+    "required": 3,
+    "eligible": false,
+    "repair": null
+  },
+  "reviewed": {
+    "mission": "3247917f-db2c-4955-96de-63830f61cb45",
+    "revision": 1,
+    "plan": "dc6f42a8e2c2d3ac038062f0a53d114b617fa823efa2249c8c849672ff2b0432",
+    "contract": "a18a16450d76fa9c2c7b3dae93124f2e8e5d869cd1735b4d71b102612d6a861d",
+    "base": "86d7556ba777349250ba0343a7a555cdc5613651",
+    "sha": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+    "runner": "6edba77833568c23823fa1767095ad0cd03224b8c141a2d395150fc4c01c4eeb",
+    "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+    "binding": "d170bedb49f65d16df2558313d188ac52e6c9cc43c7d192eabac17fe89570d4e",
+    "artifact": "7eaf7944f6e12cd2014a6113e65f8f2517ded61f782f498bf82181becb5c0dde",
+    "verifiedAt": "2026-11-27T15:05:38.399Z",
+    "guardian": {
+      "role": "guardian",
+      "identity": "ba650353-b420-4641-86ba-b527086ab8dc",
+      "verdict": "accept",
+      "finding": "The code satisfies all the criteria provided.",
+      "artifact": "7eaf7944f6e12cd2014a6113e65f8f2517ded61f782f498bf82181becb5c0dde",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "67f7028829481984f8fe4b3509e6eaa49fb7194eee1c6cf7c6a90935c62865a5",
+      "responseHash": "4e34f4a523992e8a85e7ffe5f8e27692a2f4db54b1b94e43c899af4fa0afa9fe"
+    },
+    "criteria": [
+      {
+        "id": "badge",
+        "requirement": "Update the badge to display 'empty' when there are no remaining slots and 'available' when there are slots available.",
+        "criterion": "Given parcelBadge(0), expect \"empty\".",
+        "role": "frontend",
+        "workerRun": "e6683317-f024-4575-ba3f-54d9122611b4",
+        "workerCommit": "b008f056a78b2549f32265fe5b1225ca24dbce8f",
+        "commit": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+        "check": {
+          "example": {
+            "name": "empty",
+            "args": [
+              0
+            ],
+            "expected": "empty"
+          },
+          "test": "badge.test.mjs",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "badge.test.mjs"
+          ],
+          "exit": 0,
+          "durationMs": 411,
+          "testHash": "2f318b8620f63fe96131871f12fba19b62d6a832c8e4fefd595ece6dec5b6652",
+          "suiteHash": "0fe88f9399824c073fe9c208cf12116401b3adb967c896f8e8f7ab9123a8bea4",
+          "result": {
+            "name": "empty",
+            "pass": true
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "reserve",
+        "requirement": "Implement the logic to reserve a locker slot and update the badge accordingly.",
+        "criterion": "Given remainingSlots(8, 3), expect 5.",
+        "role": "backend",
+        "workerRun": "9984e009-d9e0-4f34-a49e-797af1bf8b1d",
+        "workerCommit": "72549421923319cd219709d1a61bd6f98a653a0f",
+        "commit": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+        "check": {
+          "example": {
+            "name": "partial",
+            "args": [
+              8,
+              3
+            ],
+            "expected": 5
+          },
+          "test": "reserve.test.mjs",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "reserve.test.mjs"
+          ],
+          "exit": 0,
+          "durationMs": 354,
+          "testHash": "354d268b42217cd4bef9aaf74c0df4227602e29c602fea98d41f550cd72ff06f",
+          "suiteHash": "ffc0d06c1798bb0eb748ae19ee5812c530d4d3005ffe4d48a418cb8914fe97eb",
+          "result": {
+            "name": "partial",
+            "pass": true
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "handoff",
+        "requirement": "Verify that the combined customer experience after both changes is as expected.",
+        "criterion": "Given a capacity of 5 with 5 reserved, expect zero remaining slots and an empty badge.",
+        "role": "integration",
+        "workerRun": null,
+        "workerCommit": null,
+        "commit": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+        "check": {
+          "pipeline": "a18a16450d76fa9c2c7b3dae93124f2e8e5d869cd1735b4d71b102612d6a861d",
+          "example": {
+            "name": "Phase 4 approved criterion",
+            "args": [
+              5,
+              5
+            ],
+            "expected": [
+              0,
+              "empty"
+            ],
+            "actual": [
+              0,
+              "empty"
+            ],
+            "passed": true
+          },
+          "exit": 0,
+          "observation": null
+        },
+        "status": "PASS"
+      }
+    ],
+    "covered": 3,
+    "required": 3,
+    "eligible": true,
+    "repair": null
+  },
+  "final": {
+    "commit": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+    "artifact": "1f6515bca6dc69d2e2aa46d9cc1f0d08ead87b79d20daf9e0d1d34594a94aef6",
+    "passed": true,
+    "cases": [
+      {
+        "name": "partially reserved",
+        "args": [
+          8,
+          3
+        ],
+        "expected": [
+          5,
+          "available"
+        ],
+        "actual": [
+          5,
+          "available"
+        ],
+        "passed": true
+      },
+      {
+        "name": "sold out",
+        "args": [
+          8,
+          8
+        ],
+        "expected": [
+          0,
+          "empty"
+        ],
+        "actual": [
+          0,
+          "empty"
+        ],
+        "passed": true
+      },
+      {
+        "name": "overbooked",
+        "args": [
+          3,
+          5
+        ],
+        "expected": [
+          0,
+          "empty"
+        ],
+        "actual": [
+          0,
+          "empty"
+        ],
+        "passed": true
+      },
+      {
+        "name": "Phase 4 approved criterion",
+        "args": [
+          5,
+          5
+        ],
+        "expected": [
+          0,
+          "empty"
+        ],
+        "actual": [
+          0,
+          "empty"
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "stateId": "studio-proof-sjTIfx"
+}

@@ -1,0 +1,111 @@
+{
+  "frozenUtc": "2026-11-27T17:46:24.264Z",
+  "platform": "671bcb9d6b9b34c5bd7c09cb281603764332a0ea",
+  "oracle": "e09e74a55ed274c427fff1e39703f8e24fca58c96d847a649fcc3844254a1e31",
+  "brief": {
+    "subtitle": "Repair the backend activeCues(cues, ms) lookup. Return the text of every cue active at that millisecond, in original source order. Include the start, exclude the end. Preserve overlaps and empty results.",
+    "lending": "Finish the lending desk starter. Backend loanState(row) returns BACK for returned loans, LATE for due before today, otherwise OUT. Connector wireStatus translates these codes into the HTTP status DTO. Frontend loanView(dto) provides a text label and overdue flag for the browser. Keep the SQLite checkout, duplicate check and returns API working."
+  },
+  "change": {
+    "instruction": "Implement loanView(dto). Return {text:'Overdue',overdue:true} for status overdue, {text:'Returned',overdue:false} for returned and {text:'On loan',overdue:false} for open. The Overdue only filter uses this flag.",
+    "args": [
+      {
+        "due": "2026-01-11",
+        "today": "2026-01-15",
+        "returned": false
+      }
+    ],
+    "expected": [
+      "LATE",
+      {
+        "status": "overdue"
+      },
+      {
+        "text": "Overdue",
+        "overdue": true
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": {
+      "base": "2f5ff824831572c134f37c1e71a9d68f89962958",
+      "tree": "635859942b871e8b7ebd5250f72ff471d28440ff",
+      "files": [
+        {
+          "file": "cue.cases.json",
+          "sha256": "88f9ef1042d75c98d494efe00f7dce2ee9d29a1063498d02fcad0042bb37412a"
+        },
+        {
+          "file": "cue.mjs",
+          "sha256": "7307f61c87f3a817297eca0af3c269e82b09a385220c35672fe6d3210adb9b63"
+        },
+        {
+          "file": "cue.test.mjs",
+          "sha256": "9e911dde113db2a6fe6ae6f79cba126788111c1b22ee64ac7b166ec444d6bbc7"
+        }
+      ]
+    },
+    "lending": {
+      "base": "8007a40fbf79c20f5811117af9aa987a0c8a10ea",
+      "tree": "65eb060912106561ee89cead5db81abd4be3c761",
+      "files": [
+        {
+          "file": "01-state.cases.json",
+          "sha256": "5f3ef77671acb7d29c4f345a2b43fc34cdde6da1e6ac1797c88e0793c3a3f050"
+        },
+        {
+          "file": "01-state.mjs",
+          "sha256": "faa4cd0fa59c9759dc718bf2dae4645b8912035f4a4280c61482f1dd4ae80246"
+        },
+        {
+          "file": "01-state.test.mjs",
+          "sha256": "43408ff962433c318be36e388417ab6b26c3c3b5b147e6f37ac64399945ebf84"
+        },
+        {
+          "file": "02-wire.cases.json",
+          "sha256": "911eb1421cd54da57a841392f0a4ead5900b6ae5a1842a030db928fe062e290c"
+        },
+        {
+          "file": "02-wire.mjs",
+          "sha256": "5fe81efb39ab0b0044025bff47d353d6cb6f08eaa0d607ffdbaac809375b73e2"
+        },
+        {
+          "file": "02-wire.test.mjs",
+          "sha256": "bd623865ae0c8e65d9045a5438108cbba1dddc06c59f701d565663b27ad32517"
+        },
+        {
+          "file": "03-view.cases.json",
+          "sha256": "9710286565706b922a171c9142a6fb8a4191fee095bbeb48a2b452c0105ed81e"
+        },
+        {
+          "file": "03-view.mjs",
+          "sha256": "345de02ba621ef53f0089dd1d5f1d052a2dc87df7bad5b57174df33151fb8700"
+        },
+        {
+          "file": "03-view.test.mjs",
+          "sha256": "4df1bc53d6f5d4a3bc9f09b0f483e3a2413b7c3a9a38a0442b34f0241813cad9"
+        },
+        {
+          "file": "desk.css",
+          "sha256": "521a1216378b2adb4108b8f6c00d876c962e86f2aaae347644b29a8a106c0a41"
+        },
+        {
+          "file": "desk.js",
+          "sha256": "56d68fb1f17e0bfa7347efc5111a4f721189f85086ce7fc3a98ba0727083b893"
+        },
+        {
+          "file": "index.html",
+          "sha256": "b24d6de9a489850126c756c26dc9296c56c76302bddd7cfa9b6a98bad8493dfd"
+        },
+        {
+          "file": "server.mjs",
+          "sha256": "48324d33e11b15b6e87751b560004fa1acf93b3f1e151925fc750d7922eee426"
+        },
+        {
+          "file": "studio-app.json",
+          "sha256": "fca8a7abd4b834425929a8abb63e0aae48292fe793918cb339f37f4a66bf60a1"
+        }
+      ]
+    }
+  }
+}

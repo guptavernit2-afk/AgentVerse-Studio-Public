@@ -1,0 +1,155 @@
+* {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	background: #f5f2e9;
+	color: #1c2828;
+	font:
+		16px system-ui,
+		sans-serif;
+}
+header,
+main {
+	max-width: 1120px;
+	margin: auto;
+	padding: 24px 5%;
+}
+header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	border-bottom: 1px solid #aaafa7;
+}
+.mark {
+	font: 900 20px monospace;
+	background: #2143a0;
+	color: white;
+	padding: 9px;
+}
+.desk {
+	margin-left: auto;
+	color: #4c5753;
+}
+.intro,
+.heading,
+li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+.intro {
+	margin: 40px 0 34px;
+}
+h1,
+h2,
+p {
+	margin: 0;
+}
+h1 {
+	font:
+		700 clamp(44px, 7vw, 80px) / 1 Georgia,
+		serif;
+	letter-spacing: -0.055em;
+}
+h1 span {
+	color: #c44b24;
+}
+h2 {
+	font:
+		600 24px Georgia,
+		serif;
+}
+.layout {
+	display: grid;
+	grid-template-columns: 3fr 2fr;
+	gap: 32px;
+}
+.ledger,
+.card {
+	border-top: 4px solid #243b88;
+	padding-top: 18px;
+}
+.card {
+	background: #e8e5d9;
+	padding: 20px;
+}
+.card form,
+.card label {
+	display: grid;
+	gap: 7px;
+}
+.card form {
+	gap: 16px;
+	margin-top: 22px;
+}
+input,
+button {
+	font: inherit;
+	padding: 9px;
+	border: 1px solid #828a83;
+	border-radius: 2px;
+	background: #fffdf6;
+}
+button {
+	background: #253f87;
+	color: white;
+	cursor: pointer;
+	border-color: #253f87;
+}
+.toggle {
+	font-size: 14px;
+}
+.heading {
+	margin-bottom: 20px;
+}
+ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+li {
+	border-top: 1px solid #aaa;
+	padding: 16px 0;
+	flex-wrap: wrap;
+}
+li small {
+	display: block;
+	color: #4b5350;
+	margin-top: 5px;
+}
+li .status {
+	font: 600 13px monospace;
+	color: #265346;
+}
+li .late {
+	color: #a5371f;
+}
+.intro label {
+	font-size: 13px;
+}
+#notice {
+	margin: 18px 0;
+	font-weight: 600;
+}
+#empty {
+	color: #58615b;
+}
+button:focus-visible,
+input:focus-visible {
+	outline: 3px solid #d36b23;
+	outline-offset: 2px;
+}
+@media (max-width: 700px) {
+	.layout {
+		grid-template-columns: 1fr;
+	}
+	.intro {
+		align-items: start;
+		flex-direction: column;
+	}
+	.desk {
+		font-size: 12px;
+	}
+}

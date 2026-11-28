@@ -1,0 +1,29 @@
+{
+  "version": "codex-cli 0.172.0",
+  "commands": [
+    [
+      "--version"
+    ],
+    [
+      "app-server",
+      "generate-json-schema",
+      "--out",
+      "<temp>"
+    ]
+  ],
+  "exit": 0,
+  "schemaFiles": 331,
+  "schemaSha256": "bfb88206c669d82d0b23a466978938e1a372907bc634b3be3b8a571b2dfedc48",
+  "methods": [
+    "item/commandExecution/requestApproval",
+    "thread/resume",
+    "thread/start",
+    "thread/tokenUsage/updated",
+    "turn/completed",
+    "turn/interrupt",
+    "turn/start",
+    "turn/steer"
+  ],
+  "providerSessions": 0,
+  "liveGate": "NOT RUN"
+}

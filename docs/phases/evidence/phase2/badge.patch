@@ -1,0 +1,9 @@
+diff --git a/parcel-badge.mjs b/parcel-badge.mjs
+index 6d51229790d9e612a3ffb69cfd32a795ccba1b87..9211da5f9a0d4170f008e41ba0c376da66300a3c 100644
+--- a/parcel-badge.mjs
++++ b/parcel-badge.mjs
+@@ -1,3 +1,3 @@
+ export function parcelBadge(remaining) {
+-  return "available";
++  return remaining === 0 ? "empty" : "available";
+ }

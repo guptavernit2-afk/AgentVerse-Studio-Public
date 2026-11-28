@@ -1,0 +1,15 @@
+{
+  "oracle": "e09e74a55ed274c427fff1e39703f8e24fca58c96d847a649fcc3844254a1e31",
+  "projects": [
+    {
+      "project": "subtitle",
+      "files": 3,
+      "allMatched": true
+    },
+    {
+      "project": "lending",
+      "files": 14,
+      "allMatched": true
+    }
+  ]
+}

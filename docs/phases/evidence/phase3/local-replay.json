@@ -1,0 +1,608 @@
+{
+  "result": "PASS",
+  "prior": {
+    "id": "e5568a68-2acd-42db-ba2e-0ce1fc8f4d90",
+    "mode": "LOCAL_QWEN",
+    "plan": "fd9a40c3d07282122192078dc0a68b359761ceb0908940e8a354e2a6ea30ed79",
+    "contract": "23ea34634e5a9fce0b4a21c0083583a7de07991995811edc1a25e34ac5c374f7",
+    "adopted": true,
+    "base": "86d7556ba777349250ba0343a7a555cdc5613651",
+    "sha": "a74a5601629f39164ca26899c7eacb2180dff585",
+    "originalClean": true,
+    "originalBranch": "main",
+    "members": [
+      {
+        "task": "badge",
+        "file": "parcel-badge.mjs",
+        "sha": "53b64bb9cbc14b9579638cebdad04ea9963f2e39",
+        "run": "aed44564-c2e9-4273-afa8-1557c7f405db",
+        "branch": "HEAD",
+        "workerContract": null,
+        "modelTurns": 1,
+        "responseSha256": "1695d139c57ce583c2a3d7b7ff860c035af933da1a94481b54b52b36a78a268b"
+      },
+      {
+        "task": "reserve",
+        "file": "remaining-slots.mjs",
+        "sha": "8c82c0e27d5a515dd6c0bac272557708044690b8",
+        "run": "18b6b434-8582-4316-a441-d905af825743",
+        "branch": "HEAD",
+        "workerContract": null,
+        "modelTurns": 1,
+        "responseSha256": "43cdaa3631a47aac7361a62ddcd60647a8570c49292d1eb093aee86f12d7a346"
+      }
+    ],
+    "workerEvents": [
+      {
+        "kind": "LEASE_RESERVED",
+        "task": "badge",
+        "utc": "2026-11-27T14:16:45.961Z"
+      },
+      {
+        "kind": "LEASE_RESERVED",
+        "task": "reserve",
+        "utc": "2026-11-27T14:16:47.663Z"
+      },
+      {
+        "kind": "REVIEW",
+        "task": "badge",
+        "utc": "2026-11-27T14:17:02.254Z"
+      },
+      {
+        "kind": "REVIEW",
+        "task": "reserve",
+        "utc": "2026-11-27T14:17:03.359Z"
+      }
+    ],
+    "handoffs": [
+      {
+        "task": "badge",
+        "receiver": "handoff",
+        "run": "aed44564-c2e9-4273-afa8-1557c7f405db",
+        "sha": "53b64bb9cbc14b9579638cebdad04ea9963f2e39",
+        "path": "parcel-badge.mjs",
+        "contract": "23ea34634e5a9fce0b4a21c0083583a7de07991995811edc1a25e34ac5c374f7",
+        "contractVersion": 1,
+        "planRevision": 3,
+        "kind": "artifact_ready"
+      },
+      {
+        "task": "reserve",
+        "receiver": "handoff",
+        "run": "18b6b434-8582-4316-a441-d905af825743",
+        "sha": "8c82c0e27d5a515dd6c0bac272557708044690b8",
+        "path": "remaining-slots.mjs",
+        "contract": "23ea34634e5a9fce0b4a21c0083583a7de07991995811edc1a25e34ac5c374f7",
+        "contractVersion": 1,
+        "planRevision": 3,
+        "kind": "artifact_ready"
+      }
+    ],
+    "before": {
+      "sha": "86d7556ba777349250ba0343a7a555cdc5613651",
+      "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+      "exit": 0,
+      "durationMs": 274,
+      "cases": [
+        {
+          "name": "partially reserved",
+          "args": [
+            8,
+            3
+          ],
+          "expected": [
+            5,
+            "available"
+          ],
+          "actual": [
+            11,
+            "available"
+          ],
+          "passed": false
+        },
+        {
+          "name": "sold out",
+          "args": [
+            8,
+            8
+          ],
+          "expected": [
+            0,
+            "empty"
+          ],
+          "actual": [
+            16,
+            "available"
+          ],
+          "passed": false
+        },
+        {
+          "name": "overbooked",
+          "args": [
+            3,
+            5
+          ],
+          "expected": [
+            0,
+            "empty"
+          ],
+          "actual": [
+            8,
+            "available"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false
+    },
+    "after": {
+      "sha": "a74a5601629f39164ca26899c7eacb2180dff585",
+      "contract": "23ea34634e5a9fce0b4a21c0083583a7de07991995811edc1a25e34ac5c374f7",
+      "components": [
+        {
+          "task": "badge",
+          "proof": {
+            "revision": "a74a5601629f39164ca26899c7eacb2180dff585",
+            "sourceSha256": "16f2d9a5a4c14834c7ae771b9d67026d463b1869cc779ff3392f92b511435a44",
+            "testSha256": "2f318b8620f63fe96131871f12fba19b62d6a832c8e4fefd595ece6dec5b6652",
+            "casesSha256": "0fe88f9399824c073fe9c208cf12116401b3adb967c896f8e8f7ab9123a8bea4",
+            "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+            "native": {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "badge.test.mjs"
+              ],
+              "exit": 0,
+              "stdout": "TAP version 13\n# Subtest: empty\nok 1 - empty\n  ---\n  duration_ms: 0.783496\n  type: 'test'\n  ...\n# Subtest: available\nok 2 - available\n  ---\n  duration_ms: 0.095226\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 51.855618\n",
+              "stderr": "",
+              "durationMs": 345,
+              "counts": {
+                "tests": 2,
+                "pass": 2,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0,
+                "todo": 0
+              }
+            },
+            "oracle": {
+              "verifier": "host deepStrictEqual over isolated JSON answers",
+              "durationMs": 275,
+              "processExit": 0,
+              "assertions": [
+                {
+                  "name": "empty",
+                  "pass": true
+                },
+                {
+                  "name": "available",
+                  "pass": true
+                }
+              ]
+            },
+            "passed": true
+          }
+        },
+        {
+          "task": "reserve",
+          "proof": {
+            "revision": "a74a5601629f39164ca26899c7eacb2180dff585",
+            "sourceSha256": "6ac38f62a8ff025199bf7e9f08c6ffb55961405913fdf0d2f4e6a8edbb488be6",
+            "testSha256": "354d268b42217cd4bef9aaf74c0df4227602e29c602fea98d41f550cd72ff06f",
+            "casesSha256": "ffc0d06c1798bb0eb748ae19ee5812c530d4d3005ffe4d48a418cb8914fe97eb",
+            "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+            "native": {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "reserve.test.mjs"
+              ],
+              "exit": 0,
+              "stdout": "TAP version 13\n# Subtest: partial\nok 1 - partial\n  ---\n  duration_ms: 0.675024\n  type: 'test'\n  ...\n# Subtest: sold out\nok 2 - sold out\n  ---\n  duration_ms: 0.157389\n  type: 'test'\n  ...\n# Subtest: over capacity\nok 3 - over capacity\n  ---\n  duration_ms: 0.084225\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 49.588766\n",
+              "stderr": "",
+              "durationMs": 333,
+              "counts": {
+                "tests": 3,
+                "pass": 3,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0,
+                "todo": 0
+              }
+            },
+            "oracle": {
+              "verifier": "host deepStrictEqual over isolated JSON answers",
+              "durationMs": 248,
+              "processExit": 0,
+              "assertions": [
+                {
+                  "name": "partial",
+                  "pass": true
+                },
+                {
+                  "name": "sold out",
+                  "pass": true
+                },
+                {
+                  "name": "over capacity",
+                  "pass": true
+                }
+              ]
+            },
+            "passed": true
+          }
+        }
+      ],
+      "pipeline": {
+        "sha": "a74a5601629f39164ca26899c7eacb2180dff585",
+        "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+        "exit": 0,
+        "durationMs": 249,
+        "cases": [
+          {
+            "name": "partially reserved",
+            "args": [
+              8,
+              3
+            ],
+            "expected": [
+              5,
+              "available"
+            ],
+            "actual": [
+              5,
+              "available"
+            ],
+            "passed": true
+          },
+          {
+            "name": "sold out",
+            "args": [
+              8,
+              8
+            ],
+            "expected": [
+              0,
+              "empty"
+            ],
+            "actual": [
+              0,
+              "empty"
+            ],
+            "passed": true
+          },
+          {
+            "name": "overbooked",
+            "args": [
+              3,
+              5
+            ],
+            "expected": [
+              0,
+              "empty"
+            ],
+            "actual": [
+              0,
+              "empty"
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "passed": true
+    },
+    "diff": "diff --git a/parcel-badge.mjs b/parcel-badge.mjs\nindex 6d51229790d9e612a3ffb69cfd32a795ccba1b87..9211da5f9a0d4170f008e41ba0c376da66300a3c 100644\n--- a/parcel-badge.mjs\n+++ b/parcel-badge.mjs\n@@ -1,3 +1,3 @@\n export function parcelBadge(remaining) {\n-  return \"available\";\n+  return remaining === 0 ? \"empty\" : \"available\";\n }\ndiff --git a/remaining-slots.mjs b/remaining-slots.mjs\nindex 775d185f51e529bdd0c4cba2c1890ffad046eaf6..f25ebc490c6a1961c0a25d1c7269310cc5117bc7 100644\n--- a/remaining-slots.mjs\n+++ b/remaining-slots.mjs\n@@ -1,3 +1,3 @@\n export function remainingSlots(capacity, reserved) {\n-  return capacity + reserved;\n+  return Math.max(capacity - reserved, 0);\n }\n",
+    "diffSha256": "5df011b10904621a6e1ff7d1967e0a3dcefc0a295df5d289486312e1e39e0f34"
+  },
+  "live": {
+    "id": "3247917f-db2c-4955-96de-63830f61cb45",
+    "mode": "LOCAL_QWEN",
+    "plan": "dc6f42a8e2c2d3ac038062f0a53d114b617fa823efa2249c8c849672ff2b0432",
+    "contract": "a18a16450d76fa9c2c7b3dae93124f2e8e5d869cd1735b4d71b102612d6a861d",
+    "adopted": false,
+    "base": "86d7556ba777349250ba0343a7a555cdc5613651",
+    "sha": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+    "originalClean": true,
+    "originalBranch": "main",
+    "members": [
+      {
+        "task": "badge",
+        "file": "parcel-badge.mjs",
+        "sha": "b008f056a78b2549f32265fe5b1225ca24dbce8f",
+        "run": "e6683317-f024-4575-ba3f-54d9122611b4",
+        "branch": "studio-attempt-f39f0c98-635f-400b-9c3e-cdf9c00a9ea4",
+        "workerContract": "a18a16450d76fa9c2c7b3dae93124f2e8e5d869cd1735b4d71b102612d6a861d",
+        "modelTurns": 1,
+        "responseSha256": "1695d139c57ce583c2a3d7b7ff860c035af933da1a94481b54b52b36a78a268b"
+      },
+      {
+        "task": "reserve",
+        "file": "remaining-slots.mjs",
+        "sha": "72549421923319cd219709d1a61bd6f98a653a0f",
+        "run": "9984e009-d9e0-4f34-a49e-797af1bf8b1d",
+        "branch": "studio-attempt-636cf4c9-3bf6-46cd-af7b-1ee87bac6436",
+        "workerContract": "a18a16450d76fa9c2c7b3dae93124f2e8e5d869cd1735b4d71b102612d6a861d",
+        "modelTurns": 1,
+        "responseSha256": "b5d661ac275e98504b8095e576e3bbce86e45e3d9f383208a603af86b6d3a14d"
+      }
+    ],
+    "workerEvents": [
+      {
+        "kind": "LEASE_RESERVED",
+        "task": "badge",
+        "utc": "2026-11-27T14:35:32.021Z"
+      },
+      {
+        "kind": "LEASE_RESERVED",
+        "task": "reserve",
+        "utc": "2026-11-27T14:35:33.514Z"
+      },
+      {
+        "kind": "REVIEW",
+        "task": "badge",
+        "utc": "2026-11-27T14:35:47.473Z"
+      },
+      {
+        "kind": "REVIEW",
+        "task": "reserve",
+        "utc": "2026-11-27T14:35:48.481Z"
+      }
+    ],
+    "handoffs": [
+      {
+        "task": "badge",
+        "receiver": "handoff",
+        "run": "e6683317-f024-4575-ba3f-54d9122611b4",
+        "sha": "b008f056a78b2549f32265fe5b1225ca24dbce8f",
+        "path": "parcel-badge.mjs",
+        "contract": "a18a16450d76fa9c2c7b3dae93124f2e8e5d869cd1735b4d71b102612d6a861d",
+        "contractVersion": 1,
+        "planRevision": 1,
+        "kind": "artifact_ready"
+      },
+      {
+        "task": "reserve",
+        "receiver": "handoff",
+        "run": "9984e009-d9e0-4f34-a49e-797af1bf8b1d",
+        "sha": "72549421923319cd219709d1a61bd6f98a653a0f",
+        "path": "remaining-slots.mjs",
+        "contract": "a18a16450d76fa9c2c7b3dae93124f2e8e5d869cd1735b4d71b102612d6a861d",
+        "contractVersion": 1,
+        "planRevision": 1,
+        "kind": "artifact_ready"
+      }
+    ],
+    "before": {
+      "sha": "86d7556ba777349250ba0343a7a555cdc5613651",
+      "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+      "exit": 0,
+      "durationMs": 280,
+      "cases": [
+        {
+          "name": "partially reserved",
+          "args": [
+            8,
+            3
+          ],
+          "expected": [
+            5,
+            "available"
+          ],
+          "actual": [
+            11,
+            "available"
+          ],
+          "passed": false
+        },
+        {
+          "name": "sold out",
+          "args": [
+            8,
+            8
+          ],
+          "expected": [
+            0,
+            "empty"
+          ],
+          "actual": [
+            16,
+            "available"
+          ],
+          "passed": false
+        },
+        {
+          "name": "overbooked",
+          "args": [
+            3,
+            5
+          ],
+          "expected": [
+            0,
+            "empty"
+          ],
+          "actual": [
+            8,
+            "available"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false
+    },
+    "after": {
+      "sha": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+      "contract": "a18a16450d76fa9c2c7b3dae93124f2e8e5d869cd1735b4d71b102612d6a861d",
+      "components": [
+        {
+          "task": "badge",
+          "proof": {
+            "revision": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+            "sourceSha256": "16f2d9a5a4c14834c7ae771b9d67026d463b1869cc779ff3392f92b511435a44",
+            "testSha256": "2f318b8620f63fe96131871f12fba19b62d6a832c8e4fefd595ece6dec5b6652",
+            "casesSha256": "0fe88f9399824c073fe9c208cf12116401b3adb967c896f8e8f7ab9123a8bea4",
+            "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+            "native": {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "badge.test.mjs"
+              ],
+              "exit": 0,
+              "stdout": "TAP version 13\n# Subtest: empty\nok 1 - empty\n  ---\n  duration_ms: 0.472128\n  type: 'test'\n  ...\n# Subtest: available\nok 2 - available\n  ---\n  duration_ms: 0.088841\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 42.915809\n",
+              "stderr": "",
+              "durationMs": 430,
+              "counts": {
+                "tests": 2,
+                "pass": 2,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0,
+                "todo": 0
+              }
+            },
+            "oracle": {
+              "verifier": "host deepStrictEqual over isolated JSON answers",
+              "durationMs": 251,
+              "processExit": 0,
+              "assertions": [
+                {
+                  "name": "empty",
+                  "pass": true
+                },
+                {
+                  "name": "available",
+                  "pass": true
+                }
+              ]
+            },
+            "passed": true
+          }
+        },
+        {
+          "task": "reserve",
+          "proof": {
+            "revision": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+            "sourceSha256": "357c52c11b7819c9c338784786cfd279e889c668c15ffa9cabdbf07717828733",
+            "testSha256": "354d268b42217cd4bef9aaf74c0df4227602e29c602fea98d41f550cd72ff06f",
+            "casesSha256": "ffc0d06c1798bb0eb748ae19ee5812c530d4d3005ffe4d48a418cb8914fe97eb",
+            "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+            "native": {
+              "argv": [
+                "node",
+                "--test",
+                "--test-reporter=tap",
+                "reserve.test.mjs"
+              ],
+              "exit": 0,
+              "stdout": "TAP version 13\n# Subtest: partial\nok 1 - partial\n  ---\n  duration_ms: 0.519006\n  type: 'test'\n  ...\n# Subtest: sold out\nok 2 - sold out\n  ---\n  duration_ms: 0.10151\n  type: 'test'\n  ...\n# Subtest: over capacity\nok 3 - over capacity\n  ---\n  duration_ms: 0.076209\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 46.416275\n",
+              "stderr": "",
+              "durationMs": 348,
+              "counts": {
+                "tests": 3,
+                "pass": 3,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0,
+                "todo": 0
+              }
+            },
+            "oracle": {
+              "verifier": "host deepStrictEqual over isolated JSON answers",
+              "durationMs": 264,
+              "processExit": 0,
+              "assertions": [
+                {
+                  "name": "partial",
+                  "pass": true
+                },
+                {
+                  "name": "sold out",
+                  "pass": true
+                },
+                {
+                  "name": "over capacity",
+                  "pass": true
+                }
+              ]
+            },
+            "passed": true
+          }
+        }
+      ],
+      "pipeline": {
+        "sha": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+        "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+        "exit": 0,
+        "durationMs": 264,
+        "cases": [
+          {
+            "name": "partially reserved",
+            "args": [
+              8,
+              3
+            ],
+            "expected": [
+              5,
+              "available"
+            ],
+            "actual": [
+              5,
+              "available"
+            ],
+            "passed": true
+          },
+          {
+            "name": "sold out",
+            "args": [
+              8,
+              8
+            ],
+            "expected": [
+              0,
+              "empty"
+            ],
+            "actual": [
+              0,
+              "empty"
+            ],
+            "passed": true
+          },
+          {
+            "name": "overbooked",
+            "args": [
+              3,
+              5
+            ],
+            "expected": [
+              0,
+              "empty"
+            ],
+            "actual": [
+              0,
+              "empty"
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "passed": true
+    },
+    "diff": "diff --git a/parcel-badge.mjs b/parcel-badge.mjs\nindex 6d51229790d9e612a3ffb69cfd32a795ccba1b87..9211da5f9a0d4170f008e41ba0c376da66300a3c 100644\n--- a/parcel-badge.mjs\n+++ b/parcel-badge.mjs\n@@ -1,3 +1,3 @@\n export function parcelBadge(remaining) {\n-  return \"available\";\n+  return remaining === 0 ? \"empty\" : \"available\";\n }\ndiff --git a/remaining-slots.mjs b/remaining-slots.mjs\nindex 775d185f51e529bdd0c4cba2c1890ffad046eaf6..c62e18636eabb717387e33513901b45c5f682463 100644\n--- a/remaining-slots.mjs\n+++ b/remaining-slots.mjs\n@@ -1,3 +1,3 @@\n export function remainingSlots(capacity, reserved) {\n-  return capacity + reserved;\n+  return Math.max(0, capacity - reserved);\n }\n",
+    "diffSha256": "b8a902ea9288e0770516895440232ce42c7d0e33f3575731104325bff49d5205"
+  },
+  "recovery": {
+    "exit": 86,
+    "before": "PROMOTING",
+    "observedGitHead": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+    "after": "REVIEW",
+    "repeatedHead": "4466f0f3ac94e3e5aab7d4c55855a412c878007c",
+    "branchReflogUnchanged": true,
+    "integrationEvents": 1
+  }
+}

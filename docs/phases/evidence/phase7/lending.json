@@ -1,0 +1,495 @@
+{
+  "result": "FAIL",
+  "kind": "First encounter",
+  "base": "8007a40fbf79c20f5811117af9aa987a0c8a10ea",
+  "mode": "LOCAL_QWEN",
+  "mission": "92d014e6-4d24-4b50-888d-e7b86dd204e8",
+  "started": "2026-11-27T17:48:15.755Z",
+  "finished": "2026-11-27T17:52:24.309Z",
+  "elapsedSeconds": 249,
+  "paidApiUSD": 0,
+  "tokenUsage": "Not recorded by local adapter",
+  "originalClean": true,
+  "oracle": "e09e74a55ed274c427fff1e39703f8e24fca58c96d847a649fcc3844254a1e31",
+  "budget": {
+    "used": 5,
+    "budget": 8
+  },
+  "attempts": [
+    {
+      "id": "e83a3c07-b552-44ff-8430-9484a0390c27",
+      "mode": "LOCAL_QWEN",
+      "state": "CANCELLED",
+      "file": "03-view.mjs",
+      "states": [
+        "ENROLLED",
+        "BASELINE",
+        "GENERATING",
+        "CANCELLING",
+        "CANCELLED"
+      ],
+      "proposedTurns": 1,
+      "started": "2026-11-27T17:48:59.650Z",
+      "finished": "2026-11-27T17:49:02.948Z",
+      "responseHashes": [],
+      "checks": []
+    },
+    {
+      "id": "6211d085-5257-4174-805f-2830c4c186cb",
+      "mode": "LOCAL_QWEN",
+      "state": "REVIEW",
+      "file": "01-state.mjs",
+      "states": [
+        "ENROLLED",
+        "BASELINE",
+        "GENERATING",
+        "CHECKING",
+        "REVIEW"
+      ],
+      "proposedTurns": 1,
+      "started": "2026-11-27T17:49:06.390Z",
+      "finished": "2026-11-27T17:49:29.810Z",
+      "responseHashes": [
+        "52380414d1db973a34ecced54d6522240802c9577311e3cf2d91ccb825bffb13"
+      ],
+      "checks": [
+        {
+          "candidate": "a40597cac1a5fe59df2a00756aaafbbff3f51c35",
+          "passed": true,
+          "native": {
+            "tests": 3,
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "assertions": [
+            {
+              "name": "open",
+              "pass": true
+            },
+            {
+              "name": "past due",
+              "pass": true
+            },
+            {
+              "name": "returned",
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0f18a33b-d5c8-4a74-9746-588490702220",
+      "mode": "LOCAL_QWEN",
+      "state": "FAILED",
+      "file": "03-view.mjs",
+      "states": [
+        "ENROLLED",
+        "BASELINE",
+        "GENERATING",
+        "CHECKING",
+        "RETRY",
+        "GENERATING",
+        "FAILED"
+      ],
+      "proposedTurns": 2,
+      "started": "2026-11-27T17:49:08.723Z",
+      "finished": "2026-11-27T17:49:37.133Z",
+      "responseHashes": [
+        "fa703f8b1ffb8fb387df3841c458dc3b345cb7aa10743d7af9d597e3bcdd9a83",
+        "fa703f8b1ffb8fb387df3841c458dc3b345cb7aa10743d7af9d597e3bcdd9a83"
+      ],
+      "checks": [
+        {
+          "candidate": "04367267d05ff7b46377e63f466e8f7346a828dc",
+          "passed": false,
+          "native": {
+            "tests": 2,
+            "pass": 0,
+            "fail": 2,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "assertions": [
+            {
+              "name": "loan badge",
+              "pass": false,
+              "args": [
+                {
+                  "status": "open"
+                }
+              ],
+              "expected": {
+                "text": "On loan",
+                "overdue": false
+              },
+              "actual": {
+                "text": "open",
+                "overdue": false
+              }
+            },
+            {
+              "name": "returned badge",
+              "pass": false,
+              "args": [
+                {
+                  "status": "returned"
+                }
+              ],
+              "expected": {
+                "text": "Returned",
+                "overdue": false
+              },
+              "actual": {
+                "text": "returned",
+                "overdue": false
+              }
+            },
+            {
+              "name": "Owner revision 2",
+              "pass": false,
+              "args": [
+                {
+                  "status": "overdue"
+                }
+              ],
+              "expected": {
+                "text": "Overdue",
+                "overdue": true
+              },
+              "actual": {
+                "text": "overdue",
+                "overdue": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1c5aed4d-b6cd-49d0-914a-7b4b040b7e62",
+      "mode": "LOCAL_QWEN",
+      "state": "FAILED",
+      "file": "03-view.mjs",
+      "states": [
+        "ENROLLED",
+        "BASELINE",
+        "GENERATING",
+        "CHECKING",
+        "RETRY",
+        "GENERATING",
+        "FAILED"
+      ],
+      "proposedTurns": 2,
+      "started": "2026-11-27T17:50:51.548Z",
+      "finished": "2026-11-27T17:51:12.950Z",
+      "responseHashes": [
+        "fa703f8b1ffb8fb387df3841c458dc3b345cb7aa10743d7af9d597e3bcdd9a83",
+        "fa703f8b1ffb8fb387df3841c458dc3b345cb7aa10743d7af9d597e3bcdd9a83"
+      ],
+      "checks": [
+        {
+          "candidate": "d52bc85617ccddc0bb853a1a9b6b790c0221366d",
+          "passed": false,
+          "native": {
+            "tests": 2,
+            "pass": 0,
+            "fail": 2,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "assertions": [
+            {
+              "name": "loan badge",
+              "pass": false,
+              "args": [
+                {
+                  "status": "open"
+                }
+              ],
+              "expected": {
+                "text": "On loan",
+                "overdue": false
+              },
+              "actual": {
+                "text": "open",
+                "overdue": false
+              }
+            },
+            {
+              "name": "returned badge",
+              "pass": false,
+              "args": [
+                {
+                  "status": "returned"
+                }
+              ],
+              "expected": {
+                "text": "Returned",
+                "overdue": false
+              },
+              "actual": {
+                "text": "returned",
+                "overdue": false
+              }
+            },
+            {
+              "name": "Owner revision 2",
+              "pass": false,
+              "args": [
+                {
+                  "status": "overdue"
+                }
+              ],
+              "expected": {
+                "text": "Overdue",
+                "overdue": true
+              },
+              "actual": {
+                "text": "overdue",
+                "overdue": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e98f1f74-f285-4400-acbe-53a21de19790",
+      "mode": "LOCAL_QWEN",
+      "state": "FAILED",
+      "file": "03-view.mjs",
+      "states": [
+        "ENROLLED",
+        "BASELINE",
+        "GENERATING",
+        "CHECKING",
+        "FAILED"
+      ],
+      "proposedTurns": 1,
+      "started": "2026-11-27T17:52:13.241Z",
+      "finished": "2026-11-27T17:52:23.749Z",
+      "responseHashes": [
+        "1d8b639eb351fc09948fe176e05f19920c48eca8a97a28b8218793d5a99e4916"
+      ],
+      "checks": []
+    }
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "task": null,
+      "kind": "PLAN_PROPOSED",
+      "utc": "2026-11-27T17:48:54.632Z"
+    },
+    {
+      "rev": 1,
+      "task": null,
+      "kind": "APPROVED",
+      "utc": "2026-11-27T17:48:56.043Z"
+    },
+    {
+      "rev": 1,
+      "task": null,
+      "kind": "CONTRACT_PROPOSED",
+      "utc": "2026-11-27T17:48:56.911Z"
+    },
+    {
+      "rev": 1,
+      "task": null,
+      "kind": "CONTRACT_APPROVED",
+      "utc": "2026-11-27T17:48:57.223Z"
+    },
+    {
+      "rev": 1,
+      "task": "stage-3-loan-view",
+      "kind": "LEASE_RESERVED",
+      "utc": "2026-11-27T17:48:58.361Z"
+    },
+    {
+      "rev": 1,
+      "task": "stage-3-loan-view",
+      "kind": "RUN_ATTACHED",
+      "utc": "2026-11-27T17:48:59.651Z"
+    },
+    {
+      "rev": 1,
+      "task": "stage-3-loan-view",
+      "kind": "WORK_FENCED",
+      "utc": "2026-11-27T17:49:02.939Z"
+    },
+    {
+      "rev": 2,
+      "task": null,
+      "kind": "PLAN_PROPOSED",
+      "utc": "2026-11-27T17:49:02.939Z"
+    },
+    {
+      "rev": 1,
+      "task": "stage-3-loan-view",
+      "kind": "STALE",
+      "utc": "2026-11-27T17:49:02.951Z"
+    },
+    {
+      "rev": 2,
+      "task": null,
+      "kind": "APPROVED",
+      "utc": "2026-11-27T17:49:03.396Z"
+    },
+    {
+      "rev": 2,
+      "task": null,
+      "kind": "CONTRACT_PROPOSED",
+      "utc": "2026-11-27T17:49:04.229Z"
+    },
+    {
+      "rev": 2,
+      "task": null,
+      "kind": "CONTRACT_APPROVED",
+      "utc": "2026-11-27T17:49:04.607Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-1-loan-state",
+      "kind": "LEASE_RESERVED",
+      "utc": "2026-11-27T17:49:05.097Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-1-loan-state",
+      "kind": "RUN_ATTACHED",
+      "utc": "2026-11-27T17:49:06.394Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-3-loan-view",
+      "kind": "LEASE_RESERVED",
+      "utc": "2026-11-27T17:49:07.373Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-3-loan-view",
+      "kind": "RUN_ATTACHED",
+      "utc": "2026-11-27T17:49:08.725Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-1-loan-state",
+      "kind": "REVIEW",
+      "utc": "2026-11-27T17:49:29.883Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-3-loan-view",
+      "kind": "FAILED",
+      "utc": "2026-11-27T17:49:37.137Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-3-loan-view",
+      "kind": "RETRY_REQUESTED",
+      "utc": "2026-11-27T17:50:50.073Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-3-loan-view",
+      "kind": "LEASE_RESERVED",
+      "utc": "2026-11-27T17:50:50.173Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-3-loan-view",
+      "kind": "RUN_ATTACHED",
+      "utc": "2026-11-27T17:50:51.550Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-3-loan-view",
+      "kind": "FAILED",
+      "utc": "2026-11-27T17:51:12.954Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-3-loan-view",
+      "kind": "RETRY_REQUESTED",
+      "utc": "2026-11-27T17:52:11.619Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-3-loan-view",
+      "kind": "LEASE_RESERVED",
+      "utc": "2026-11-27T17:52:11.726Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-3-loan-view",
+      "kind": "RUN_ATTACHED",
+      "utc": "2026-11-27T17:52:13.245Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-3-loan-view",
+      "kind": "FAILED",
+      "utc": "2026-11-27T17:52:23.752Z"
+    }
+  ],
+  "baseline": {
+    "sha": "8007a40fbf79c20f5811117af9aa987a0c8a10ea",
+    "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+    "cases": [
+      {
+        "name": "empty register",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "checkout",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "duplicate checkout",
+        "status": 409,
+        "passed": true
+      },
+      {
+        "name": "overdue after restart",
+        "status": 200,
+        "passed": false
+      },
+      {
+        "name": "due today",
+        "status": 200,
+        "passed": false
+      },
+      {
+        "name": "return",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "return persisted",
+        "status": 200,
+        "passed": false
+      }
+    ],
+    "passed": false
+  },
+  "reason": "The frontend did not produce a passing module in three reservations. Integration and delivery were blocked.",
+  "failures": [
+    {
+      "error": "0f18a33b-d5c8-4a74-9746-588490702220 FAILED: Model returned unchanged source",
+      "utc": "2026-11-27T17:49:37.398Z"
+    },
+    {
+      "error": "1c5aed4d-b6cd-49d0-914a-7b4b040b7e62 FAILED: Model returned unchanged source",
+      "utc": "2026-11-27T17:51:13.220Z"
+    }
+  ],
+  "integrationProduced": false
+}

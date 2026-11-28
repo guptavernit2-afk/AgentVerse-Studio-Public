@@ -1,0 +1,16 @@
+{
+  "commit": "779fdff3ddc71aaf421c53f0420d0c2be1bebf43",
+  "startedUtc": "2026-11-27T19:50:53.588Z",
+  "skipped": 0,
+  "passed": 1,
+  "exit": 1,
+  "failed": 1,
+  "result": "FAIL",
+  "finishedUtc": "2026-11-27T19:52:57.4Z",
+  "failedStep": "Docker MOCK and cancellation",
+  "observations": [
+    "First Phase 1 Docker MOCK case returned FAILED: Process timeout",
+    "Active native isolation and cancellation case passed"
+  ],
+  "tests": 2
+}

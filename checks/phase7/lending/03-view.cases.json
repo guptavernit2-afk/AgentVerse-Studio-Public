@@ -1,0 +1,29 @@
+{
+	"export": "loanView",
+	"cases": [
+		{
+			"name": "loan badge",
+			"args": [
+				{
+					"status": "open"
+				}
+			],
+			"expected": {
+				"text": "On loan",
+				"overdue": false
+			}
+		},
+		{
+			"name": "returned badge",
+			"args": [
+				{
+					"status": "returned"
+				}
+			],
+			"expected": {
+				"text": "Returned",
+				"overdue": false
+			}
+		}
+	]
+}

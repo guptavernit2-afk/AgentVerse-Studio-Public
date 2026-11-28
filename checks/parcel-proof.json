@@ -1,0 +1,1 @@
+{"criterion":"Given a capacity of 5 with 5 reserved, expect zero remaining slots and an empty badge.","args":[5,5],"expected":[0,"empty"]}

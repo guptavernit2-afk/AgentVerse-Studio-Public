@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "browser": "158.0.4370.45",
+  "checks": [
+    "Recorded parcel replay showed measured walking",
+    "Pixel sprite opened the task inspector",
+    "Inbox created a separate local coding mission at the approval gate"
+  ]
+}

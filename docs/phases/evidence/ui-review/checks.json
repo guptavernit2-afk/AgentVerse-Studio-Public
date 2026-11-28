@@ -1,0 +1,65 @@
+{
+  "implementation": "26e3f6421ccf01990410ecc4f714710fa962180b",
+  "gateSummary": {
+    "windows": {
+      "command": "node scripts/verify.mjs 8d-offline",
+      "result": "PASS",
+      "counts": {
+        "pass": 65,
+        "fail": 0,
+        "skipped": 0
+      },
+      "finishedUtc": "2026-11-28T07:47:09.840Z",
+      "expectedTamperRejection": "integration"
+    },
+    "linux": {
+      "command": "node scripts/verify.mjs 8d-offline",
+      "result": "PASS",
+      "counts": {
+        "pass": 65,
+        "fail": 0,
+        "skipped": 0
+      },
+      "finishedUtc": "2026-11-28T07:45:18.951Z",
+      "expectedTamperRejection": "integration"
+    }
+  },
+  "review": {
+    "browser": "158.0.4370.45",
+    "widths": [
+      320,
+      390,
+      768,
+      1024,
+      1180,
+      1440
+    ],
+    "retainedCandidate": "Print Ticket Desk",
+    "passingCandidate": "e71bbbe2ce8ec5f48e2083e4bc9c7b9781169527",
+    "checked": [
+      "Home and review fit at every width",
+      "Keyboard close restores focus",
+      "Reviewed tested diff and attempts",
+      "Downloaded passing SHA",
+      "Opened isolated preview and saved then found D7",
+      "Map zoom and reset",
+      "Inspected fresh Git intake and selected form",
+      "Retained diff available and download hidden"
+    ],
+    "pageErrors": []
+  },
+  "fixture": {
+    "mode": "MOCK",
+    "result": "PASS",
+    "criteria": 3,
+    "sha": "ff8ec00e5890da88a295dc5f2e0d75994daa17a6",
+    "checks": [
+      "Stage and approve plan and interface in browser",
+      "Dispatch, integrate and verify",
+      "Inspect tested Git diff and exact proof",
+      "Pause, keyboard, reduced motion, mobile layout",
+      "Reconnect and refresh preserve authoritative state"
+    ]
+  },
+  "newInferenceCalls": 0
+}

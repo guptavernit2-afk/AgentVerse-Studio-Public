@@ -1,0 +1,10 @@
+/.tools/
+/node_modules/
+/dist/
+/.phase-output/
+/.pnpm-store/
+.env
+.env.*
+!.env.example
+*.log
+/runtime-data/

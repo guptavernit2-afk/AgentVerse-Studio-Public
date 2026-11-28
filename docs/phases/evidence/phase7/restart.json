@@ -1,0 +1,22 @@
+{
+  "mode": "Practice fixture",
+  "sha": "905ecf554dd09b13409d52b8e1c1475be42f5761",
+  "result": "PASS",
+  "transitions": [
+    {
+      "previousPid": 14,
+      "newPid": 46,
+      "persistedRows": 1
+    },
+    {
+      "previousPid": 46,
+      "newPid": 78,
+      "persistedRows": 1
+    },
+    {
+      "previousPid": 78,
+      "newPid": 110,
+      "persistedRows": 1
+    }
+  ]
+}

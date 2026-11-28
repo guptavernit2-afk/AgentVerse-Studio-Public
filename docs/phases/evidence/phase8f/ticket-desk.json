@@ -1,0 +1,595 @@
+{
+  "status": "FAIL",
+  "platform": "19dec68ea766da07e98f7be0ed35078c9f93e726",
+  "paidApiUsd": 0,
+  "mode": "LOCAL_QWEN",
+  "approvedDigest": "736408a1c805709569f24d5fb80ad3cc8d997bc63b887f09a685acd9f88f3513",
+  "approvedPlan": {
+    "title": "Print Ticket Desk",
+    "fields": [
+      "Ticket"
+    ],
+    "actions": [
+      "Issue",
+      "Redeem"
+    ],
+    "storage": "Local SQLite key/value records, retained across app restarts",
+    "persistent": true,
+    "steps": [
+      {
+        "action": "Issue",
+        "values": [
+          "Maple"
+        ],
+        "expected": "Issued"
+      },
+      {
+        "action": "Issue",
+        "values": [
+          "Maple"
+        ],
+        "expected": "Already issued"
+      },
+      {
+        "action": "Redeem",
+        "values": [
+          "Oak"
+        ],
+        "expected": "Unknown ticket"
+      },
+      {
+        "action": "Redeem",
+        "values": [
+          "Maple"
+        ],
+        "expected": "Redeemed"
+      },
+      {
+        "action": "Redeem",
+        "values": [
+          "Maple"
+        ],
+        "expected": "Already redeemed"
+      },
+      {
+        "action": "Issue",
+        "values": [
+          "Maple"
+        ],
+        "expected": "Already issued"
+      },
+      {
+        "action": "Issue",
+        "values": [
+          ""
+        ],
+        "expected": "Missing ticket"
+      },
+      {
+        "action": "Redeem",
+        "values": [
+          ""
+        ],
+        "expected": "Missing ticket"
+      }
+    ]
+  },
+  "baseline": {
+    "original": "eefb864c74141bba794c9d74bdfc46c193e2ddd6",
+    "suiteHash": "64f9961bac65b58e2ba4eb29c2f7acbfd9f115a592a62991e8631662b3963253",
+    "status": 404,
+    "requested": 1
+  },
+  "buildRequests": 1,
+  "buildHttpStatus": 409,
+  "successfulBuildReceipt": false,
+  "previewIssued": false,
+  "bestRound": 1,
+  "finalCandidate": "9df02d5337cbe3dfa9f1f1059fc7c96c21fea081",
+  "candidateTree": "5cbd794eaaf3a2b764b9dd216beb64a3935ecf7a",
+  "patchSha256": "9b45ccfb1cce9ca9ba40bf064cbbf28a1ec012e530b17c0242d21baef92ac056",
+  "replayCommit": "6770620d24049cafcf8e5252c97775ee51134366",
+  "replayTree": "5cbd794eaaf3a2b764b9dd216beb64a3935ecf7a",
+  "originalClean": true,
+  "verifiedParentage": true,
+  "rebasedRepairs": [
+    {
+      "round": 3,
+      "parentSha": "9df02d5337cbe3dfa9f1f1059fc7c96c21fea081",
+      "retainedSourceInPrompt": true,
+      "previouslyLostChecksInPrompt": [
+        "backend step 1",
+        "backend step 2",
+        "backend step 6",
+        "backend step 8",
+        "browser step 1",
+        "browser step 2"
+      ]
+    }
+  ],
+  "protectedCaseHash": "a44c2a01cf50f6bc989219f2636a30f77b3360e4ebd0680ab09360bbd1833104",
+  "selections": [
+    {
+      "round": 1,
+      "parentSha": "e42ccfa392920c39418b96b365b85bf1773aad98",
+      "sha": "9df02d5337cbe3dfa9f1f1059fc7c96c21fea081",
+      "retainedSha": "9df02d5337cbe3dfa9f1f1059fc7c96c21fea081",
+      "promoted": true,
+      "lost": [],
+      "gained": []
+    },
+    {
+      "round": 2,
+      "parentSha": "9df02d5337cbe3dfa9f1f1059fc7c96c21fea081",
+      "sha": "72f412bf425c3b8d55f3351562bb23d32bb3c94d",
+      "retainedSha": "9df02d5337cbe3dfa9f1f1059fc7c96c21fea081",
+      "promoted": false,
+      "lost": [
+        "backend step 1",
+        "backend step 2",
+        "backend step 6",
+        "backend step 8",
+        "browser step 1",
+        "browser step 2"
+      ],
+      "gained": [
+        "backend step 3"
+      ]
+    },
+    {
+      "round": 3,
+      "parentSha": "9df02d5337cbe3dfa9f1f1059fc7c96c21fea081",
+      "sha": "9df02d5337cbe3dfa9f1f1059fc7c96c21fea081",
+      "retainedSha": "9df02d5337cbe3dfa9f1f1059fc7c96c21fea081",
+      "promoted": false,
+      "lost": [],
+      "gained": []
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "sha": "9df02d5337cbe3dfa9f1f1059fc7c96c21fea081",
+      "api": {
+        "planned": 8,
+        "passed": 5,
+        "failed": 3,
+        "notRun": 0,
+        "observations": [
+          {
+            "step": 1,
+            "passed": true,
+            "detail": "Issued"
+          },
+          {
+            "step": 2,
+            "passed": true,
+            "detail": "Already issued"
+          },
+          {
+            "step": 3,
+            "passed": false,
+            "detail": "Expected \"Unknown ticket\", received HTTP 200 {\"result\":\"Already redeemed\"}"
+          },
+          {
+            "step": 4,
+            "passed": false,
+            "detail": "Expected \"Redeemed\", received HTTP 400 Action failed"
+          },
+          {
+            "step": 5,
+            "passed": false,
+            "detail": "Expected \"Already redeemed\", received HTTP 400 Action failed"
+          },
+          {
+            "step": 6,
+            "passed": true,
+            "detail": "Already issued"
+          },
+          {
+            "step": 7,
+            "passed": true,
+            "detail": "Missing ticket"
+          },
+          {
+            "step": 8,
+            "passed": true,
+            "detail": "Missing ticket"
+          }
+        ]
+      },
+      "browser": {
+        "planned": 8,
+        "passed": 2,
+        "failed": 1,
+        "notRun": 5,
+        "observations": [
+          {
+            "step": 1,
+            "passed": true,
+            "detail": "Issued"
+          },
+          {
+            "step": 2,
+            "passed": true,
+            "detail": "Already issued"
+          },
+          {
+            "step": 3,
+            "passed": false,
+            "detail": "TimeoutError: page.waitForFunction: Timeout 3000ms exceeded."
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "sha": "72f412bf425c3b8d55f3351562bb23d32bb3c94d",
+      "api": {
+        "planned": 8,
+        "passed": 2,
+        "failed": 6,
+        "notRun": 0,
+        "observations": [
+          {
+            "step": 1,
+            "passed": false,
+            "detail": "Expected \"Issued\", received HTTP 200 {\"result\":\"Missing ticket\"}"
+          },
+          {
+            "step": 2,
+            "passed": false,
+            "detail": "Expected \"Already issued\", received HTTP 200 {\"result\":\"Missing ticket\"}"
+          },
+          {
+            "step": 3,
+            "passed": true,
+            "detail": "Unknown ticket"
+          },
+          {
+            "step": 4,
+            "passed": false,
+            "detail": "Expected \"Redeemed\", received HTTP 200 {\"result\":\"Unknown ticket\"}"
+          },
+          {
+            "step": 5,
+            "passed": false,
+            "detail": "Expected \"Already redeemed\", received HTTP 200 {\"result\":\"Unknown ticket\"}"
+          },
+          {
+            "step": 6,
+            "passed": false,
+            "detail": "Expected \"Already issued\", received HTTP 200 {\"result\":\"Missing ticket\"}"
+          },
+          {
+            "step": 7,
+            "passed": true,
+            "detail": "Missing ticket"
+          },
+          {
+            "step": 8,
+            "passed": false,
+            "detail": "Expected \"Missing ticket\", received HTTP 200 {\"result\":\"Unknown ticket\"}"
+          }
+        ]
+      },
+      "browser": {
+        "planned": 8,
+        "passed": 0,
+        "failed": 1,
+        "notRun": 7,
+        "observations": [
+          {
+            "step": 1,
+            "passed": false,
+            "detail": "TimeoutError: page.waitForFunction: Timeout 3000ms exceeded."
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "sha": "9df02d5337cbe3dfa9f1f1059fc7c96c21fea081",
+      "api": {
+        "planned": 8,
+        "passed": 5,
+        "failed": 3,
+        "notRun": 0,
+        "observations": [
+          {
+            "step": 1,
+            "passed": true,
+            "detail": "Issued"
+          },
+          {
+            "step": 2,
+            "passed": true,
+            "detail": "Already issued"
+          },
+          {
+            "step": 3,
+            "passed": false,
+            "detail": "Expected \"Unknown ticket\", received HTTP 200 {\"result\":\"Already redeemed\"}"
+          },
+          {
+            "step": 4,
+            "passed": false,
+            "detail": "Expected \"Redeemed\", received HTTP 400 Action failed"
+          },
+          {
+            "step": 5,
+            "passed": false,
+            "detail": "Expected \"Already redeemed\", received HTTP 400 Action failed"
+          },
+          {
+            "step": 6,
+            "passed": true,
+            "detail": "Already issued"
+          },
+          {
+            "step": 7,
+            "passed": true,
+            "detail": "Missing ticket"
+          },
+          {
+            "step": 8,
+            "passed": true,
+            "detail": "Missing ticket"
+          }
+        ]
+      },
+      "browser": {
+        "planned": 8,
+        "passed": 2,
+        "failed": 1,
+        "notRun": 5,
+        "observations": [
+          {
+            "step": 1,
+            "passed": true,
+            "detail": "Issued"
+          },
+          {
+            "step": 2,
+            "passed": true,
+            "detail": "Already issued"
+          },
+          {
+            "step": 3,
+            "passed": false,
+            "detail": "TimeoutError: page.waitForFunction: Timeout 3000ms exceeded."
+          }
+        ]
+      }
+    }
+  ],
+  "workerReceipts": [
+    {
+      "name": "turn-1",
+      "complete": true,
+      "role": "backend",
+      "structuredRepair": false,
+      "reviewer": null,
+      "file": "server/operation.mjs",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "durationMs": 13410,
+      "promptHash": "6f3c1edf61adaea9f7dd0ab6665df41501734bb6c526a46e5fcb62d1e8681c7d",
+      "responseHash": "5ff2cb163508cb6aed0299e62452c56757623d6804f1f81230450a2fde3a7aca",
+      "sourceHash": "dd5e31f60816cc748d9d3ae1a35b00470f267684a9e4e629f92c103f07b32b4b",
+      "sha": "d0c18379c20764538e667da9e13db3d2ab8a0359"
+    },
+    {
+      "name": "turn-2",
+      "complete": true,
+      "role": "frontend",
+      "structuredRepair": false,
+      "reviewer": null,
+      "file": "client/index.html",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "durationMs": 10428,
+      "promptHash": "0ef6e0852f1f73c71b93bed9b95be2286d052b527f294c9244d92310f1184ba9",
+      "responseHash": "fb8bb342c6d62b43597d974c065cfec442779717ecf6b34c821691e6ecb221cb",
+      "sourceHash": "5de1e29087784be98beb0bada6dd8a2a44e8663852930c00cc15c09c035e4c0e",
+      "sha": "9df02d5337cbe3dfa9f1f1059fc7c96c21fea081"
+    },
+    {
+      "name": "turn-3",
+      "complete": true,
+      "role": "backend",
+      "structuredRepair": true,
+      "reviewer": {
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+        "durationMs": 24013,
+        "promptHash": "d5707f5b7f99ac96812362f9eccb33c6c701511ede78358e176b88f2bcd22546",
+        "responseHash": "f621e43904bce3c032f7919c9962d8c096497af8ccf18cbe4dc22a253faae2ee"
+      },
+      "file": "server/operation.mjs",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "durationMs": 13984,
+      "promptHash": "a300c198b80898ff55b55c6c908d2d4e8acf0a2410e5362f8977590c9b03ce24",
+      "responseHash": "77b96beb12de3371405c3a28f13b6cda03b821bf16d7925a0b6d06d2b24c8e14",
+      "sourceHash": "074de4c074880575923369ba20fbd6f36dcbc346c6e8310d51fe8ad99b429455",
+      "sha": "72f412bf425c3b8d55f3351562bb23d32bb3c94d"
+    },
+    {
+      "name": "turn-4",
+      "complete": true,
+      "role": "backend",
+      "structuredRepair": false,
+      "reviewer": {
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+        "durationMs": 23228,
+        "promptHash": "6cdc1feb0fb2b859e81d33645dba9cd09a1333d43cd2fe97dd29022fcb9fccd3",
+        "responseHash": "7b32ecf816b1153dfb84f628564dcc2a62ab7779bd1984e7bf05793003a45b63"
+      },
+      "file": "server/operation.mjs",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "durationMs": 19487,
+      "promptHash": "59d2a160a63197e5897f38c58e04dc5012697efaff272b42e01e88b1efb80d09",
+      "responseHash": "499436830d67c619f02cd6a0ec2849813cc47ce50a889f29a9d0d85a38a1ad40",
+      "sourceHash": "dd5e31f60816cc748d9d3ae1a35b00470f267684a9e4e629f92c103f07b32b4b",
+      "sha": "9df02d5337cbe3dfa9f1f1059fc7c96c21fea081"
+    }
+  ],
+  "publicReplay": {
+    "api": {
+      "planned": 8,
+      "passed": 5,
+      "failed": 3,
+      "notRun": 0,
+      "observations": [
+        {
+          "step": 1,
+          "passed": true,
+          "detail": "Issued"
+        },
+        {
+          "step": 2,
+          "passed": true,
+          "detail": "Already issued"
+        },
+        {
+          "step": 3,
+          "passed": false,
+          "detail": "Expected \"Unknown ticket\", received HTTP 200 {\"result\":\"Already redeemed\"}"
+        },
+        {
+          "step": 4,
+          "passed": false,
+          "detail": "Expected \"Redeemed\", received HTTP 400 Action failed"
+        },
+        {
+          "step": 5,
+          "passed": false,
+          "detail": "Expected \"Already redeemed\", received HTTP 400 Action failed"
+        },
+        {
+          "step": 6,
+          "passed": true,
+          "detail": "Already issued"
+        },
+        {
+          "step": 7,
+          "passed": true,
+          "detail": "Missing ticket"
+        },
+        {
+          "step": 8,
+          "passed": true,
+          "detail": "Missing ticket"
+        }
+      ]
+    },
+    "browser": {
+      "planned": 8,
+      "passed": 2,
+      "failed": 1,
+      "notRun": 5,
+      "observations": [
+        {
+          "step": 1,
+          "passed": true,
+          "detail": "Issued"
+        },
+        {
+          "step": 2,
+          "passed": true,
+          "detail": "Already issued"
+        },
+        {
+          "step": 3,
+          "passed": false,
+          "detail": "TimeoutError: page.waitForFunction: Timeout 3000ms exceeded."
+        }
+      ]
+    }
+  },
+  "heldOutReplay": {
+    "api": {
+      "planned": 8,
+      "passed": 3,
+      "failed": 5,
+      "notRun": 0,
+      "observations": [
+        {
+          "step": 1,
+          "passed": true,
+          "detail": "Issued"
+        },
+        {
+          "step": 2,
+          "passed": true,
+          "detail": "Issued"
+        },
+        {
+          "step": 3,
+          "passed": false,
+          "detail": "Expected \"Redeemed\", received HTTP 200 {\"result\":\"Already redeemed\"}"
+        },
+        {
+          "step": 4,
+          "passed": false,
+          "detail": "Expected \"Already issued\", received HTTP 200 {\"result\":\"Issued\"}"
+        },
+        {
+          "step": 5,
+          "passed": false,
+          "detail": "Expected \"Already issued\", received HTTP 200 {\"result\":\"Issued\"}"
+        },
+        {
+          "step": 6,
+          "passed": false,
+          "detail": "Expected \"Unknown ticket\", received HTTP 200 {\"result\":\"Already redeemed\"}"
+        },
+        {
+          "step": 7,
+          "passed": false,
+          "detail": "Expected \"Redeemed\", received HTTP 400 Action failed"
+        },
+        {
+          "step": 8,
+          "passed": true,
+          "detail": "Already redeemed"
+        }
+      ]
+    },
+    "browser": {
+      "planned": 8,
+      "passed": 2,
+      "failed": 1,
+      "notRun": 5,
+      "observations": [
+        {
+          "step": 1,
+          "passed": true,
+          "detail": "Issued"
+        },
+        {
+          "step": 2,
+          "passed": true,
+          "detail": "Issued"
+        },
+        {
+          "step": 3,
+          "passed": false,
+          "detail": "TimeoutError: page.waitForFunction: Timeout 3000ms exceeded."
+        }
+      ]
+    }
+  },
+  "screenshot": {
+    "action": "Redeem",
+    "values": [
+      "Oak"
+    ],
+    "expected": "Unknown ticket",
+    "observed": "Already redeemed",
+    "candidate": "9df02d5337cbe3dfa9f1f1059fc7c96c21fea081"
+  }
+}

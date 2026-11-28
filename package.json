@@ -1,0 +1,46 @@
+{
+  "name": "agentverse-studio",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": "26.13.1",
+    "pnpm": "11.25.0"
+  },
+  "scripts": {
+    "start": "node scripts/build-town.mjs && node scripts/town.ts",
+    "mission": "node scripts/mission.ts",
+    "studio": "node scripts/studio.ts",
+    "demo:local": "node scripts/local-repair.ts qwen --feedback",
+    "lint": "biome lint --error-on-warnings src tests checks scripts web",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json && node scripts/build-town.mjs",
+    "town": "node scripts/town.ts",
+    "test:unit": "node --test --test-reporter=tap tests/events.test.ts tests/local-module.test.ts",
+    "test:integration": "node --test --test-reporter=tap tests/fixture.test.ts",
+    "test:security": "node --test --test-reporter=tap tests/policy.test.ts",
+    "verify:phase": "node scripts/verify.mjs",
+    "prepare:scanner": "node scripts/prepare-scanner.mjs",
+    "probe:schema": "node scripts/probe-schema.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.10",
+    "@fontsource-variable/space-grotesk": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@types/node": "26.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "esbuild": "0.25.12",
+    "playwright-core": "1.58.2",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "lucide-react": "0.545.0",
+    "pixi.js-legacy": "7.4.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ws": "^8.23.0"
+  }
+}

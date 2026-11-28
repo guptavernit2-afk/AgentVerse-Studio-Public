@@ -1,0 +1,40 @@
+{
+  "result": "PASS",
+  "provider": "LOCAL_QWEN",
+  "repo": "bike-rental",
+  "input": "Typed in the browser",
+  "task": "The bike rental charges three dollars per hour. The backend rentalFee function currently returns the number of hours as the fee. Return the hours multiplied by three for every rental.",
+  "plan": [
+    {
+      "role": "frontend",
+      "goal": "Implement the rentalFee function to return the hours multiplied by three for every rental.",
+      "criterion": "Given rentalFee(4), expect 12."
+    },
+    {
+      "role": "integration",
+      "goal": "Verify that the stage outputs match the expected results.",
+      "criterion": "Given pipeline inputs [4], expect the stage outputs [12]."
+    }
+  ],
+  "base": "8d8e3722d2401882e6256c8eb0ebf0cc5f2e3014",
+  "sha": "82b3bfc510eabb2200597b38d3d06b94e8fcda5a",
+  "diff": "diff --git a/rental-fee.mjs b/rental-fee.mjs\nindex eb9cc1b..3c34b74 100644\n--- a/rental-fee.mjs\n+++ b/rental-fee.mjs\n@@ -1 +1 @@\n-export const rentalFee = hours => hours;\n+export const rentalFee = hours => hours * 3;\n\n",
+  "before": {
+    "tests": 3,
+    "pass": 1,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "after": {
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "criteria": 2,
+  "guardian": "NOT RUN for this supplementary holdout"
+}

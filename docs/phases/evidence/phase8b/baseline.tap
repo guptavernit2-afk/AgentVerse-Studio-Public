@@ -1,0 +1,120 @@
+TAP version 13
+# Subtest: open | Empty Journal Test
+not ok 1 - open | Empty Journal Test
+  ---
+  duration_ms: 471.5111
+  type: 'test'
+  location: '<private-run>/acceptance.test.mjs:78:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    GET /client/rainjournal.html returned HTTP 404
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<private-run>/acceptance.test.mjs:96:11)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: record | Record 10 mm on January 1st, 2023
+not ok 2 - record | Record 10 mm on January 1st, 2023
+  ---
+  duration_ms: 161.598
+  type: 'test'
+  location: '<private-run>/acceptance.test.mjs:78:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    GET /client/rainjournal.html returned HTTP 404
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<private-run>/acceptance.test.mjs:96:11)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: sum | Rain Journal Total Calculation
+not ok 3 - sum | Rain Journal Total Calculation
+  ---
+  duration_ms: 137.8397
+  type: 'test'
+  location: '<private-run>/acceptance.test.mjs:78:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    GET /client/rainjournal.html returned HTTP 404
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<private-run>/acceptance.test.mjs:96:11)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: reject | Record Negative Measurement
+not ok 4 - reject | Record Negative Measurement
+  ---
+  duration_ms: 136.1921
+  type: 'test'
+  location: '<private-run>/acceptance.test.mjs:78:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    GET /client/rainjournal.html returned HTTP 404
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<private-run>/acceptance.test.mjs:96:11)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: window | Test Vector 1
+not ok 5 - window | Test Vector 1
+  ---
+  duration_ms: 133.6559
+  type: 'test'
+  location: '<private-run>/acceptance.test.mjs:78:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    GET /client/rainjournal.html returned HTTP 404
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<private-run>/acceptance.test.mjs:96:11)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1542.4404

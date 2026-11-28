@@ -1,0 +1,28 @@
+[
+  {
+    "title": "Shelf Finder",
+    "candidate": "e71bbbe2ce8ec5f48e2083e4bc9c7b9781169527",
+    "tree": "eba69735bd020d7b359b335e0859b7a0b1099cc5",
+    "approved": {
+      "api": 7,
+      "browser": 7
+    },
+    "independent": {
+      "api": 7,
+      "browser": 7
+    }
+  },
+  {
+    "title": "Seed Tray Planner",
+    "candidate": "d7f64920c9c6b899eba3bc2a50cdae79b6a76dbd",
+    "tree": "a60b2f578da1d0e731ab252e506c2849acbf57a3",
+    "approved": {
+      "api": 7,
+      "browser": 7
+    },
+    "independent": {
+      "api": 5,
+      "browser": 5
+    }
+  }
+]

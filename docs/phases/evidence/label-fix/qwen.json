@@ -1,0 +1,185 @@
+{
+  "mode": "LOCAL_INFERENCE",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "modelRevision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+  "weightsSha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "runner": "llama-completion b12811 CPU",
+  "platformSource": "9dd6bd6d07b28149319e0a2d04012840e77e6043",
+  "criterion": "LABELS-01@1",
+  "checkSha256": "c1e70b8b9895b885cb8d672b931ebbfd43fb9f290cd3f7eddd12793630a120e1",
+  "verifierImage": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+  "promptSha256": "ac20114a03109a52a540428cd7b5c688bda99e2b0d2bf981fc2ad29c72916fc8",
+  "attempts": 1,
+  "history": [
+    {
+      "result": "PASS",
+      "after": {
+        "commit": "5dcdd5d54b768a613b9649a8d9e2e6ac4b5ed8c1",
+        "firstFailure": null,
+        "tree": "bef8cd8793baed400791b0a0c744aaa3d1bfd135",
+        "nodeExit": 0,
+        "passed": 6,
+        "total": 6,
+        "cases": [
+          {
+            "id": "empty",
+            "pass": true
+          },
+          {
+            "id": "mixed-case",
+            "pass": true
+          },
+          {
+            "id": "whitespace",
+            "pass": true
+          },
+          {
+            "id": "order",
+            "pass": true
+          },
+          {
+            "id": "interior-spaces",
+            "pass": true
+          },
+          {
+            "id": "object-key-labels",
+            "pass": true
+          }
+        ]
+      },
+      "response": "```javascript\r\nexport function normalizeLabels(labels) {\r\n  return labels.map(label => label.trim().toLowerCase()).filter(label => label !== '').filter((label, index, self) => self.indexOf(label) === index);\r\n}\r\n```",
+      "diff": "diff --git a/labels.mjs b/labels.mjs\nindex b47943c..a575394 100644\n--- a/labels.mjs\n+++ b/labels.mjs\n@@ -1,3 +1,3 @@\n export function normalizeLabels(labels) {\n-  return labels;\n+  return labels.map(label => label.trim().toLowerCase()).filter(label => label !== '').filter((label, index, self) => self.indexOf(label) === index);\n }\n",
+      "modelExit": 0,
+      "inferenceMs": 3813,
+      "instructionSha256": "ac20114a03109a52a540428cd7b5c688bda99e2b0d2bf981fc2ad29c72916fc8"
+    }
+  ],
+  "modelExit": 0,
+  "inferenceMs": 3813,
+  "paidApiCalls": 0,
+  "positiveControl": {
+    "commit": "6f8729ae1d43c135c6b27e6e422c54d3a9682886",
+    "firstFailure": null,
+    "tree": "19e24df70681ac4754fa9dd578cd584d5564d3c0",
+    "nodeExit": 0,
+    "passed": 6,
+    "total": 6,
+    "cases": [
+      {
+        "id": "empty",
+        "pass": true
+      },
+      {
+        "id": "mixed-case",
+        "pass": true
+      },
+      {
+        "id": "whitespace",
+        "pass": true
+      },
+      {
+        "id": "order",
+        "pass": true
+      },
+      {
+        "id": "interior-spaces",
+        "pass": true
+      },
+      {
+        "id": "object-key-labels",
+        "pass": true
+      }
+    ]
+  },
+  "originalClean": true,
+  "result": "PASS",
+  "before": {
+    "commit": "1afe21d3ab98299d9aa5e30f5c4f7fd1fad14859",
+    "firstFailure": {
+      "input": [
+        " FrontEnd ",
+        "FRONTEND",
+        " docs "
+      ],
+      "expected": [
+        "frontend",
+        "docs"
+      ],
+      "observed": [
+        " FrontEnd ",
+        "FRONTEND",
+        " docs "
+      ]
+    },
+    "tree": "c33f724752a2d03be282740d2f648743753705d0",
+    "nodeExit": 0,
+    "passed": 1,
+    "total": 6,
+    "cases": [
+      {
+        "id": "empty",
+        "pass": true
+      },
+      {
+        "id": "mixed-case",
+        "pass": false
+      },
+      {
+        "id": "whitespace",
+        "pass": false
+      },
+      {
+        "id": "order",
+        "pass": false
+      },
+      {
+        "id": "interior-spaces",
+        "pass": false
+      },
+      {
+        "id": "object-key-labels",
+        "pass": false
+      }
+    ]
+  },
+  "after": {
+    "commit": "5dcdd5d54b768a613b9649a8d9e2e6ac4b5ed8c1",
+    "firstFailure": null,
+    "tree": "bef8cd8793baed400791b0a0c744aaa3d1bfd135",
+    "nodeExit": 0,
+    "passed": 6,
+    "total": 6,
+    "cases": [
+      {
+        "id": "empty",
+        "pass": true
+      },
+      {
+        "id": "mixed-case",
+        "pass": true
+      },
+      {
+        "id": "whitespace",
+        "pass": true
+      },
+      {
+        "id": "order",
+        "pass": true
+      },
+      {
+        "id": "interior-spaces",
+        "pass": true
+      },
+      {
+        "id": "object-key-labels",
+        "pass": true
+      }
+    ]
+  },
+  "verifiedModule": {
+    "path": ".phase-output/labels-5dcdd5d54b768a613b9649a8d9e2e6ac4b5ed8c1.mjs",
+    "sha256": "454396fd814f199f9e5eef3b9b9dd9166dd110d83f4052d036522f136fd54ede"
+  },
+  "diff": "diff --git a/labels.mjs b/labels.mjs\nindex b47943c..a575394 100644\n--- a/labels.mjs\n+++ b/labels.mjs\n@@ -1,3 +1,3 @@\n export function normalizeLabels(labels) {\n-  return labels;\n+  return labels.map(label => label.trim().toLowerCase()).filter(label => label !== '').filter((label, index, self) => self.indexOf(label) === index);\n }\n",
+  "response": "```javascript\r\nexport function normalizeLabels(labels) {\r\n  return labels.map(label => label.trim().toLowerCase()).filter(label => label !== '').filter((label, index, self) => self.indexOf(label) === index);\r\n}\r\n```"
+}

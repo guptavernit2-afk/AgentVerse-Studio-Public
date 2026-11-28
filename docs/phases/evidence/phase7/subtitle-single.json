@@ -1,0 +1,50 @@
+{
+  "project": "subtitle",
+  "mode": "LOCAL_QWEN",
+  "method": "One coding agent, all functions in one prompt per turn",
+  "budget": 2,
+  "attempts": [
+    {
+      "turn": 1,
+      "sha": "33a41211d86d0904c4496554fe3c1098fd2d8274",
+      "rawHash": "738e3c5198e530cbdb9a0136fbd490b0ef95a50a6bdeed014007ebeb363ce595",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "durationMs": 4184,
+      "checks": [
+        {
+          "file": "cue.mjs",
+          "passed": false,
+          "error": "Module failed protected execution"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "sha": "cf9ad3d95e816c8f49f39309e219d5a10ab7b922",
+      "rawHash": "738e3c5198e530cbdb9a0136fbd490b0ef95a50a6bdeed014007ebeb363ce595",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "durationMs": 4358,
+      "checks": [
+        {
+          "file": "cue.mjs",
+          "passed": false,
+          "error": "Module failed protected execution"
+        }
+      ]
+    }
+  ],
+  "result": "FAIL",
+  "started": "2026-11-27T17:57:47.195Z",
+  "base": "2f5ff824831572c134f37c1e71a9d68f89962958",
+  "baseline": [
+    {
+      "tests": 3,
+      "pass": 1,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "finished": "2026-11-27T17:58:04.402Z"
+}

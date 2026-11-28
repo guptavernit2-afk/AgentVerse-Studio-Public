@@ -1,0 +1,109 @@
+[
+  {
+    "fixture": "parcel",
+    "attempts": [
+      {
+        "turn": "attempt-1.json",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "ms": 12092,
+        "outputHash": "926bf7f11a55aff09778b34597ebe5727d0d937d7530701c88a91c1ba57f4ee1",
+        "promptHash": "beba50ec5ed83693ba21978c8a5c4d960bfb137650d584e629ecac2c850678fc",
+        "validationError": null
+      }
+    ]
+  },
+  {
+    "fixture": "parcel",
+    "attempts": [
+      {
+        "turn": "attempt-1.json",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "ms": 12073,
+        "outputHash": "210f9ec42c634aca7afbe779765d790db069c96e27e9698b037b52523b9ff7b4",
+        "promptHash": "4822901747fb4b6a03d3305d43a91068d936760215f0abadaea050f9c9b0289b",
+        "validationError": null
+      }
+    ]
+  },
+  {
+    "fixture": "parcel",
+    "attempts": [
+      {
+        "turn": "attempt-1.json",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "ms": 11244,
+        "outputHash": "aa704d492aebb760725509ebc56ac5fadbbabfe2fd4dbde1bdfb01ebe4e2e62e",
+        "promptHash": "e205749c5a7eff6fbe9ed5e29438e87de2d7bb4cf4074aab82a865c98ce3800d",
+        "validationError": null
+      }
+    ]
+  },
+  {
+    "fixture": "parcel",
+    "attempts": [
+      {
+        "turn": "attempt-1.json",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "ms": 16404,
+        "outputHash": "baef76f6841d750e64666eed6d53fbf46cb6d95db11d1a79e1379909a7b09a59",
+        "promptHash": "f49fa21ab5e3119fe919b393fd44d77664aebbfd6cee40b891f40b0877b0464f",
+        "validationError": "Invalid text field"
+      },
+      {
+        "turn": "attempt-2.json",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "ms": 18230,
+        "outputHash": "baef76f6841d750e64666eed6d53fbf46cb6d95db11d1a79e1379909a7b09a59",
+        "promptHash": "b43aeb0b2a52f1d3b3d6103ca33d28cac67d42f103814285370202a28e88d45d",
+        "validationError": "Invalid text field"
+      }
+    ]
+  },
+  {
+    "fixture": "weather",
+    "attempts": [
+      {
+        "turn": "attempt-1.json",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "ms": 10337,
+        "outputHash": "0da1cea7c5bc158e1b6e2dc1e798aa0b12df6c3896b9ed8fe41962613c9ac937",
+        "promptHash": "a1e9904a5d585e818dfc2c450537907eee6c3ce1ad9b5ffc9f74899c5e23c798",
+        "validationError": "Duplicate task"
+      },
+      {
+        "turn": "attempt-2.json",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "ms": 11345,
+        "outputHash": "0ae96490bf91d588cbfa4eb8301f935b4d86d68a5d283b098a7c8f0028281043",
+        "promptHash": "97a2db780b49393998c22a347160d0a38761a8946d8670ccd49e1c2f54b63de1",
+        "validationError": "Duplicate task"
+      }
+    ]
+  },
+  {
+    "fixture": "weather",
+    "attempts": [
+      {
+        "turn": "attempt-1.json",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "ms": 10310,
+        "outputHash": "c21d79c87523e00879588612905f86f6457ec370be67e26944c71e94d401a460",
+        "promptHash": "a1e9904a5d585e818dfc2c450537907eee6c3ce1ad9b5ffc9f74899c5e23c798",
+        "validationError": null
+      }
+    ]
+  },
+  {
+    "fixture": "library",
+    "attempts": [
+      {
+        "turn": "attempt-1.json",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "ms": 11739,
+        "outputHash": "90cc5f2e6525ec22f1fc19320fe5a48884d6b69f96eb3a3bd4fd462cb057f7ad",
+        "promptHash": "1a1f66fcea25fc4440f9330cd962b49dc46b543a60d2c2d0dedd0b2aeeee9dde",
+        "validationError": null
+      }
+    ]
+  }
+]

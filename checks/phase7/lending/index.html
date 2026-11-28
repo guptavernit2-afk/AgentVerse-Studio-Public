@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tool Library · Lending desk</title><link rel="stylesheet" href="/desk.css"></head><body>
+<header><span class="mark" aria-hidden="true">TL</span><strong>Tool Library</strong><span class="desk">Circulation desk</span></header>
+<main><section class="intro"><h1>Lending desk<span>.</span></h1><label>As of <input id="today" type="date" required></label></section>
+<div class="layout"><section class="ledger"><div class="heading"><h2>Loan register</h2><label class="toggle"><input type="checkbox" id="filter"> Overdue only</label></div><p id="empty">No loans recorded.</p><ul id="loans"></ul></section>
+<section class="card"><h2>Check out a tool</h2><form id="checkout"><label>Tool<input name="tool" maxlength="80" required placeholder="e.g. Cordless drill"></label><label>Borrower<input name="borrower" maxlength="80" required></label><label>Due date<input name="due" type="date" required></label><button>Check out</button></form></section></div><p role="status" id="notice"></p></main><script type="module" src="/desk.js"></script></body></html>

@@ -1,0 +1,231 @@
+{
+  "result": "PASS",
+  "mission": "bd08de5d-15b1-4156-967c-8debf65510d6",
+  "revision": 2,
+  "sha": "b85d89bb6715f40e47a4fd3c3bcaed5de8620a75",
+  "steering": {
+    "oldDigest": "0b2395e0e6bfe0f93af3edb3b15454aca64be7b8599e63e0534a81496a421445",
+    "instruction": "Format the weight in grams. When grams equals 1 return '1 gram'. For every other value return the number followed by ' g'.",
+    "oldWorker": {
+      "task": "stage-2-weight-label",
+      "run": "deab44f2-5208-4195-b025-a0052b189c57",
+      "observed": "GENERATING",
+      "settled": "STALE"
+    },
+    "retained": {
+      "task": "stage-1-net-weight",
+      "run": "a5eb30f6-aff5-4cde-a6c0-fbdfd31122a1",
+      "sha": "4718e99722ade484ad089c7821baf27ddcd43c48"
+    },
+    "staleCommandHttp": 409,
+    "revisedRun": "c0983d00-2170-4994-825a-5a4aaae5e8f2",
+    "instructionInRecordedPrompt": true
+  },
+  "modules": [
+    {
+      "task": "stage-1-net-weight",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "assertions": [
+        {
+          "name": "loaded crate",
+          "pass": true
+        },
+        {
+          "name": "empty crate",
+          "pass": true
+        },
+        {
+          "name": "tare exceeds gross",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "task": "stage-2-weight-label",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "assertions": [
+        {
+          "name": "loaded display",
+          "pass": true
+        },
+        {
+          "name": "zero display",
+          "pass": true
+        },
+        {
+          "name": "small display",
+          "pass": true
+        },
+        {
+          "name": "Owner revision 2",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "pipeline": [
+    {
+      "name": "loaded crate #1",
+      "args": [
+        800,
+        150
+      ],
+      "expected": [
+        650,
+        "650 g"
+      ],
+      "actual": [
+        650,
+        "650 g"
+      ],
+      "passed": true
+    },
+    {
+      "name": "empty crate #2",
+      "args": [
+        120,
+        120
+      ],
+      "expected": [
+        0,
+        "0 g"
+      ],
+      "actual": [
+        0,
+        "0 g"
+      ],
+      "passed": true
+    },
+    {
+      "name": "tare exceeds gross #3",
+      "args": [
+        60,
+        100
+      ],
+      "expected": [
+        0,
+        "0 g"
+      ],
+      "actual": [
+        0,
+        "0 g"
+      ],
+      "passed": true
+    },
+    {
+      "name": "Owner revision 2",
+      "args": [
+        11,
+        10
+      ],
+      "expected": [
+        1,
+        "1 gram"
+      ],
+      "actual": [
+        1,
+        "1 gram"
+      ],
+      "passed": true
+    },
+    {
+      "name": "Phase 4 approved criterion",
+      "args": [
+        11,
+        10
+      ],
+      "expected": [
+        1,
+        "1 gram"
+      ],
+      "actual": [
+        1,
+        "1 gram"
+      ],
+      "passed": true
+    }
+  ],
+  "retainedWorkerRetested": true,
+  "guardian": {
+    "role": "guardian",
+    "identity": "e1eabaec-e17a-4010-9335-2417e30878a2",
+    "verdict": "accept",
+    "finding": "The code satisfies all the criteria.",
+    "artifact": "e769e6545eb551825b2f1aa0c377bd4b155f9c7b6e820773bec397cc4ba5b954",
+    "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+    "promptHash": "7f4cc71b06aeb1b26061f6907701fea02025fd7dda556806206d928c90f6595f",
+    "responseHash": "fc32d7c4da0c7a9cbb2a1875f7e90baa478d38673a511c11efc59dcf037ce59c"
+  },
+  "ownerApproval": "fb88e87072e2480674e12988706bd12a9d57208f2d0da3a6999da5c23dec561d",
+  "fencedWhileRunning": true,
+  "archiveMatchesGit": true,
+  "rejectedExport": 409,
+  "preview": {
+    "outputs": [
+      1,
+      "1 gram"
+    ],
+    "cookieSent": false,
+    "distinctHost": true,
+    "stopped": true
+  },
+  "export": {
+    "files": [
+      "AGENTVERSE-DELIVERY.json",
+      "AGENTVERSE-README.txt",
+      "net-weight.cases.json",
+      "net-weight.mjs",
+      "net-weight.test.mjs",
+      "weight-label.cases.json",
+      "weight-label.mjs",
+      "weight-label.test.mjs"
+    ],
+    "sha256": "c63df5c7644b7c7ceb6223a68be40f2092161b2d4f914a3788124ff285edcab2"
+  },
+  "restored": {
+    "artifact": "fb88e87072e2480674e12988706bd12a9d57208f2d0da3a6999da5c23dec561d",
+    "from": "b85d89bb6715f40e47a4fd3c3bcaed5de8620a75",
+    "sha": "0e2d544827c2e0688e32485104c54c5865ab3b36",
+    "workspace": "81c585cb-a2b5-42a4-ba02-0ac8cc1b2775",
+    "tests": [
+      {
+        "task": "stage-1-net-weight",
+        "counts": {
+          "tests": 3,
+          "pass": 3,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "task": "stage-2-weight-label",
+        "counts": {
+          "tests": 3,
+          "pass": 3,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    ],
+    "pipeline": 5,
+    "receipt": "c71fac25cb14ae38dca7549b5ee36397fcfce6640119d6e33368e2dd8dfbf2c7"
+  }
+}

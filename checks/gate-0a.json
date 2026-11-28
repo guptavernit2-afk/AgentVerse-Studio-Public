@@ -1,0 +1,9 @@
+{
+  "fresh-checkout": ["preflight", "frozen-install"],
+  "quality": ["lint", "typecheck", "unit", "integration", "security", "build", "built-fixture"],
+  "mock-observations": ["unit", "integration", "built-fixture"],
+  "independent-proof": ["integration", "security", "built-fixture"],
+  "separate-roots": ["integration", "security"],
+  "secret-exclusion": ["tracked-secret-scan", "scanner-positive-control", "evidence-secret-scan"],
+  "runtime-decision": ["decision-records"]
+}

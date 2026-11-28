@@ -1,0 +1,17 @@
+{
+  "scanner": "8.30.0",
+  "checks": [
+    {
+      "name": "extracted delivery trees",
+      "exit": 0
+    },
+    {
+      "name": "public receipts, screenshots and patches",
+      "exit": 0
+    },
+    {
+      "name": "Phase 7 closeout",
+      "exit": 0
+    }
+  ]
+}

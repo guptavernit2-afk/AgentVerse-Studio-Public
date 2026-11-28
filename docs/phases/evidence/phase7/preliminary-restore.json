@@ -1,0 +1,10 @@
+{
+  "result": "FAIL",
+  "platformCommit": "f649cf1795f738b88bf74128239c5a0c60e04448",
+  "startedUtc": "2026-11-27T18:00:57.674Z",
+  "finishedUtc": "2026-11-27T18:18:00.125Z",
+  "step": "Independent two-project replay and cold restore",
+  "exit": 1,
+  "earlierStepsPassed": 23,
+  "reason": "The attestation required the restored mission to be eligible. Its original proof was bound to an earlier verifier and was ineligible. The final candidate explicitly checks this denial and obtains fresh proof on a scratch copy."
+}

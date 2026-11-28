@@ -1,0 +1,315 @@
+{
+  "gate": "0A",
+  "mode": "MOCK",
+  "live": "NOT RUN",
+  "result": "PASS",
+  "candidate": "37241127ff74609f945b05dff1b80cbcb1303969",
+  "startedUtc": "2026-11-27T13:57:49.565Z",
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v26.13.1",
+    "git": "git version 2.55.0.windows.4",
+    "pnpm": "11.25.0",
+    "gitleaks": "8.30.0"
+  },
+  "steps": [
+    {
+      "id": "pnpm-version",
+      "argv": [
+        "pnpm",
+        "--version"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "durationMs": 358
+    },
+    {
+      "id": "scanner-version",
+      "argv": [
+        "gitleaks",
+        "version"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "durationMs": 245
+    },
+    {
+      "id": "preflight",
+      "detail": "Clean Git checkout; exact tools; node_modules absent."
+    },
+    {
+      "id": "frozen-install",
+      "argv": [
+        "pnpm",
+        "install",
+        "--offline",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--store-dir",
+        "<store>"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "durationMs": 593
+    },
+    {
+      "id": "lint",
+      "argv": [
+        "pnpm",
+        "run",
+        "lint"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "durationMs": 493
+    },
+    {
+      "id": "typecheck",
+      "argv": [
+        "pnpm",
+        "run",
+        "typecheck"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "durationMs": 2162
+    },
+    {
+      "id": "unit",
+      "argv": [
+        "pnpm",
+        "run",
+        "test:unit"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "durationMs": 588,
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - accepts typed start, tool and end observations",
+        "ok 2 - rejects unknown event shapes, capabilities and modes",
+        "ok 3 - preserves generated code in one fenced response with surrounding prose",
+        "ok 4 - rejects ambiguous blocks, missing exports and unsupported output"
+      ]
+    },
+    {
+      "id": "integration",
+      "argv": [
+        "pnpm",
+        "run",
+        "test:integration"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "durationMs": 2202,
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - real external Git fixture goes red to green on distinct immutable commits, preserving the original"
+      ]
+    },
+    {
+      "id": "security",
+      "argv": [
+        "pnpm",
+        "run",
+        "test:security"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "durationMs": 4625,
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - provider narration cannot override a failing candidate",
+        "ok 2 - acceptance suite content is frozen before execution",
+        "ok 3 - unexpected package test script rejects the candidate tree",
+        "ok 4 - only known benign fixture bytes at an exact SHA may execute on the host",
+        "ok 5 - canonical root check rejects nesting, identity and directory aliases",
+        "ok 6 - mock refuses a multiply-linked input without modifying the other file"
+      ]
+    },
+    {
+      "id": "build",
+      "argv": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "durationMs": 1768
+    },
+    {
+      "id": "built-fixture",
+      "detail": "Compiled adapter; independent protected test at baseline and candidate. See fixture."
+    },
+    {
+      "id": "decision-records",
+      "detail": [
+        "docs/adr/0001-stack.md",
+        "docs/adr/0002-runtime.md",
+        "docs/adr/0003-isolation.md",
+        "docs/research/comparison.md",
+        "docs/security/phase-0.md",
+        "docs/phases/0a-plan.md",
+        "AGENTS.md",
+        "README.md"
+      ]
+    },
+    {
+      "id": "tracked-secret-scan",
+      "argv": [
+        "gitleaks",
+        "dir",
+        "--no-banner",
+        "--redact=100",
+        "--exit-code=23",
+        "<tracked-secret-scan>"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "durationMs": 416,
+      "files": 77
+    },
+    {
+      "id": "scanner-positive-control",
+      "argv": [
+        "gitleaks",
+        "dir",
+        "--no-banner",
+        "--redact=100",
+        "--exit-code=23",
+        "<scanner-positive-control>"
+      ],
+      "exit": 23,
+      "expected": 23,
+      "durationMs": 337
+    },
+    {
+      "id": "evidence-secret-scan",
+      "argv": [
+        "gitleaks",
+        "dir",
+        "--no-banner",
+        "--redact=100",
+        "--exit-code=23",
+        "<evidence-secret-scan>"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "durationMs": 330
+    }
+  ],
+  "fixture": {
+    "mode": "MOCK",
+    "layout": "external sibling original, worker and verifier; independent Git metadata",
+    "base": "5dc981165323d1f6a6b97612b4e473264c604bb7",
+    "candidate": "0b18ae6675dc597d4ae704f21945220bbd387c76",
+    "originalHead": "5dc981165323d1f6a6b97612b4e473264c604bb7",
+    "originalClean": true,
+    "events": [
+      {
+        "mode": "MOCK",
+        "type": "attempt.started"
+      },
+      {
+        "mode": "MOCK",
+        "type": "tool.started",
+        "tool": "fixture.patch"
+      },
+      {
+        "mode": "MOCK",
+        "type": "tool.finished",
+        "tool": "fixture.patch"
+      },
+      {
+        "mode": "MOCK",
+        "type": "attempt.completed"
+      }
+    ],
+    "before": {
+      "requirementRevision": "REQ-SUM@1",
+      "criterion": "CR-SUM-01",
+      "checkRevision": "sum@1",
+      "verifier": "platform-node-test",
+      "candidate": "5dc981165323d1f6a6b97612b4e473264c604bb7",
+      "tree": "3952cfe21b8f19ae6015ead3233397d859888b4b",
+      "suiteSha256": "b08a87b9d0eb638a3f9e3963fda220d6e23dfe1e69b7a7cca114d95ea8ddad1c",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "acceptance.test.mjs"
+      ],
+      "exit": 1,
+      "durationMs": 173,
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0
+      },
+      "observations": [
+        "not ok 1 - CR-SUM-01 adds two signed integers",
+        "# tests 1",
+        "# pass 0",
+        "# fail 1",
+        "# skipped 0"
+      ]
+    },
+    "after": {
+      "requirementRevision": "REQ-SUM@1",
+      "criterion": "CR-SUM-01",
+      "checkRevision": "sum@1",
+      "verifier": "platform-node-test",
+      "candidate": "0b18ae6675dc597d4ae704f21945220bbd387c76",
+      "tree": "f317dfae76d0f1bf37597b07ee7d76ad31f66ac0",
+      "suiteSha256": "b08a87b9d0eb638a3f9e3963fda220d6e23dfe1e69b7a7cca114d95ea8ddad1c",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "acceptance.test.mjs"
+      ],
+      "exit": 0,
+      "durationMs": 174,
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      },
+      "observations": [
+        "ok 1 - CR-SUM-01 adds two signed integers",
+        "# tests 1",
+        "# pass 1",
+        "# fail 0",
+        "# skipped 0"
+      ]
+    },
+    "diff": "diff --git a/sum.mjs b/sum.mjs\nindex 2abed46..bc5f04d 100644\n--- a/sum.mjs\n+++ b/sum.mjs\n@@ -1 +1 @@\n-export const sum = (a, b) => a - b;\n+export const sum = (a, b) => a + b;\n"
+  },
+  "finishedUtc": "2026-11-27T13:58:05.848Z"
+}

@@ -1,0 +1,1237 @@
+{
+  "result": "PASS",
+  "kind": "Corrective replay on the previously seen frozen repo",
+  "base": "8007a40fbf79c20f5811117af9aa987a0c8a10ea",
+  "mode": "LOCAL_QWEN",
+  "mission": "0ba48674-00f4-456e-bf0a-0b26e03ec56b",
+  "started": "2026-11-27T17:55:51.391Z",
+  "finished": "2026-11-27T18:01:10.436Z",
+  "elapsedSeconds": 319,
+  "paidApiUSD": 0,
+  "tokenUsage": "Not recorded by local adapter",
+  "originalClean": true,
+  "oracle": "e09e74a55ed274c427fff1e39703f8e24fca58c96d847a649fcc3844254a1e31",
+  "budget": {
+    "used": 5,
+    "budget": 8
+  },
+  "attempts": [
+    {
+      "id": "d9eb0efc-396f-4e54-b50e-607d292d822a",
+      "mode": "LOCAL_QWEN",
+      "state": "CANCELLED",
+      "file": "03-view.mjs",
+      "states": [
+        "ENROLLED",
+        "BASELINE",
+        "GENERATING",
+        "CANCELLING",
+        "CANCELLED"
+      ],
+      "proposedTurns": 1,
+      "started": "2026-11-27T17:56:35.978Z",
+      "finished": "2026-11-27T17:56:38.737Z",
+      "responseHashes": [],
+      "checks": []
+    },
+    {
+      "id": "f232f338-1f00-42eb-9ee6-6bb25350041c",
+      "mode": "LOCAL_QWEN",
+      "state": "REVIEW",
+      "file": "01-state.mjs",
+      "states": [
+        "ENROLLED",
+        "BASELINE",
+        "GENERATING",
+        "CHECKING",
+        "REVIEW"
+      ],
+      "proposedTurns": 1,
+      "started": "2026-11-27T17:56:41.897Z",
+      "finished": "2026-11-27T17:57:02.025Z",
+      "responseHashes": [
+        "9a9cbf94f353ab84991f842b2ed30c462f722e7116dcfaa3e6a31a1c03baf396"
+      ],
+      "checks": [
+        {
+          "candidate": "a38ae965953900c26d204030dc5838f104741069",
+          "passed": true,
+          "native": {
+            "tests": 3,
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "assertions": [
+            {
+              "name": "open",
+              "pass": true
+            },
+            {
+              "name": "past due",
+              "pass": true
+            },
+            {
+              "name": "returned",
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9efd4dd7-d8f9-4db0-bd58-cc2aa95c1993",
+      "mode": "LOCAL_QWEN",
+      "state": "REVIEW",
+      "file": "03-view.mjs",
+      "states": [
+        "ENROLLED",
+        "BASELINE",
+        "GENERATING",
+        "CHECKING",
+        "RETRY",
+        "GENERATING",
+        "CHECKING",
+        "REVIEW"
+      ],
+      "proposedTurns": 2,
+      "started": "2026-11-27T17:56:43.659Z",
+      "finished": "2026-11-27T17:57:14.338Z",
+      "responseHashes": [
+        "fa703f8b1ffb8fb387df3841c458dc3b345cb7aa10743d7af9d597e3bcdd9a83",
+        "679858d5ec0a34bf43b4f74a0a3a1bf00c647f7af499b82da5659fc0b4ae1679"
+      ],
+      "checks": [
+        {
+          "candidate": "07ca163e59a1c70e7eded70b0d2b3b2fa5ea832b",
+          "passed": false,
+          "native": {
+            "tests": 2,
+            "pass": 0,
+            "fail": 2,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "assertions": [
+            {
+              "name": "loan badge",
+              "pass": false,
+              "args": [
+                {
+                  "status": "open"
+                }
+              ],
+              "expected": {
+                "text": "On loan",
+                "overdue": false
+              },
+              "actual": {
+                "text": "open",
+                "overdue": false
+              }
+            },
+            {
+              "name": "returned badge",
+              "pass": false,
+              "args": [
+                {
+                  "status": "returned"
+                }
+              ],
+              "expected": {
+                "text": "Returned",
+                "overdue": false
+              },
+              "actual": {
+                "text": "returned",
+                "overdue": false
+              }
+            },
+            {
+              "name": "Owner revision 2",
+              "pass": false,
+              "args": [
+                {
+                  "status": "overdue"
+                }
+              ],
+              "expected": {
+                "text": "Overdue",
+                "overdue": true
+              },
+              "actual": {
+                "text": "overdue",
+                "overdue": true
+              }
+            }
+          ]
+        },
+        {
+          "candidate": "06991560c6e0d4ca785313695af291db37b61e3f",
+          "passed": true,
+          "native": {
+            "tests": 2,
+            "pass": 2,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "assertions": [
+            {
+              "name": "loan badge",
+              "pass": true
+            },
+            {
+              "name": "returned badge",
+              "pass": true
+            },
+            {
+              "name": "Owner revision 2",
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1ff41cf0-95e0-4c49-ab40-a49497290950",
+      "mode": "LOCAL_QWEN",
+      "state": "FAILED",
+      "file": "02-wire.mjs",
+      "states": [
+        "ENROLLED",
+        "BASELINE",
+        "GENERATING",
+        "FAILED"
+      ],
+      "proposedTurns": 1,
+      "started": "2026-11-27T17:57:15.949Z",
+      "finished": "2026-11-27T17:57:25.333Z",
+      "responseHashes": [
+        "d261704927dc9ee34ba97d64787a6574064ecd5dac35010b415233e01d5df21b"
+      ],
+      "checks": []
+    },
+    {
+      "id": "3ae7e72d-adea-400d-8d82-356d9a963e1e",
+      "mode": "LOCAL_QWEN",
+      "state": "REVIEW",
+      "file": "02-wire.mjs",
+      "states": [
+        "ENROLLED",
+        "BASELINE",
+        "GENERATING",
+        "CHECKING",
+        "REVIEW"
+      ],
+      "proposedTurns": 1,
+      "started": "2026-11-27T17:58:06.227Z",
+      "finished": "2026-11-27T17:58:19.811Z",
+      "responseHashes": [
+        "f30463bae12c28d49e2b92cc9bebb9bd2f0923547a81509a38a8417f1b7e620c"
+      ],
+      "checks": [
+        {
+          "candidate": "86e40c608ae71c3d4b8aedd09b5dfa71133bc06c",
+          "passed": true,
+          "native": {
+            "tests": 3,
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "assertions": [
+            {
+              "name": "open DTO",
+              "pass": true
+            },
+            {
+              "name": "return DTO",
+              "pass": true
+            },
+            {
+              "name": "late DTO",
+              "pass": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "task": null,
+      "kind": "PLAN_PROPOSED",
+      "utc": "2026-11-27T17:56:31.177Z"
+    },
+    {
+      "rev": 1,
+      "task": null,
+      "kind": "APPROVED",
+      "utc": "2026-11-27T17:56:32.427Z"
+    },
+    {
+      "rev": 1,
+      "task": null,
+      "kind": "CONTRACT_PROPOSED",
+      "utc": "2026-11-27T17:56:33.106Z"
+    },
+    {
+      "rev": 1,
+      "task": null,
+      "kind": "CONTRACT_APPROVED",
+      "utc": "2026-11-27T17:56:33.604Z"
+    },
+    {
+      "rev": 1,
+      "task": "stage-3-loan-view",
+      "kind": "LEASE_RESERVED",
+      "utc": "2026-11-27T17:56:34.847Z"
+    },
+    {
+      "rev": 1,
+      "task": "stage-3-loan-view",
+      "kind": "RUN_ATTACHED",
+      "utc": "2026-11-27T17:56:35.978Z"
+    },
+    {
+      "rev": 1,
+      "task": "stage-3-loan-view",
+      "kind": "WORK_FENCED",
+      "utc": "2026-11-27T17:56:38.729Z"
+    },
+    {
+      "rev": 2,
+      "task": null,
+      "kind": "PLAN_PROPOSED",
+      "utc": "2026-11-27T17:56:38.729Z"
+    },
+    {
+      "rev": 1,
+      "task": "stage-3-loan-view",
+      "kind": "STALE",
+      "utc": "2026-11-27T17:56:38.739Z"
+    },
+    {
+      "rev": 2,
+      "task": null,
+      "kind": "APPROVED",
+      "utc": "2026-11-27T17:56:39.235Z"
+    },
+    {
+      "rev": 2,
+      "task": null,
+      "kind": "CONTRACT_PROPOSED",
+      "utc": "2026-11-27T17:56:39.934Z"
+    },
+    {
+      "rev": 2,
+      "task": null,
+      "kind": "CONTRACT_APPROVED",
+      "utc": "2026-11-27T17:56:40.416Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-1-loan-state",
+      "kind": "LEASE_RESERVED",
+      "utc": "2026-11-27T17:56:40.752Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-1-loan-state",
+      "kind": "RUN_ATTACHED",
+      "utc": "2026-11-27T17:56:41.898Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-3-loan-view",
+      "kind": "LEASE_RESERVED",
+      "utc": "2026-11-27T17:56:42.563Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-3-loan-view",
+      "kind": "RUN_ATTACHED",
+      "utc": "2026-11-27T17:56:43.661Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-1-loan-state",
+      "kind": "REVIEW",
+      "utc": "2026-11-27T17:57:02.084Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-3-loan-view",
+      "kind": "REVIEW",
+      "utc": "2026-11-27T17:57:14.415Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-2-wire-status",
+      "kind": "LEASE_RESERVED",
+      "utc": "2026-11-27T17:57:14.418Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-2-wire-status",
+      "kind": "RUN_ATTACHED",
+      "utc": "2026-11-27T17:57:15.952Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-2-wire-status",
+      "kind": "FAILED",
+      "utc": "2026-11-27T17:57:25.337Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-2-wire-status",
+      "kind": "RETRY_REQUESTED",
+      "utc": "2026-11-27T17:58:04.738Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-2-wire-status",
+      "kind": "LEASE_RESERVED",
+      "utc": "2026-11-27T17:58:04.861Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-2-wire-status",
+      "kind": "RUN_ATTACHED",
+      "utc": "2026-11-27T17:58:06.231Z"
+    },
+    {
+      "rev": 2,
+      "task": "stage-2-wire-status",
+      "kind": "REVIEW",
+      "utc": "2026-11-27T17:58:19.879Z"
+    },
+    {
+      "rev": 2,
+      "task": "handoff",
+      "kind": "INTEGRATED",
+      "utc": "2026-11-27T17:58:45.734Z"
+    },
+    {
+      "rev": 2,
+      "task": null,
+      "kind": "CHECKS_RECORDED",
+      "utc": "2026-11-27T17:59:12.043Z"
+    },
+    {
+      "rev": 2,
+      "task": null,
+      "kind": "GUARDIAN_REVIEWED",
+      "utc": "2026-11-27T17:59:52.593Z"
+    },
+    {
+      "rev": 2,
+      "task": null,
+      "kind": "DELIVERY_CHECKED",
+      "utc": "2026-11-27T18:00:16.672Z"
+    },
+    {
+      "rev": 2,
+      "task": null,
+      "kind": "RELEASE_APPROVED",
+      "utc": "2026-11-27T18:00:47.137Z"
+    }
+  ],
+  "baseline": {
+    "sha": "8007a40fbf79c20f5811117af9aa987a0c8a10ea",
+    "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+    "cases": [
+      {
+        "name": "empty register",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "checkout",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "duplicate checkout",
+        "status": 409,
+        "passed": true
+      },
+      {
+        "name": "overdue after restart",
+        "status": 200,
+        "passed": false
+      },
+      {
+        "name": "due today",
+        "status": 200,
+        "passed": false
+      },
+      {
+        "name": "return",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "return persisted",
+        "status": 200,
+        "passed": false
+      }
+    ],
+    "passed": false
+  },
+  "sha": "4efd994bd507e7d988ac20f6b27819e979a6288b",
+  "zip": "a0744eaa3f9f96489ed1e5675688f9666808f8d559526eb5aed13400858dda5f",
+  "delivery": {
+    "mission": "0ba48674-00f4-456e-bf0a-0b26e03ec56b",
+    "revision": 2,
+    "plan": "d4b29f69f0d4268f8db083d50c503e3af45b278d2ff73d3d7560c65a6b59463f",
+    "contract": "95435c8667dac2c2bb0482bcaede7e7111c8cfde068cb8b75de416f2f5a3e617",
+    "base": "8007a40fbf79c20f5811117af9aa987a0c8a10ea",
+    "sha": "4efd994bd507e7d988ac20f6b27819e979a6288b",
+    "runner": "a95013146f9029793947c1eafda0931dd8c3e0ffae22485a7615b3c7e4af1b9b",
+    "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+    "binding": "51322cbd606d3074da6d97f663661eb25e6d68aff6dd77c0b08f9373661e538f",
+    "artifact": "8e277fa3fa0d9726177badc59e5760a643a0efa3b6993dd24e0814f20b5d7711",
+    "verifiedAt": "2026-11-27T17:59:04.344Z",
+    "guardian": {
+      "role": "guardian",
+      "identity": "b24a4836-1707-4637-abcc-ba2faa33bce6",
+      "verdict": "accept",
+      "finding": "The code satisfies all the criteria.",
+      "artifact": "8e277fa3fa0d9726177badc59e5760a643a0efa3b6993dd24e0814f20b5d7711",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "cfcc22aa2e65ec4a9c1c1979162261b135c2a01dc00336d9391d7d7fb15a3e3d",
+      "responseHash": "fc32d7c4da0c7a9cbb2a1875f7e90baa478d38673a511c11efc59dcf037ce59c"
+    },
+    "criteria": [
+      {
+        "id": "stage-1-loan-state",
+        "requirement": "Implement the loanState function in the backend to return the appropriate status based on the loan's due date, today's date, and whether it has been returned.",
+        "criterion": "Given loanState({\"due\":\"2026-01-15\",\"today\":\"2026-01-15\",\"returned\":false}), expect \"OUT\".",
+        "role": "backend",
+        "workerRun": "f232f338-1f00-42eb-9ee6-6bb25350041c",
+        "workerCommit": "a38ae965953900c26d204030dc5838f104741069",
+        "commit": "4efd994bd507e7d988ac20f6b27819e979a6288b",
+        "check": {
+          "example": {
+            "name": "open",
+            "args": [
+              {
+                "due": "2026-01-15",
+                "today": "2026-01-15",
+                "returned": false
+              }
+            ],
+            "expected": "OUT"
+          },
+          "test": "01-state.test.mjs",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "01-state.test.mjs"
+          ],
+          "exit": 0,
+          "durationMs": 347,
+          "testHash": "43408ff962433c318be36e388417ab6b26c3c3b5b147e6f37ac64399945ebf84",
+          "suiteHash": "5f3ef77671acb7d29c4f345a2b43fc34cdde6da1e6ac1797c88e0793c3a3f050",
+          "result": {
+            "name": "open",
+            "pass": true
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "stage-2-wire-status",
+        "requirement": "Implement the wireStatus function in the connector to translate the loanState status into the appropriate HTTP status DTO.",
+        "criterion": "Given wireStatus(\"OUT\"), expect {\"status\":\"open\"}.",
+        "role": "connector",
+        "workerRun": "3ae7e72d-adea-400d-8d82-356d9a963e1e",
+        "workerCommit": "86e40c608ae71c3d4b8aedd09b5dfa71133bc06c",
+        "commit": "4efd994bd507e7d988ac20f6b27819e979a6288b",
+        "check": {
+          "example": {
+            "name": "open DTO",
+            "args": [
+              "OUT"
+            ],
+            "expected": {
+              "status": "open"
+            }
+          },
+          "test": "02-wire.test.mjs",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "02-wire.test.mjs"
+          ],
+          "exit": 0,
+          "durationMs": 348,
+          "testHash": "bd623865ae0c8e65d9045a5438108cbba1dddc06c59f701d565663b27ad32517",
+          "suiteHash": "911eb1421cd54da57a841392f0a4ead5900b6ae5a1842a030db928fe062e290c",
+          "result": {
+            "name": "open DTO",
+            "pass": true
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "stage-3-loan-view",
+        "requirement": "Implement loanView(dto). Return {text:'Overdue',overdue:true} for status overdue, {text:'Returned',overdue:false} for returned and {text:'On loan',overdue:false} for open. The Overdue only filter uses this flag.",
+        "criterion": "Given loanView({\"status\":\"overdue\"}), expect {\"text\":\"Overdue\",\"overdue\":true}.",
+        "role": "frontend",
+        "workerRun": "9efd4dd7-d8f9-4db0-bd58-cc2aa95c1993",
+        "workerCommit": "06991560c6e0d4ca785313695af291db37b61e3f",
+        "commit": "4efd994bd507e7d988ac20f6b27819e979a6288b",
+        "check": {
+          "example": {
+            "name": "Owner revision 2",
+            "args": [
+              {
+                "status": "overdue"
+              }
+            ],
+            "expected": {
+              "text": "Overdue",
+              "overdue": true
+            }
+          },
+          "test": "03-view.test.mjs",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "03-view.test.mjs"
+          ],
+          "exit": 0,
+          "durationMs": 363,
+          "testHash": "4df1bc53d6f5d4a3bc9f09b0f483e3a2413b7c3a9a38a0442b34f0241813cad9",
+          "suiteHash": "9710286565706b922a171c9142a6fb8a4191fee095bbeb48a2b452c0105ed81e",
+          "result": {
+            "name": "Owner revision 2",
+            "pass": true
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "handoff",
+        "requirement": "Verify that the pipeline inputs and outputs match the expected results.",
+        "criterion": "Given pipeline inputs [{\"due\":\"2026-01-11\",\"today\":\"2026-01-15\",\"returned\":false}], expect the stage outputs [\"LATE\",{\"status\":\"overdue\"},{\"text\":\"Overdue\",\"overdue\":true}].",
+        "role": "integration",
+        "workerRun": null,
+        "workerCommit": null,
+        "commit": "4efd994bd507e7d988ac20f6b27819e979a6288b",
+        "check": {
+          "pipeline": "95435c8667dac2c2bb0482bcaede7e7111c8cfde068cb8b75de416f2f5a3e617",
+          "example": {
+            "name": "Phase 4 approved criterion",
+            "args": [
+              {
+                "due": "2026-01-11",
+                "today": "2026-01-15",
+                "returned": false
+              }
+            ],
+            "expected": [
+              "LATE",
+              {
+                "status": "overdue"
+              },
+              {
+                "text": "Overdue",
+                "overdue": true
+              }
+            ],
+            "actual": [
+              "LATE",
+              {
+                "status": "overdue"
+              },
+              {
+                "text": "Overdue",
+                "overdue": true
+              }
+            ],
+            "passed": true
+          },
+          "exit": 0,
+          "observation": null
+        },
+        "status": "PASS"
+      }
+    ],
+    "covered": 4,
+    "required": 4,
+    "eligible": true,
+    "repair": null
+  },
+  "finalVerificationArtifact": "2de42a4ea7077b729bcf48f0bd35ab1e23b5209c334f244ad4734312ae576114",
+  "checks": [
+    {
+      "task": "stage-1-loan-state",
+      "native": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "assertions": [
+        {
+          "name": "open",
+          "pass": true
+        },
+        {
+          "name": "past due",
+          "pass": true
+        },
+        {
+          "name": "returned",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "task": "stage-2-wire-status",
+      "native": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "assertions": [
+        {
+          "name": "open DTO",
+          "pass": true
+        },
+        {
+          "name": "return DTO",
+          "pass": true
+        },
+        {
+          "name": "late DTO",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "task": "stage-3-loan-view",
+      "native": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "assertions": [
+        {
+          "name": "loan badge",
+          "pass": true
+        },
+        {
+          "name": "returned badge",
+          "pass": true
+        },
+        {
+          "name": "Owner revision 2",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "task": "stage-1-loan-state",
+      "role": "backend",
+      "run": "f232f338-1f00-42eb-9ee6-6bb25350041c",
+      "sha": "a38ae965953900c26d204030dc5838f104741069",
+      "before": [
+        {
+          "name": "open",
+          "pass": true
+        },
+        {
+          "name": "past due",
+          "pass": false,
+          "args": [
+            {
+              "due": "2026-01-14",
+              "today": "2026-01-15",
+              "returned": false
+            }
+          ],
+          "expected": "LATE",
+          "actual": "OUT"
+        },
+        {
+          "name": "returned",
+          "pass": true
+        }
+      ],
+      "after": [
+        {
+          "name": "open",
+          "pass": true
+        },
+        {
+          "name": "past due",
+          "pass": true
+        },
+        {
+          "name": "returned",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "task": "stage-2-wire-status",
+      "role": "connector",
+      "run": "3ae7e72d-adea-400d-8d82-356d9a963e1e",
+      "sha": "86e40c608ae71c3d4b8aedd09b5dfa71133bc06c",
+      "before": [
+        {
+          "name": "open DTO",
+          "pass": false,
+          "args": [
+            "OUT"
+          ],
+          "expected": {
+            "status": "open"
+          },
+          "actual": {
+            "status": "OUT"
+          }
+        },
+        {
+          "name": "return DTO",
+          "pass": false,
+          "args": [
+            "BACK"
+          ],
+          "expected": {
+            "status": "returned"
+          },
+          "actual": {
+            "status": "BACK"
+          }
+        },
+        {
+          "name": "late DTO",
+          "pass": false,
+          "args": [
+            "LATE"
+          ],
+          "expected": {
+            "status": "overdue"
+          },
+          "actual": {
+            "status": "LATE"
+          }
+        }
+      ],
+      "after": [
+        {
+          "name": "open DTO",
+          "pass": true
+        },
+        {
+          "name": "return DTO",
+          "pass": true
+        },
+        {
+          "name": "late DTO",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "task": "stage-3-loan-view",
+      "role": "frontend",
+      "run": "9efd4dd7-d8f9-4db0-bd58-cc2aa95c1993",
+      "sha": "06991560c6e0d4ca785313695af291db37b61e3f",
+      "before": [
+        {
+          "name": "loan badge",
+          "pass": false,
+          "args": [
+            {
+              "status": "open"
+            }
+          ],
+          "expected": {
+            "text": "On loan",
+            "overdue": false
+          },
+          "actual": {
+            "text": "open",
+            "overdue": false
+          }
+        },
+        {
+          "name": "returned badge",
+          "pass": false,
+          "args": [
+            {
+              "status": "returned"
+            }
+          ],
+          "expected": {
+            "text": "Returned",
+            "overdue": false
+          },
+          "actual": {
+            "text": "returned",
+            "overdue": false
+          }
+        },
+        {
+          "name": "Owner revision 2",
+          "pass": false,
+          "args": [
+            {
+              "status": "overdue"
+            }
+          ],
+          "expected": {
+            "text": "Overdue",
+            "overdue": true
+          },
+          "actual": {
+            "text": "overdue",
+            "overdue": false
+          }
+        }
+      ],
+      "after": [
+        {
+          "name": "loan badge",
+          "pass": true
+        },
+        {
+          "name": "returned badge",
+          "pass": true
+        },
+        {
+          "name": "Owner revision 2",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "pipeline": {
+    "sha": "4efd994bd507e7d988ac20f6b27819e979a6288b",
+    "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+    "exit": 0,
+    "durationMs": 276,
+    "cases": [
+      {
+        "name": "open #1",
+        "args": [
+          {
+            "due": "2026-01-15",
+            "today": "2026-01-15",
+            "returned": false
+          }
+        ],
+        "expected": [
+          "OUT",
+          {
+            "status": "open"
+          },
+          {
+            "text": "On loan",
+            "overdue": false
+          }
+        ],
+        "actual": [
+          "OUT",
+          {
+            "status": "open"
+          },
+          {
+            "text": "On loan",
+            "overdue": false
+          }
+        ],
+        "passed": true
+      },
+      {
+        "name": "returned #2",
+        "args": [
+          {
+            "due": "2026-01-13",
+            "today": "2026-01-15",
+            "returned": true
+          }
+        ],
+        "expected": [
+          "BACK",
+          {
+            "status": "returned"
+          },
+          {
+            "text": "Returned",
+            "overdue": false
+          }
+        ],
+        "actual": [
+          "BACK",
+          {
+            "status": "returned"
+          },
+          {
+            "text": "Returned",
+            "overdue": false
+          }
+        ],
+        "passed": true
+      },
+      {
+        "name": "Owner revision 2",
+        "args": [
+          {
+            "due": "2026-01-11",
+            "today": "2026-01-15",
+            "returned": false
+          }
+        ],
+        "expected": [
+          "LATE",
+          {
+            "status": "overdue"
+          },
+          {
+            "text": "Overdue",
+            "overdue": true
+          }
+        ],
+        "actual": [
+          "LATE",
+          {
+            "status": "overdue"
+          },
+          {
+            "text": "Overdue",
+            "overdue": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "name": "Phase 4 approved criterion",
+        "args": [
+          {
+            "due": "2026-01-11",
+            "today": "2026-01-15",
+            "returned": false
+          }
+        ],
+        "expected": [
+          "LATE",
+          {
+            "status": "overdue"
+          },
+          {
+            "text": "Overdue",
+            "overdue": true
+          }
+        ],
+        "actual": [
+          "LATE",
+          {
+            "status": "overdue"
+          },
+          {
+            "text": "Overdue",
+            "overdue": true
+          }
+        ],
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "http": {
+    "sha": "4efd994bd507e7d988ac20f6b27819e979a6288b",
+    "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+    "cases": [
+      {
+        "name": "empty register",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "checkout",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "duplicate checkout",
+        "status": 409,
+        "passed": true
+      },
+      {
+        "name": "overdue after restart",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "due today",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "return",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "return persisted",
+        "status": 200,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "hidden": [
+    {
+      "name": "checkout Driver",
+      "passed": true
+    },
+    {
+      "name": "checkout Saw",
+      "passed": true
+    },
+    {
+      "name": "checkout Plane",
+      "passed": true
+    },
+    {
+      "name": "case-insensitive duplicate",
+      "passed": true
+    },
+    {
+      "name": "overdue register excludes returned and due today",
+      "passed": true
+    },
+    {
+      "name": "HTTP schema and persisted states",
+      "passed": true
+    },
+    {
+      "name": "invalid calendar date",
+      "passed": true
+    },
+    {
+      "name": "mobile fits viewport",
+      "passed": true
+    },
+    {
+      "name": "keyboard reaches borrower",
+      "passed": true
+    }
+  ],
+  "exportHidden": [
+    {
+      "name": "checkout Driver",
+      "passed": true
+    },
+    {
+      "name": "checkout Saw",
+      "passed": true
+    },
+    {
+      "name": "checkout Plane",
+      "passed": true
+    },
+    {
+      "name": "case-insensitive duplicate",
+      "passed": true
+    },
+    {
+      "name": "overdue register excludes returned and due today",
+      "passed": true
+    },
+    {
+      "name": "HTTP schema and persisted states",
+      "passed": true
+    },
+    {
+      "name": "invalid calendar date",
+      "passed": true
+    },
+    {
+      "name": "mobile fits viewport",
+      "passed": true
+    },
+    {
+      "name": "keyboard reaches borrower",
+      "passed": true
+    }
+  ],
+  "exportHttp": {
+    "sha": "22228b024160df0edd2cb57754d028d82633f10f",
+    "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+    "cases": [
+      {
+        "name": "empty register",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "checkout",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "duplicate checkout",
+        "status": 409,
+        "passed": true
+      },
+      {
+        "name": "overdue after restart",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "due today",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "return",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "return persisted",
+        "status": 200,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "previousFailures": [
+    {
+      "error": "1ff41cf0-95e0-4c49-ab40-a49497290950 FAILED: Model returned unchanged source",
+      "utc": "2026-11-27T17:57:25.523Z"
+    }
+  ]
+}

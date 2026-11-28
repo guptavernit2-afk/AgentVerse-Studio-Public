@@ -1,0 +1,54 @@
+{
+  "mode": "LOCAL_INFERENCE",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "modelRevision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+  "weightsSha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "runner": "llama-completion b12811 CPU",
+  "platformSource": "e9426b2202f49fb357964cb7cc01a1fe88966556",
+  "criterion": "LABELS-01@1",
+  "checkSha256": "c1e70b8b9895b885cb8d672b931ebbfd43fb9f290cd3f7eddd12793630a120e1",
+  "verifierImage": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+  "promptSha256": "027e03b85a60386772ec7a8b27942699da8189fbd2b6b85363aea5e8195032b9",
+  "attempts": 1,
+  "modelExit": 0,
+  "inferenceMs": 2878,
+  "paidApiCalls": 0,
+  "originalClean": true,
+  "result": "INVALID_OUTPUT",
+  "before": {
+    "commit": "bb1f9ce512c832d23626333457f8bf6093c017af",
+    "tree": "c33f724752a2d03be282740d2f648743753705d0",
+    "nodeExit": 0,
+    "passed": 1,
+    "total": 6,
+    "cases": [
+      {
+        "id": "empty",
+        "pass": true
+      },
+      {
+        "id": "mixed-case",
+        "pass": false
+      },
+      {
+        "id": "whitespace",
+        "pass": false
+      },
+      {
+        "id": "order",
+        "pass": false
+      },
+      {
+        "id": "interior-spaces",
+        "pass": false
+      },
+      {
+        "id": "object-key-labels",
+        "pass": false
+      }
+    ]
+  },
+  "after": null,
+  "diff": null,
+  "response": ""
+}

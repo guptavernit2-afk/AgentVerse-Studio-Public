@@ -1,0 +1,98 @@
+[
+  {
+    "file": "check.ts",
+    "lines": 97.31,
+    "branches": 74.42,
+    "functions": 100
+  },
+  {
+    "file": "contracts.ts",
+    "lines": 100,
+    "branches": 80.39,
+    "functions": 100
+  },
+  {
+    "file": "events.ts",
+    "lines": 100,
+    "branches": 100,
+    "functions": 100
+  },
+  {
+    "file": "fixture.ts",
+    "lines": 98.13,
+    "branches": 73.47,
+    "functions": 100
+  },
+  {
+    "file": "integration-ledger.ts",
+    "lines": 95.09,
+    "branches": 81.05,
+    "functions": 96.97
+  },
+  {
+    "file": "integration.ts",
+    "lines": 81.43,
+    "branches": 76,
+    "functions": 80
+  },
+  {
+    "file": "journal.ts",
+    "lines": 95.33,
+    "branches": 82.05,
+    "functions": 100
+  },
+  {
+    "file": "local-module.ts",
+    "lines": 100,
+    "branches": 84.21,
+    "functions": 100
+  },
+  {
+    "file": "local-process.ts",
+    "lines": 89.53,
+    "branches": 65.38,
+    "functions": 75
+  },
+  {
+    "file": "merge-git.ts",
+    "lines": 98.86,
+    "branches": 69.23,
+    "functions": 100
+  },
+  {
+    "file": "missions.ts",
+    "lines": 99.07,
+    "branches": 87.72,
+    "functions": 100
+  },
+  {
+    "file": "planner.ts",
+    "lines": 96.19,
+    "branches": 87.63,
+    "functions": 96.67
+  },
+  {
+    "file": "proof.ts",
+    "lines": 97.92,
+    "branches": 88.57,
+    "functions": 100
+  },
+  {
+    "file": "workbench.ts",
+    "lines": 97.02,
+    "branches": 73.68,
+    "functions": 88.89
+  },
+  {
+    "file": "workspace.ts",
+    "lines": 99.27,
+    "branches": 76.81,
+    "functions": 100
+  },
+  {
+    "file": "all files",
+    "lines": 96.56,
+    "branches": 82.04,
+    "functions": 97.14
+  }
+]

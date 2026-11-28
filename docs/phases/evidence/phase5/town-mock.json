@@ -1,0 +1,46 @@
+{
+  "result": "PASS",
+  "mode": "MOCK",
+  "browser": "158.0.4370.45",
+  "sha": "02f37a25a36ec1d395326f120fd43ac13d51f4b6",
+  "criteria": 3,
+  "deliveryChecked": false,
+  "walkingObserved": true,
+  "disconnectedObserved": true,
+  "staleAndDuplicateIgnored": true,
+  "observed": [
+    "PENDING",
+    "BASELINE",
+    "CHECKING",
+    "REVIEW",
+    "INTEGRATING",
+    "INTEGRATED"
+  ],
+  "events": 22,
+  "workers": [
+    {
+      "role": "backend",
+      "run": "e81f4909-7b28-4ec0-b72f-9cd060865354",
+      "sha": "7cf3ada8a7998fd15bb2bfa0b6b514a6f395b4b8"
+    },
+    {
+      "role": "frontend",
+      "run": "ce16f3f4-2e66-49e8-b4e8-169b3eaa8f6a",
+      "sha": "c4400d57e4ccc5092424844001a02e3df9f81bb4"
+    },
+    {
+      "role": "integration",
+      "run": null,
+      "sha": "02f37a25a36ec1d395326f120fd43ac13d51f4b6"
+    }
+  ],
+  "diff": "diff --git a/next.mjs b/next.mjs\nindex 32ac94994048e15e1c5e028a323428360e77e455..fa022797ad0eeb6304797f7dfd3afb847e49f473 100644\n--- a/next.mjs\n+++ b/next.mjs\n@@ -1 +1 @@\n-export const next = n => n;\n+export const next = n => n + 1;\n\n",
+  "controls": [
+    "Stage and approve plan and interface in browser",
+    "Dispatch, integrate and verify",
+    "Inspect tested Git diff and exact proof",
+    "Pause, keyboard, reduced motion, mobile layout",
+    "Reconnect and refresh preserve authoritative state"
+  ],
+  "pageErrors": []
+}

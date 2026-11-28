@@ -1,0 +1,63 @@
+[
+  {
+    "name": "initial-workshop",
+    "startedUtc": "2026-11-27T18:49:14.597Z",
+    "result": "FAIL",
+    "diagnostic": "Captain's acceptance examples missed a requested behavior: [{\"name\":\"capacity and queue\",\"passed\":false},{\"name\":\"cancellation and promotion\",\"passed\":true}]"
+  },
+  {
+    "name": "refinement",
+    "startedUtc": "2026-11-27T18:50:41.288Z",
+    "result": "FAIL",
+    "diagnostic": "Captain response: \"Propose distinct application files\""
+  },
+  {
+    "name": "repeated-trigger",
+    "startedUtc": "2026-11-27T18:52:23.898Z",
+    "result": "FAIL",
+    "diagnostic": "Captain response: \"Acceptance examples must be distinct\""
+  },
+  {
+    "name": "unsafe-names",
+    "startedUtc": "2026-11-27T18:53:46.315Z",
+    "result": "FAIL",
+    "diagnostic": "Captain response: \"Unsupported repository-relative path\""
+  },
+  {
+    "name": "duplicate-names",
+    "startedUtc": "2026-11-27T18:55:19.293Z",
+    "result": "FAIL",
+    "diagnostic": "Planning trial failed: workshop Captain response: \"Invalid or duplicate proposed application file: signup-desk.mjs. Give each task a distinct application file name.\", rain Captain response: \"Invalid or duplicate proposed application file: entries.js. Give each task a distinct application file name.\""
+  },
+  {
+    "name": "mixed-rules",
+    "startedUtc": "2026-11-27T18:59:08.219Z",
+    "result": "FAIL",
+    "diagnostic": "Planning trial failed: rain Captain response: \"Bad control character in string literal in JSON at position 4777 (line 18 column 4458)\""
+  },
+  {
+    "name": "before-structured-design",
+    "startedUtc": "2026-11-27T19:01:31.116Z",
+    "result": "PASS",
+    "diagnostic": null,
+    "review": "The workshop data repeated the screen names. The final design schema requires records and fields."
+  },
+  {
+    "name": "incomplete-examples",
+    "startedUtc": "2026-11-27T19:03:37.871Z",
+    "result": "FAIL",
+    "diagnostic": "Planning trial failed: rain Captain examples missed requested behavior: [{\"name\":\"dated measurements and weekly display\",\"passed\":false},{\"name\":\"seven-day total\",\"passed\":true},{\"name\":\"negative measurement rejection\",\"passed\":true}]"
+  },
+  {
+    "name": "missing-quantities",
+    "startedUtc": "2026-11-27T19:06:26.547Z",
+    "result": "FAIL",
+    "diagnostic": "Planning trial failed: workshop Captain examples missed requested behavior: [{\"name\":\"two seats\",\"passed\":false},{\"name\":\"third signup joins waiting list\",\"passed\":true},{\"name\":\"first waiting guest takes cancelled seat\",\"passed\":true},{\"name\":\"both lists visible\",\"passed\":true}], rain Captain examples missed requested behavior: [{\"name\":\"dated measurements and weekly display\",\"passed\":false},{\"name\":\"seven-day total\",\"passed\":true},{\"name\":\"negative measurement rejection\",\"passed\":true}]"
+  },
+  {
+    "name": "time-units",
+    "startedUtc": "2026-11-27T19:08:10.581Z",
+    "result": "FAIL",
+    "diagnostic": "Planning trial failed: rain Captain response: \"Include every stated number, including 7. Give the actual inputs and exact expected output from this rule: Record rainfall in millimeters by date and display a seven-day total.\""
+  }
+]

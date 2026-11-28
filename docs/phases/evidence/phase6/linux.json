@@ -1,0 +1,211 @@
+{
+  "result": "PASS",
+  "gate": "6-offline",
+  "platformCommit": "eb64fed23bf80e403b04f800a2e01e1c74e79225",
+  "environment": {
+    "platform": "linux",
+    "release": "6.18.58.1-microsoft-standard-WSL2",
+    "node": "v26.13.1"
+  },
+  "startedUtc": "2026-11-27T17:17:28.160Z",
+  "steps": [
+    {
+      "name": "Gate 0A",
+      "argv": [
+        "node",
+        "scripts/verify.mjs",
+        "0A"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "Protected suite tamper control",
+      "argv": [
+        "node",
+        "scripts/check-gate-failure.mjs"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "Phase 1 offline regressions",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/phase1.test.ts"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - enrollment refuses dirty trees, unsafe paths, protected test files and overlapping roots",
+        "ok 2 - junction or symlink to the original cannot enroll or escape into a worker",
+        "ok 3 - out-of-scope proposals and a worker with modified checks cannot produce a commit",
+        "ok 4 - SQLite rejects duplicate dispatch, forged transitions, invalid JSON and sequence gaps",
+        "ok 5 - reopening a crashed supervisor records uncertainty once and never redispatches",
+        "ok 6 - process timeout kills and reaps the actual child",
+        "ok 7 - another CLI process cancels an active child; late completion cannot create a candidate",
+        "ok 8 - one bounded repair, durable diff review, unchanged original, artifact tamper detection",
+        "ok 9 - a green baseline and exhausted attempt budget both stop the run"
+      ]
+    },
+    {
+      "name": "Phase 2 planner and scheduler controls",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/phase2.test.ts"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - malformed proposals, unknown roles/checks, altered criteria, unsafe fields, missing dependencies and cycles fail closed",
+        "ok 2 - planner gets at most one validation correction and preserves invalid observations",
+        "ok 3 - enrollment freezes check examples from Git and rejects escaped or dirty source",
+        "ok 4 - approval binds requirement, criterion and scope revision; stale workers cannot complete a revised task",
+        "ok 5 - two independent processes overlap under the shared cap; duplicate dispatch and premature integration cannot acquire leases",
+        "ok 6 - competing start requests for the same task reserve one attempt across connections",
+        "ok 7 - failed, cancelled and exhausted tasks cannot be redispatched or promoted by narration",
+        "ok 8 - crashed lease owner is quarantined after restart with no repeat dispatch",
+        "ok 9 - a LOCAL_QWEN lease rejects MOCK integration and unverified candidate claims"
+      ]
+    },
+    {
+      "name": "Phase 3 Git and contract controls",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/phase3.test.ts"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - two independent candidate commits integrate in a private branch with exact parents and no target changes",
+        "ok 2 - same-line conflict leaves unmerged index entries and the integration branch at the safe base",
+        "ok 3 - protected file edits are rejected even when reverted before the candidate tip",
+        "ok 4 - stale original and unexpected private branch HEAD both fence promotion",
+        "ok 5 - contract versions require exact approval; dispatch locks the interface and missing handoffs block merge",
+        "ok 6 - unregistered export, invalid stage count, unauthorized fields and corrupted registry bytes are rejected"
+      ]
+    },
+    {
+      "name": "Proof registry, review boundary and invariants",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/phase4.test.ts"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - Registry property: for each bounded pipeline length exactly one result per stage is required",
+        "ok 2 - Protected definitions reject command injection, criteria substitution and model-supplied pass flags",
+        "ok 3 - Guardian output admits only a bounded finding and verdict; a reviewer cannot submit patches, proofs or identity",
+        "ok 4 - Frozen owner rule is idempotent and stale plans cannot register checks or read a current proof"
+      ]
+    },
+    {
+      "name": "Town event and session controls",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/phase5.test.ts"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - cursor ignores old and duplicate snapshots and accepts a new epoch only at reconnect",
+        "ok 2 - activity follows observed role state and stops on pause, unknown owner or disconnect",
+        "ok 3 - only a loopback same-origin session can read private APIs or subscribe, mutations reject stale references"
+      ]
+    },
+    {
+      "name": "Repo intake and protected scope",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/project.test.mjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - Discovery uses selected clean Git objects and derives the pipeline from protected examples",
+        "ok 2 - Intake blocks missing evidence and never writes a plan or switch for rejected inputs",
+        "ok 3 - The Captain grammar offers only executable roles and handoffs for a single selected module"
+      ]
+    },
+    {
+      "name": "Requirement revisions, retry and preview isolation",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/steering.test.mjs"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - An owner amendment leaves committed tests intact and identifies downstream impact",
+        "ok 2 - Changing a running assignment fences its lease, invalidates approvals and refuses its result",
+        "ok 3 - Cancellation and retry reserve a fresh contract-bound lease and retain the attempt count",
+        "ok 4 - A preview startup failure and cancellation both release the session",
+        "ok 5 - Preview enforces its own origin and path, escapes output and refuses stale results"
+      ]
+    }
+  ],
+  "live": "NOT RUN in offline lane",
+  "finishedUtc": "2026-11-27T17:17:58.648Z"
+}

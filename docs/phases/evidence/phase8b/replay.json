@@ -1,0 +1,18 @@
+{
+  "platformCommit": "779fdff3ddc71aaf421c53f0420d0c2be1bebf43",
+  "result": "PASS",
+  "digest": "68a683a90229d915f67195fcfe812ed3f01ef5287bdf215cef74bdad1d943ea4",
+  "suiteHash": "d362cebc366e70f0f16ed4c75fb92d2b67211ac490d9537ea870ad0ae1db3bc4",
+  "base": "858e756be4ba3669b5fabcb5072d15796ae4b39d",
+  "run": {
+    "tests": 5,
+    "failed": 5,
+    "passed": 0,
+    "skipped": 0,
+    "exit": 1
+  },
+  "controls": {
+    "present": "PASS",
+    "missingList": "EXPECTED_FAILURE"
+  }
+}

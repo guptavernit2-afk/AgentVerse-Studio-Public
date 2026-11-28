@@ -1,0 +1,97 @@
+{
+  "cue-clock": [
+    {
+      "action": "Format",
+      "values": [
+        "61"
+      ],
+      "expected": "1:01"
+    },
+    {
+      "action": "Format",
+      "values": [
+        "3599"
+      ],
+      "expected": "59:59"
+    },
+    {
+      "action": "Format",
+      "values": [
+        "3600"
+      ],
+      "expected": "60:00"
+    },
+    {
+      "action": "Format",
+      "values": [
+        "3667"
+      ],
+      "expected": "61:07"
+    },
+    {
+      "action": "Format",
+      "values": [
+        "music"
+      ],
+      "expected": "Invalid seconds"
+    }
+  ],
+  "ticket-desk": [
+    {
+      "action": "Issue",
+      "values": [
+        "Ash"
+      ],
+      "expected": "Issued"
+    },
+    {
+      "action": "Issue",
+      "values": [
+        "ash"
+      ],
+      "expected": "Issued"
+    },
+    {
+      "action": "Redeem",
+      "values": [
+        "Ash"
+      ],
+      "expected": "Redeemed"
+    },
+    {
+      "action": "Issue",
+      "values": [
+        "Ash"
+      ],
+      "expected": "Already issued"
+    },
+    {
+      "action": "Issue",
+      "values": [
+        "ash"
+      ],
+      "expected": "Already issued"
+    },
+    {
+      "action": "Redeem",
+      "values": [
+        "Willow"
+      ],
+      "expected": "Unknown ticket"
+    },
+    {
+      "action": "Redeem",
+      "values": [
+        "ash"
+      ],
+      "expected": "Redeemed"
+    },
+    {
+      "action": "Redeem",
+      "values": [
+        "Ash"
+      ],
+      "expected": "Already redeemed"
+    }
+  ]
+}

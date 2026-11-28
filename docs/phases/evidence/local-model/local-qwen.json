@@ -1,0 +1,268 @@
+{
+  "mode": "LOCAL_INFERENCE",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "modelRevision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+  "weightsSha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "runner": "llama-completion b12811 CPU",
+  "platformSource": "ef2b76340e33c9a4f6a5a653067c2d6313678b05",
+  "criterion": "LABELS-01@1",
+  "checkSha256": "c1e70b8b9895b885cb8d672b931ebbfd43fb9f290cd3f7eddd12793630a120e1",
+  "verifierImage": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+  "promptSha256": "027e03b85a60386772ec7a8b27942699da8189fbd2b6b85363aea5e8195032b9",
+  "attempts": 2,
+  "history": [
+    {
+      "result": "FAILED_CHECKS",
+      "after": {
+        "commit": "939e0d11d219277c46e1173d2cad01e0e36f1a91",
+        "firstFailure": {
+          "input": [
+            " FrontEnd ",
+            "FRONTEND",
+            " docs "
+          ],
+          "expected": [
+            "frontend",
+            "docs"
+          ],
+          "observed": [
+            " frontend ",
+            "frontend",
+            " docs "
+          ]
+        },
+        "tree": "3e6b2af21a8fbf41bbf1719ebada51731ff7ff81",
+        "nodeExit": 0,
+        "passed": 1,
+        "total": 6,
+        "cases": [
+          {
+            "id": "empty",
+            "pass": true
+          },
+          {
+            "id": "mixed-case",
+            "pass": false
+          },
+          {
+            "id": "whitespace",
+            "pass": false
+          },
+          {
+            "id": "order",
+            "pass": false
+          },
+          {
+            "id": "interior-spaces",
+            "pass": false
+          },
+          {
+            "id": "object-key-labels",
+            "pass": false
+          }
+        ]
+      },
+      "response": "```javascript\r\nexport function normalizeLabels(labels) {\r\n  return labels.filter(label => label.trim().length > 0).map(label => label.toLowerCase());\r\n}\r\n```",
+      "diff": "diff --git a/labels.mjs b/labels.mjs\nindex b47943c..e6f84e4 100644\n--- a/labels.mjs\n+++ b/labels.mjs\n@@ -1,3 +1,3 @@\n export function normalizeLabels(labels) {\n-  return labels;\n+  return labels.filter(label => label.trim().length > 0).map(label => label.toLowerCase());\n }\n",
+      "modelExit": 0,
+      "inferenceMs": 2710,
+      "instructionSha256": "027e03b85a60386772ec7a8b27942699da8189fbd2b6b85363aea5e8195032b9"
+    },
+    {
+      "result": "FAILED_CHECKS",
+      "after": {
+        "commit": "71c9dd544fd90beaaa9da064fc68df3725a33295",
+        "firstFailure": {
+          "input": [
+            " FrontEnd ",
+            "FRONTEND",
+            " docs "
+          ],
+          "expected": [
+            "frontend",
+            "docs"
+          ],
+          "observed": [
+            " frontend ",
+            "frontend",
+            " docs "
+          ]
+        },
+        "tree": "600760c536d7a69070c84c0a99381224210b59ec",
+        "nodeExit": 0,
+        "passed": 2,
+        "total": 6,
+        "cases": [
+          {
+            "id": "empty",
+            "pass": true
+          },
+          {
+            "id": "mixed-case",
+            "pass": false
+          },
+          {
+            "id": "whitespace",
+            "pass": false
+          },
+          {
+            "id": "order",
+            "pass": true
+          },
+          {
+            "id": "interior-spaces",
+            "pass": false
+          },
+          {
+            "id": "object-key-labels",
+            "pass": false
+          }
+        ]
+      },
+      "response": "Here is the corrected JavaScript implementation:\r\n\r\n```javascript\r\nexport function normalizeLabels(labels) {\r\n  return labels.filter(label => label.trim().length > 0).map(label => label.toLowerCase()).filter((value, index, self) => self.indexOf(value) === index);\r\n}\r\n```\r\n\r\nThis function first filters out the empty strings and then converts the remaining strings to lowercase. It then filters out the duplicate strings by checking if the index of the current string is the same as the index of the first occurrence of the string in the array.",
+      "diff": "diff --git a/labels.mjs b/labels.mjs\nindex b47943c..28a536c 100644\n--- a/labels.mjs\n+++ b/labels.mjs\n@@ -1,3 +1,3 @@\n export function normalizeLabels(labels) {\n-  return labels;\n+  return labels.filter(label => label.trim().length > 0).map(label => label.toLowerCase()).filter((value, index, self) => self.indexOf(value) === index);\n }\n",
+      "modelExit": 0,
+      "inferenceMs": 5106,
+      "instructionSha256": "727cf381935d336bf287212b2b88dce83a7b5d274f4d08f988b840b6d9e4e8df"
+    }
+  ],
+  "modelExit": 0,
+  "inferenceMs": 7816,
+  "paidApiCalls": 0,
+  "positiveControl": {
+    "commit": "cf9a7c9683aa5c3dcaa0b1cbe5b1b3c4024131d6",
+    "firstFailure": null,
+    "tree": "19e24df70681ac4754fa9dd578cd584d5564d3c0",
+    "nodeExit": 0,
+    "passed": 6,
+    "total": 6,
+    "cases": [
+      {
+        "id": "empty",
+        "pass": true
+      },
+      {
+        "id": "mixed-case",
+        "pass": true
+      },
+      {
+        "id": "whitespace",
+        "pass": true
+      },
+      {
+        "id": "order",
+        "pass": true
+      },
+      {
+        "id": "interior-spaces",
+        "pass": true
+      },
+      {
+        "id": "object-key-labels",
+        "pass": true
+      }
+    ]
+  },
+  "originalClean": true,
+  "result": "FAILED_CHECKS",
+  "before": {
+    "commit": "e3d283ef31945afd18a4439146083c5cad167147",
+    "firstFailure": {
+      "input": [
+        " FrontEnd ",
+        "FRONTEND",
+        " docs "
+      ],
+      "expected": [
+        "frontend",
+        "docs"
+      ],
+      "observed": [
+        " FrontEnd ",
+        "FRONTEND",
+        " docs "
+      ]
+    },
+    "tree": "c33f724752a2d03be282740d2f648743753705d0",
+    "nodeExit": 0,
+    "passed": 1,
+    "total": 6,
+    "cases": [
+      {
+        "id": "empty",
+        "pass": true
+      },
+      {
+        "id": "mixed-case",
+        "pass": false
+      },
+      {
+        "id": "whitespace",
+        "pass": false
+      },
+      {
+        "id": "order",
+        "pass": false
+      },
+      {
+        "id": "interior-spaces",
+        "pass": false
+      },
+      {
+        "id": "object-key-labels",
+        "pass": false
+      }
+    ]
+  },
+  "after": {
+    "commit": "71c9dd544fd90beaaa9da064fc68df3725a33295",
+    "firstFailure": {
+      "input": [
+        " FrontEnd ",
+        "FRONTEND",
+        " docs "
+      ],
+      "expected": [
+        "frontend",
+        "docs"
+      ],
+      "observed": [
+        " frontend ",
+        "frontend",
+        " docs "
+      ]
+    },
+    "tree": "600760c536d7a69070c84c0a99381224210b59ec",
+    "nodeExit": 0,
+    "passed": 2,
+    "total": 6,
+    "cases": [
+      {
+        "id": "empty",
+        "pass": true
+      },
+      {
+        "id": "mixed-case",
+        "pass": false
+      },
+      {
+        "id": "whitespace",
+        "pass": false
+      },
+      {
+        "id": "order",
+        "pass": true
+      },
+      {
+        "id": "interior-spaces",
+        "pass": false
+      },
+      {
+        "id": "object-key-labels",
+        "pass": false
+      }
+    ]
+  },
+  "diff": "diff --git a/labels.mjs b/labels.mjs\nindex b47943c..28a536c 100644\n--- a/labels.mjs\n+++ b/labels.mjs\n@@ -1,3 +1,3 @@\n export function normalizeLabels(labels) {\n-  return labels;\n+  return labels.filter(label => label.trim().length > 0).map(label => label.toLowerCase()).filter((value, index, self) => self.indexOf(value) === index);\n }\n",
+  "response": "Here is the corrected JavaScript implementation:\r\n\r\n```javascript\r\nexport function normalizeLabels(labels) {\r\n  return labels.filter(label => label.trim().length > 0).map(label => label.toLowerCase()).filter((value, index, self) => self.indexOf(value) === index);\r\n}\r\n```\r\n\r\nThis function first filters out the empty strings and then converts the remaining strings to lowercase. It then filters out the duplicate strings by checking if the index of the current string is the same as the index of the first occurrence of the string in the array."
+}

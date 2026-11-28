@@ -1,0 +1,11 @@
+diff --git a/03-view.mjs b/03-view.mjs
+index 353631687712a961787d35d18a2203e272540f17..8590e68ed3af513eb323179bdc877d60f7724cbd 100644
+--- a/03-view.mjs
++++ b/03-view.mjs
+@@ -1,4 +1,4 @@
+-// Presentation for the browser list. The text field is the label. The overdue flag drives the list filter.
+ export function loanView(dto) {
+-	return { text: dto.status, overdue: false };
++return {text: dto.status === 'overdue' ? 'Overdue' : dto.status === 'returned' ? 'Returned' : 'On loan', overdue: dto.status === 'overdue'};
++return {text: dto.status === 'overdue' ? 'Overdue' : dto.status === 'returned' ? 'Returned' : 'On loan', overdue: dto.status === 'overdue'};
+ }

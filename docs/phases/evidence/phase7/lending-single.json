@@ -1,0 +1,86 @@
+{
+  "project": "lending",
+  "mode": "LOCAL_QWEN",
+  "method": "One coding agent, all functions in one prompt per turn",
+  "budget": 2,
+  "attempts": [
+    {
+      "turn": 1,
+      "sha": "c70b148457db09b8a401589a44501aea1f844b8b",
+      "rawHash": "58fd2c8e310ef431b0b986f086af4e634fa0082b1f221f4dfec6398be0d12e5f",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "durationMs": 13248,
+      "checks": [
+        {
+          "file": "01-state.mjs",
+          "passed": false,
+          "error": "Module failed protected execution"
+        },
+        {
+          "file": "02-wire.mjs",
+          "passed": false,
+          "error": "Module failed protected execution"
+        },
+        {
+          "file": "03-view.mjs",
+          "passed": false,
+          "error": "Module failed protected execution"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "sha": "5acb260936ccbf3a957a576876b5a0e59ef6c667",
+      "rawHash": "58fd2c8e310ef431b0b986f086af4e634fa0082b1f221f4dfec6398be0d12e5f",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "durationMs": 15110,
+      "checks": [
+        {
+          "file": "01-state.mjs",
+          "passed": false,
+          "error": "Module failed protected execution"
+        },
+        {
+          "file": "02-wire.mjs",
+          "passed": false,
+          "error": "Module failed protected execution"
+        },
+        {
+          "file": "03-view.mjs",
+          "passed": false,
+          "error": "Module failed protected execution"
+        }
+      ]
+    }
+  ],
+  "result": "FAIL",
+  "started": "2026-11-27T17:58:04.406Z",
+  "base": "8007a40fbf79c20f5811117af9aa987a0c8a10ea",
+  "baseline": [
+    {
+      "tests": 3,
+      "pass": 2,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "tests": 3,
+      "pass": 0,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "tests": 2,
+      "pass": 0,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "finished": "2026-11-27T17:58:55.054Z"
+}

@@ -1,0 +1,98 @@
+{
+  "result": "PASS",
+  "gate": "1",
+  "platformCommit": "37241127ff74609f945b05dff1b80cbcb1303969",
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "node": "v26.13.1"
+  },
+  "startedUtc": "2026-11-27T13:57:49.486Z",
+  "steps": [
+    {
+      "name": "Gate 0A",
+      "argv": [
+        "node",
+        "scripts/verify.mjs",
+        "0A"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "Protected suite tamper control",
+      "argv": [
+        "node",
+        "scripts/check-gate-failure.mjs"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "Phase 1 offline regressions",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/phase1.test.ts"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - enrollment refuses dirty trees, unsafe paths, protected test files and overlapping roots",
+        "ok 2 - junction or symlink to the original cannot enroll or escape into a worker",
+        "ok 3 - out-of-scope proposals and a worker with modified checks cannot produce a commit",
+        "ok 4 - SQLite rejects duplicate dispatch, forged transitions, invalid JSON and sequence gaps",
+        "ok 5 - reopening a crashed supervisor records uncertainty once and never redispatches",
+        "ok 6 - process timeout kills and reaps the actual child",
+        "ok 7 - another CLI process cancels an active child; late completion cannot create a candidate",
+        "ok 8 - one bounded repair, durable diff review, unchanged original, artifact tamper detection",
+        "ok 9 - a green baseline and exhausted attempt budget both stop the run"
+      ]
+    },
+    {
+      "name": "Docker MOCK and cancellation",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/phase1-docker.test.ts"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - MOCK patch passes the repository test and an independent Docker invocation at the exact SHA",
+        "ok 2 - an active native test has the isolation profile; cancellation removes its container"
+      ]
+    },
+    {
+      "name": "Replay exact real-model candidate",
+      "argv": [
+        "node",
+        "scripts/attest-phase1.ts",
+        "<private-state>",
+        "<run-id>"
+      ],
+      "exit": 0
+    }
+  ],
+  "live": {
+    "id": "3f8a9f70-8585-4d48-9488-8e4a608262f4",
+    "base": "6d5b1c94ddab6b3d027f1db4be4596ad2cb92158",
+    "candidate": "33f37b61020d6c781030d8a9c37ec77a3b9eeaa8",
+    "patchSha256": "dde760d41771fda6294b9a78902089f50f631ff9d9c383b9a64e9c4f0cce02df"
+  },
+  "finishedUtc": "2026-11-27T13:58:38.852Z"
+}

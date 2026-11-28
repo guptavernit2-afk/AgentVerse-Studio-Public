@@ -1,0 +1,9 @@
+diff --git a/labels.mjs b/labels.mjs
+index b47943c..a575394 100644
+--- a/labels.mjs
++++ b/labels.mjs
+@@ -1,3 +1,3 @@
+ export function normalizeLabels(labels) {
+-  return labels;
++  return labels.map(label => label.trim().toLowerCase()).filter(label => label !== '').filter((label, index, self) => self.indexOf(label) === index);
+ }

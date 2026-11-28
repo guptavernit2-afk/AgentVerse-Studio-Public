@@ -1,0 +1,382 @@
+{
+  "status": "FAIL",
+  "profile": "LOCAL_QWEN",
+  "approvedDigest": "736408a1c805709569f24d5fb80ad3cc8d997bc63b887f09a685acd9f88f3513",
+  "approvedPlan": {
+    "title": "Print Ticket Desk",
+    "fields": [
+      "Ticket"
+    ],
+    "actions": [
+      "Issue",
+      "Redeem"
+    ],
+    "storage": "Local SQLite key/value records, retained across app restarts",
+    "persistent": true,
+    "steps": [
+      {
+        "action": "Issue",
+        "values": [
+          "Maple"
+        ],
+        "expected": "Issued"
+      },
+      {
+        "action": "Issue",
+        "values": [
+          "Maple"
+        ],
+        "expected": "Already issued"
+      },
+      {
+        "action": "Redeem",
+        "values": [
+          "Oak"
+        ],
+        "expected": "Unknown ticket"
+      },
+      {
+        "action": "Redeem",
+        "values": [
+          "Maple"
+        ],
+        "expected": "Redeemed"
+      },
+      {
+        "action": "Redeem",
+        "values": [
+          "Maple"
+        ],
+        "expected": "Already redeemed"
+      },
+      {
+        "action": "Issue",
+        "values": [
+          "Maple"
+        ],
+        "expected": "Already issued"
+      },
+      {
+        "action": "Issue",
+        "values": [
+          ""
+        ],
+        "expected": "Missing ticket"
+      },
+      {
+        "action": "Redeem",
+        "values": [
+          ""
+        ],
+        "expected": "Missing ticket"
+      }
+    ]
+  },
+  "baseline": {
+    "original": "eefb864c74141bba794c9d74bdfc46c193e2ddd6",
+    "suiteHash": "64f9961bac65b58e2ba4eb29c2f7acbfd9f115a592a62991e8631662b3963253",
+    "status": 404,
+    "requested": 1
+  },
+  "buildRequests": 1,
+  "buildHttpStatus": 409,
+  "successfulBuildReceipt": false,
+  "preview": "Withheld by workbench",
+  "rounds": [
+    {
+      "round": 1,
+      "candidate": "2b0121daa2ca7577a9f485e164d724c834e5215e",
+      "suiteHash": "64f9961bac65b58e2ba4eb29c2f7acbfd9f115a592a62991e8631662b3963253",
+      "api": {
+        "planned": 8,
+        "passed": 5,
+        "failed": 3,
+        "notRun": 0,
+        "observations": [
+          {
+            "step": 1,
+            "passed": true,
+            "detail": "Issued"
+          },
+          {
+            "step": 2,
+            "passed": true,
+            "detail": "Already issued"
+          },
+          {
+            "step": 3,
+            "passed": false,
+            "detail": "Expected \"Unknown ticket\", received HTTP 200 {\"result\":\"Already redeemed\"}"
+          },
+          {
+            "step": 4,
+            "passed": false,
+            "detail": "Expected \"Redeemed\", received HTTP 400 Action failed"
+          },
+          {
+            "step": 5,
+            "passed": false,
+            "detail": "Expected \"Already redeemed\", received HTTP 400 Action failed"
+          },
+          {
+            "step": 6,
+            "passed": true,
+            "detail": "Already issued"
+          },
+          {
+            "step": 7,
+            "passed": true,
+            "detail": "Missing ticket"
+          },
+          {
+            "step": 8,
+            "passed": true,
+            "detail": "Missing ticket"
+          }
+        ]
+      },
+      "browser": {
+        "planned": 8,
+        "passed": 2,
+        "failed": 1,
+        "notRun": 5,
+        "observations": [
+          {
+            "step": 1,
+            "passed": true,
+            "detail": "Issued"
+          },
+          {
+            "step": 2,
+            "passed": true,
+            "detail": "Already issued"
+          },
+          {
+            "step": 3,
+            "passed": false,
+            "detail": "TimeoutError: page.waitForFunction: Timeout 3000ms exceeded."
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "candidate": "5f06a4dbe7ccc7b0760898b16c2ba4e531638333",
+      "suiteHash": "64f9961bac65b58e2ba4eb29c2f7acbfd9f115a592a62991e8631662b3963253",
+      "api": {
+        "planned": 8,
+        "passed": 1,
+        "failed": 7,
+        "notRun": 0,
+        "observations": [
+          {
+            "step": 1,
+            "passed": false,
+            "detail": "Expected \"Issued\", received HTTP 400 Action failed"
+          },
+          {
+            "step": 2,
+            "passed": false,
+            "detail": "Expected \"Already issued\", received HTTP 400 Action failed"
+          },
+          {
+            "step": 3,
+            "passed": false,
+            "detail": "Expected \"Unknown ticket\", received HTTP 400 Action failed"
+          },
+          {
+            "step": 4,
+            "passed": false,
+            "detail": "Expected \"Redeemed\", received HTTP 400 Action failed"
+          },
+          {
+            "step": 5,
+            "passed": false,
+            "detail": "Expected \"Already redeemed\", received HTTP 400 Action failed"
+          },
+          {
+            "step": 6,
+            "passed": false,
+            "detail": "Expected \"Already issued\", received HTTP 400 Action failed"
+          },
+          {
+            "step": 7,
+            "passed": true,
+            "detail": "Missing ticket"
+          },
+          {
+            "step": 8,
+            "passed": false,
+            "detail": "Expected \"Missing ticket\", received HTTP 200 {\"result\":\"Unknown ticket\"}"
+          }
+        ]
+      },
+      "browser": {
+        "planned": 8,
+        "passed": 0,
+        "failed": 1,
+        "notRun": 7,
+        "observations": [
+          {
+            "step": 1,
+            "passed": false,
+            "detail": "Error: Action returned HTTP 400"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "candidate": "6904afeb165fc588e8561cda5028871c8e7472ff",
+      "suiteHash": "64f9961bac65b58e2ba4eb29c2f7acbfd9f115a592a62991e8631662b3963253",
+      "api": {
+        "planned": 8,
+        "passed": 0,
+        "failed": 0,
+        "notRun": 8,
+        "startupFailure": "App failed its startup health check",
+        "observations": [
+          {
+            "step": 0,
+            "passed": false,
+            "detail": "App failed its startup health check"
+          }
+        ]
+      },
+      "browser": {
+        "planned": 8,
+        "passed": 0,
+        "failed": 0,
+        "notRun": 8,
+        "observations": []
+      }
+    }
+  ],
+  "workerReceipts": [
+    {
+      "role": "backend",
+      "file": "server/operation.mjs",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "durationMs": 16390,
+      "structuredRepair": false,
+      "promptHash": "6f3c1edf61adaea9f7dd0ab6665df41501734bb6c526a46e5fcb62d1e8681c7d",
+      "responseHash": "5ff2cb163508cb6aed0299e62452c56757623d6804f1f81230450a2fde3a7aca",
+      "sourceHash": "dd5e31f60816cc748d9d3ae1a35b00470f267684a9e4e629f92c103f07b32b4b",
+      "sha": "4989065b4c856b2e2ed58480665da28dfae02a44",
+      "reviewer": null
+    },
+    {
+      "role": "frontend",
+      "file": "client/index.html",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "durationMs": 11087,
+      "structuredRepair": false,
+      "promptHash": "0ef6e0852f1f73c71b93bed9b95be2286d052b527f294c9244d92310f1184ba9",
+      "responseHash": "fb8bb342c6d62b43597d974c065cfec442779717ecf6b34c821691e6ecb221cb",
+      "sourceHash": "5de1e29087784be98beb0bada6dd8a2a44e8663852930c00cc15c09c035e4c0e",
+      "sha": "2b0121daa2ca7577a9f485e164d724c834e5215e",
+      "reviewer": null
+    },
+    {
+      "role": "backend",
+      "file": "server/operation.mjs",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "durationMs": 10230,
+      "structuredRepair": true,
+      "promptHash": "75ddf08d146e3d7493a24ed07dea55835b51e4a14587b5375246c22ac42df133",
+      "responseHash": "49eddd73887bcca5bb8e9e443d55cdfe1f190bdab3eb2dce4ee95112051ef0a6",
+      "sourceHash": "685c23283f074625da21edaf997e50b2fbd99ed523ee309332a938cfc6bee793",
+      "sha": "5f06a4dbe7ccc7b0760898b16c2ba4e531638333",
+      "reviewer": {
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+        "durationMs": 20092,
+        "promptHash": "d5707f5b7f99ac96812362f9eccb33c6c701511ede78358e176b88f2bcd22546",
+        "responseHash": "f621e43904bce3c032f7919c9962d8c096497af8ccf18cbe4dc22a253faae2ee"
+      }
+    },
+    {
+      "role": "backend",
+      "file": "server/operation.mjs",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "durationMs": 13881,
+      "structuredRepair": true,
+      "promptHash": "73f35bf95f472e8eadca2c4e1c513e81862d9c4c57e1687578f62c0eb44ce854",
+      "responseHash": "15f5b192353fb25447e5276e9bd90bbb44447185f259fb1576e58c5575a9b548",
+      "sourceHash": "ba0f05e86c10fd1e84ca5ea2dbbae428ea68475e3b2a51a232df927a8064d85d",
+      "sha": "6904afeb165fc588e8561cda5028871c8e7472ff",
+      "reviewer": {
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+        "durationMs": 25634,
+        "promptHash": "fbb986a17bbf734cb313b56899d5dae25590b74a23659722ca88a6853336006a",
+        "responseHash": "8fac3c56d48eb9a48544de0525c2a6c2b8fce74189b1c6c5e5a169a05d23c399"
+      }
+    }
+  ],
+  "finalCandidate": "6904afeb165fc588e8561cda5028871c8e7472ff",
+  "candidateTree": "690e20d860b43eed58a8a66da0c8f57febc78caa",
+  "patchSha256": "1630c2b2332aa8bf094795af2d909e9232d22132dee752ec2d03db96eafc2d93",
+  "originalClean": true,
+  "replayCommit": "0407fd5ce970d48952de7ba616137812bc938f15",
+  "replayTree": "690e20d860b43eed58a8a66da0c8f57febc78caa",
+  "publicReplay": {
+    "api": {
+      "planned": 8,
+      "passed": 0,
+      "failed": 0,
+      "notRun": 8,
+      "startupFailure": "App failed its startup health check",
+      "observations": [
+        {
+          "step": 0,
+          "passed": false,
+          "detail": "App failed its startup health check"
+        }
+      ]
+    },
+    "browser": {
+      "planned": 8,
+      "passed": 0,
+      "failed": 0,
+      "notRun": 8,
+      "observations": []
+    }
+  },
+  "heldOutReplay": {
+    "api": {
+      "planned": 8,
+      "passed": 0,
+      "failed": 0,
+      "notRun": 8,
+      "startupFailure": "App failed its startup health check",
+      "observations": [
+        {
+          "step": 0,
+          "passed": false,
+          "detail": "App failed its startup health check"
+        }
+      ]
+    },
+    "browser": {
+      "planned": 8,
+      "passed": 0,
+      "failed": 0,
+      "notRun": 8,
+      "observations": []
+    }
+  },
+  "screenshot": {
+    "action": "Redeem",
+    "values": [
+      "Oak"
+    ],
+    "expected": "Unknown ticket",
+    "observed": "Already redeemed",
+    "candidate": "2b0121daa2ca7577a9f485e164d724c834e5215e"
+  }
+}

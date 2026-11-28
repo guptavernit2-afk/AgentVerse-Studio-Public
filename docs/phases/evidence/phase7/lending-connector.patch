@@ -1,0 +1,11 @@
+diff --git a/02-wire.mjs b/02-wire.mjs
+index 2ee4b27d8877419a975e1062980da794bd8c5aed..fc906f3cf8162a2e16c51c32dbfafd99df85dcad 100644
+--- a/02-wire.mjs
++++ b/02-wire.mjs
+@@ -1,5 +1,3 @@
+-// Translate internal inventory states to the HTTP response consumed by the browser.
+-// OUT -> open, BACK -> returned, LATE -> overdue. The public property name is status.
+ export function wireStatus(state) {
+-	return { status: state };
++return state === 'OUT' ? {'status':'open'} : state === 'BACK' ? {'status':'returned'} : state === 'LATE' ? {'status':'overdue'} : null;
+ }

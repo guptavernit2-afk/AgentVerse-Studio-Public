@@ -1,0 +1,114 @@
+{
+  "mode": "LOCAL_INFERENCE",
+  "model": "google/flan-t5-base",
+  "modelRevision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "runner": "Transformers CPU",
+  "platformSource": "ef2b76340e33c9a4f6a5a653067c2d6313678b05",
+  "criterion": "LABELS-01@1",
+  "checkSha256": "c1e70b8b9895b885cb8d672b931ebbfd43fb9f290cd3f7eddd12793630a120e1",
+  "verifierImage": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+  "promptSha256": "027e03b85a60386772ec7a8b27942699da8189fbd2b6b85363aea5e8195032b9",
+  "attempts": 1,
+  "history": [
+    {
+      "result": "INVALID_OUTPUT",
+      "after": null,
+      "response": "import sys import os.path import sys.stdin import sys.stdout import sys.setrecursionlimit(10**7) def normalizeLabels(labels): return labels;",
+      "diff": null,
+      "modelExit": 0,
+      "inferenceMs": 12440,
+      "instructionSha256": "027e03b85a60386772ec7a8b27942699da8189fbd2b6b85363aea5e8195032b9"
+    }
+  ],
+  "modelExit": 0,
+  "inferenceMs": 12440,
+  "paidApiCalls": 0,
+  "positiveControl": {
+    "commit": "f50fc97767fbbe34eeb25a5d4e71ce0543e0348e",
+    "firstFailure": null,
+    "tree": "19e24df70681ac4754fa9dd578cd584d5564d3c0",
+    "nodeExit": 0,
+    "passed": 6,
+    "total": 6,
+    "cases": [
+      {
+        "id": "empty",
+        "pass": true
+      },
+      {
+        "id": "mixed-case",
+        "pass": true
+      },
+      {
+        "id": "whitespace",
+        "pass": true
+      },
+      {
+        "id": "order",
+        "pass": true
+      },
+      {
+        "id": "interior-spaces",
+        "pass": true
+      },
+      {
+        "id": "object-key-labels",
+        "pass": true
+      }
+    ]
+  },
+  "originalClean": true,
+  "result": "INVALID_OUTPUT",
+  "before": {
+    "commit": "5d0b27ddf3f72d9147e29d53e2ec6e5e211fb652",
+    "firstFailure": {
+      "input": [
+        " FrontEnd ",
+        "FRONTEND",
+        " docs "
+      ],
+      "expected": [
+        "frontend",
+        "docs"
+      ],
+      "observed": [
+        " FrontEnd ",
+        "FRONTEND",
+        " docs "
+      ]
+    },
+    "tree": "c33f724752a2d03be282740d2f648743753705d0",
+    "nodeExit": 0,
+    "passed": 1,
+    "total": 6,
+    "cases": [
+      {
+        "id": "empty",
+        "pass": true
+      },
+      {
+        "id": "mixed-case",
+        "pass": false
+      },
+      {
+        "id": "whitespace",
+        "pass": false
+      },
+      {
+        "id": "order",
+        "pass": false
+      },
+      {
+        "id": "interior-spaces",
+        "pass": false
+      },
+      {
+        "id": "object-key-labels",
+        "pass": false
+      }
+    ]
+  },
+  "after": null,
+  "diff": null,
+  "response": "import sys import os.path import sys.stdin import sys.stdout import sys.setrecursionlimit(10**7) def normalizeLabels(labels): return labels;"
+}

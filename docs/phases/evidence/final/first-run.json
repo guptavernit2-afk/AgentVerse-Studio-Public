@@ -1,0 +1,9 @@
+{
+  "title": "Shelf Finder",
+  "archiveSha256": "375bd58a364f3ee81fb1a4325c5abc0ad259518bb14886846ac85c3fe6f7726b",
+  "node": "v26.13.1",
+  "os": "win32",
+  "pageLoads": 2,
+  "actionsPassed": 5,
+  "sqliteRestart": "PASS"
+}

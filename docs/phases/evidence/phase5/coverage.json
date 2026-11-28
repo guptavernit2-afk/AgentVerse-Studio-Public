@@ -1,0 +1,122 @@
+[
+  {
+    "file": "check.ts",
+    "lines": 97.31,
+    "branches": 74.42,
+    "functions": 100
+  },
+  {
+    "file": "contracts.ts",
+    "lines": 100,
+    "branches": 80.39,
+    "functions": 100
+  },
+  {
+    "file": "events.ts",
+    "lines": 100,
+    "branches": 100,
+    "functions": 100
+  },
+  {
+    "file": "fixture.ts",
+    "lines": 98.13,
+    "branches": 73.47,
+    "functions": 100
+  },
+  {
+    "file": "integration-ledger.ts",
+    "lines": 95.09,
+    "branches": 82.11,
+    "functions": 96.97
+  },
+  {
+    "file": "integration.ts",
+    "lines": 81.43,
+    "branches": 76,
+    "functions": 80
+  },
+  {
+    "file": "journal.ts",
+    "lines": 95.33,
+    "branches": 80,
+    "functions": 100
+  },
+  {
+    "file": "local-module.ts",
+    "lines": 100,
+    "branches": 84.21,
+    "functions": 100
+  },
+  {
+    "file": "local-process.ts",
+    "lines": 96.34,
+    "branches": 77.42,
+    "functions": 83.33
+  },
+  {
+    "file": "merge-git.ts",
+    "lines": 98.86,
+    "branches": 69.23,
+    "functions": 100
+  },
+  {
+    "file": "mission-runner.ts",
+    "lines": 65.56,
+    "branches": 46.43,
+    "functions": 81.82
+  },
+  {
+    "file": "missions.ts",
+    "lines": 99.1,
+    "branches": 89.34,
+    "functions": 100
+  },
+  {
+    "file": "planner.ts",
+    "lines": 96.19,
+    "branches": 87.63,
+    "functions": 96.67
+  },
+  {
+    "file": "proof.ts",
+    "lines": 97.92,
+    "branches": 88.57,
+    "functions": 100
+  },
+  {
+    "file": "town-server.ts",
+    "lines": 91.71,
+    "branches": 77.94,
+    "functions": 88.24
+  },
+  {
+    "file": "town-source.ts",
+    "lines": 89.32,
+    "branches": 86.75,
+    "functions": 89.66
+  },
+  {
+    "file": "town-types.ts",
+    "lines": 98.7,
+    "branches": 77.27,
+    "functions": 100
+  },
+  {
+    "file": "workbench.ts",
+    "lines": 97.02,
+    "branches": 77.78,
+    "functions": 88.89
+  },
+  {
+    "file": "workspace.ts",
+    "lines": 99.27,
+    "branches": 76.81,
+    "functions": 100
+  },
+  {
+    "file": "all files",
+    "lines": 95.17,
+    "branches": 81.87,
+    "functions": 95.78
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "mode": "MOCK load fixture",
+  "tasks": 20,
+  "events": 1000,
+  "result": "PASS",
+  "reconnectMs": 836,
+  "animationFramesPerSecond": 144,
+  "queryP95Ms": 2.6999999955296516,
+  "eventToDomP95Ms": 367,
+  "querySamples": 50,
+  "eventSamples": 20
+}

@@ -1,0 +1,315 @@
+{
+  "result": "PASS",
+  "provider": "LOCAL_QWEN",
+  "repo": "weigh-station",
+  "base": "0c2b27cb352db060effd3ef47c8b9b659e524a2b",
+  "mission": "bd08de5d-15b1-4156-967c-8debf65510d6",
+  "task": "At the weigh station, the backend netWeight function must subtract the crate tare from gross grams and clamp negative results to zero. The frontend display function weightLabel must append a space and g to the net grams. For gross 800 and tare 150 the operator should see 650 g. Keep both exported names.",
+  "plan": [
+    {
+      "id": "stage-1-net-weight",
+      "file": "net-weight.mjs",
+      "role": "backend",
+      "goal": "Implement the netWeight function to subtract the crate tare from gross grams and clamp negative results to zero.",
+      "criterion": "Given netWeight(800, 150), expect 650.",
+      "needs": []
+    },
+    {
+      "id": "stage-2-weight-label",
+      "file": "weight-label.mjs",
+      "role": "frontend",
+      "goal": "Implement the weightLabel function to append a space and g to the net grams.",
+      "criterion": "Given weightLabel(650), expect \"650 g\".",
+      "needs": []
+    },
+    {
+      "id": "handoff",
+      "role": "integration",
+      "goal": "Verify that the combined behavior of the stage-1-net-weight and stage-2-weight-label functions works as expected.",
+      "criterion": "Given pipeline inputs [800,150], expect the stage outputs [650,\"650 g\"].",
+      "needs": [
+        "stage-1-net-weight",
+        "stage-2-weight-label"
+      ]
+    }
+  ],
+  "planner": [
+    {
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "rawSha256": "3074fe30dba9a8e8b454da3ca91e4586268e35ba7accd12bb429932d436934d3",
+      "promptSha256": "b6b352c90a19098024130526ec6f3cbfb815ae2a11db9c6346a2fad2f5f4507f",
+      "ms": 12769,
+      "error": null
+    }
+  ],
+  "workers": [
+    {
+      "task": "stage-1-net-weight",
+      "run": "a5eb30f6-aff5-4cde-a6c0-fbdfd31122a1",
+      "commit": "4718e99722ade484ad089c7821baf27ddcd43c48",
+      "before": {
+        "tests": 3,
+        "pass": 0,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "after": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "baseline": [
+        {
+          "name": "loaded crate",
+          "pass": false,
+          "args": [
+            800,
+            150
+          ],
+          "expected": 650,
+          "actual": 800
+        },
+        {
+          "name": "empty crate",
+          "pass": false,
+          "args": [
+            120,
+            120
+          ],
+          "expected": 0,
+          "actual": 120
+        },
+        {
+          "name": "tare exceeds gross",
+          "pass": false,
+          "args": [
+            60,
+            100
+          ],
+          "expected": 0,
+          "actual": 60
+        }
+      ],
+      "verified": [
+        {
+          "name": "loaded crate",
+          "pass": true
+        },
+        {
+          "name": "empty crate",
+          "pass": true
+        },
+        {
+          "name": "tare exceeds gross",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "task": "stage-2-weight-label",
+      "run": "c0983d00-2170-4994-825a-5a4aaae5e8f2",
+      "commit": "ddb63562c15c3aba1bd04230abca7519ef1650ef",
+      "before": {
+        "tests": 3,
+        "pass": 0,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "after": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "baseline": [
+        {
+          "name": "loaded display",
+          "pass": false,
+          "args": [
+            650
+          ],
+          "expected": "650 g",
+          "actual": "650"
+        },
+        {
+          "name": "zero display",
+          "pass": false,
+          "args": [
+            0
+          ],
+          "expected": "0 g",
+          "actual": "0"
+        },
+        {
+          "name": "small display",
+          "pass": false,
+          "args": [
+            4
+          ],
+          "expected": "4 g",
+          "actual": "4"
+        },
+        {
+          "name": "Owner revision 2",
+          "pass": false,
+          "args": [
+            1
+          ],
+          "expected": "1 gram",
+          "actual": "1"
+        }
+      ],
+      "verified": [
+        {
+          "name": "loaded display",
+          "pass": true
+        },
+        {
+          "name": "zero display",
+          "pass": true
+        },
+        {
+          "name": "small display",
+          "pass": true
+        },
+        {
+          "name": "Owner revision 2",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "sha": "b85d89bb6715f40e47a4fd3c3bcaed5de8620a75",
+  "diff": "diff --git a/net-weight.mjs b/net-weight.mjs\nindex fdd1abb..549650f 100644\n--- a/net-weight.mjs\n+++ b/net-weight.mjs\n@@ -1 +1,4 @@\n-export const netWeight = (gross, tare) => gross;\n+export const netWeight = (gross, tare) => {\n+  const net = gross - tare;\n+  return Math.max(net, 0);\n+};\ndiff --git a/weight-label.mjs b/weight-label.mjs\nindex 05b471b..987dc07 100644\n--- a/weight-label.mjs\n+++ b/weight-label.mjs\n@@ -1 +1 @@\n-export const weightLabel = grams => String(grams);\n+export const weightLabel = grams => grams === 1 ? '1 gram' : `${grams} g`;\n\n",
+  "criteria": [
+    {
+      "id": "stage-1-net-weight",
+      "requirement": "Implement the netWeight function to subtract the crate tare from gross grams and clamp negative results to zero.",
+      "criterion": "Given netWeight(800, 150), expect 650.",
+      "role": "backend",
+      "workerRun": "a5eb30f6-aff5-4cde-a6c0-fbdfd31122a1",
+      "workerCommit": "4718e99722ade484ad089c7821baf27ddcd43c48",
+      "commit": "b85d89bb6715f40e47a4fd3c3bcaed5de8620a75",
+      "check": {
+        "example": {
+          "name": "loaded crate",
+          "args": [
+            800,
+            150
+          ],
+          "expected": 650
+        },
+        "test": "net-weight.test.mjs",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "net-weight.test.mjs"
+        ],
+        "exit": 0,
+        "durationMs": 380,
+        "testHash": "ba400082fbf1c804e4e26edeee83411c3add358c4ab98e87e968fa714dd779c0",
+        "suiteHash": "9ec72603660676b5513c2321884853595ed3e8a180642c38fa9c9ed336dc3d07",
+        "result": {
+          "name": "loaded crate",
+          "pass": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "stage-2-weight-label",
+      "requirement": "Format the weight in grams. When grams equals 1 return '1 gram'. For every other value return the number followed by ' g'.",
+      "criterion": "Given weightLabel(1), expect \"1 gram\".",
+      "role": "frontend",
+      "workerRun": "c0983d00-2170-4994-825a-5a4aaae5e8f2",
+      "workerCommit": "ddb63562c15c3aba1bd04230abca7519ef1650ef",
+      "commit": "b85d89bb6715f40e47a4fd3c3bcaed5de8620a75",
+      "check": {
+        "example": {
+          "name": "Owner revision 2",
+          "args": [
+            1
+          ],
+          "expected": "1 gram"
+        },
+        "test": "weight-label.test.mjs",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "weight-label.test.mjs"
+        ],
+        "exit": 0,
+        "durationMs": 355,
+        "testHash": "1e6710b7fc5228595962189e91cf71f252edf943dda448ae741dfce07838de99",
+        "suiteHash": "edbbbfcf2dfb5d77e4a7898ef91f95d80b071261980e526d3910ba78310f6cbd",
+        "result": {
+          "name": "Owner revision 2",
+          "pass": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "handoff",
+      "requirement": "Verify that the combined behavior of the stage-1-net-weight and stage-2-weight-label functions works as expected.",
+      "criterion": "Given pipeline inputs [11,10], expect the stage outputs [1,\"1 gram\"].",
+      "role": "integration",
+      "workerRun": null,
+      "workerCommit": null,
+      "commit": "b85d89bb6715f40e47a4fd3c3bcaed5de8620a75",
+      "check": {
+        "pipeline": "096b9a0a261580f585eff0555579a3ab478ab79981b93bf5321b72f39f89f772",
+        "example": {
+          "name": "Phase 4 approved criterion",
+          "args": [
+            11,
+            10
+          ],
+          "expected": [
+            1,
+            "1 gram"
+          ],
+          "actual": [
+            1,
+            "1 gram"
+          ],
+          "passed": true
+        },
+        "exit": 0,
+        "observation": null
+      },
+      "status": "PASS"
+    }
+  ],
+  "guardian": {
+    "role": "guardian",
+    "identity": "e1eabaec-e17a-4010-9335-2417e30878a2",
+    "verdict": "accept",
+    "finding": "The code satisfies all the criteria.",
+    "artifact": "e769e6545eb551825b2f1aa0c377bd4b155f9c7b6e820773bec397cc4ba5b954",
+    "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+    "promptHash": "7f4cc71b06aeb1b26061f6907701fea02025fd7dda556806206d928c90f6595f",
+    "responseHash": "fc32d7c4da0c7a9cbb2a1875f7e90baa478d38673a511c11efc59dcf037ce59c"
+  },
+  "deliveryChecked": true,
+  "originalUnchanged": true,
+  "browser": "158.0.4370.45",
+  "approvedBeforeDispatch": true,
+  "restoredFromDisk": true,
+  "intake": [
+    "Selected repository with the folder chooser",
+    "Uploaded Markdown and edited the task in the browser",
+    "Reviewed the real local Captain plan before dispatch"
+  ]
+}

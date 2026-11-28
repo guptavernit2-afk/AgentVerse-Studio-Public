@@ -1,0 +1,138 @@
+{
+  "mode": "LOCAL_QWEN",
+  "decision": {
+    "digest": "68a683a90229d915f67195fcfe812ed3f01ef5287bdf215cef74bdad1d943ea4",
+    "decision": "approved",
+    "decided": "2026-11-27T19:40:39.504Z"
+  },
+  "previous": "d049446f3684a935341d1b51f3b0d3a1c2926a7ae4620aa61d236865b8172a42",
+  "before": {
+    "entries": 42,
+    "digest": "c6ff506f730442360151fecd2e841b36533040bb7f3c246d6f0400b8aa831665",
+    "head": "858e756be4ba3669b5fabcb5072d15796ae4b39d"
+  },
+  "after": {
+    "entries": 42,
+    "digest": "c6ff506f730442360151fecd2e841b36533040bb7f3c246d6f0400b8aa831665",
+    "head": "858e756be4ba3669b5fabcb5072d15796ae4b39d"
+  },
+  "report": {
+    "result": "RED_BASELINE",
+    "id": "39faeed3-4b3b-4f14-b502-109f6438835b",
+    "digest": "68a683a90229d915f67195fcfe812ed3f01ef5287bdf215cef74bdad1d943ea4",
+    "base": "858e756be4ba3669b5fabcb5072d15796ae4b39d",
+    "entry": "client/rainjournal.html",
+    "suiteHash": "d362cebc366e70f0f16ed4c75fb92d2b67211ac490d9537ea870ad0ae1db3bc4",
+    "tests": 5,
+    "failed": 5,
+    "passed": 0,
+    "skipped": 0,
+    "exit": 1,
+    "finishedUtc": "2026-11-27T19:46:25.579Z"
+  },
+  "cases": [
+    {
+      "kind": "open",
+      "requirement": "Plan a rain journal.",
+      "name": "Empty Journal Test",
+      "date": "2023-04-15",
+      "values": [],
+      "expected": 0
+    },
+    {
+      "kind": "record",
+      "requirement": "Record rainfall in millimeters by date and display a seven-day total.",
+      "name": "Record 10 mm on January 1st, 2023",
+      "date": "2023-01-01",
+      "values": [
+        10
+      ],
+      "expected": 10
+    },
+    {
+      "kind": "sum",
+      "requirement": "Entries of 3 mm and 7 mm in one week should total 10 mm.",
+      "name": "Rain Journal Total Calculation",
+      "date": "2023-04-15",
+      "values": [
+        3,
+        7
+      ],
+      "expected": 10
+    },
+    {
+      "kind": "reject",
+      "requirement": "Reject negative measurements.",
+      "name": "Record Negative Measurement",
+      "date": "2023-04-15",
+      "values": [
+        -3
+      ],
+      "expected": 0
+    },
+    {
+      "kind": "window",
+      "requirement": "Let users enter a date and rainfall in millimeters, show validation errors, and refresh the entry list and seven-day total for the selected date and six preceding dates.",
+      "name": "Test Vector 1",
+      "date": "2023-04-15",
+      "values": [
+        10,
+        20,
+        3,
+        4
+      ],
+      "expected": 23
+    }
+  ],
+  "attempts": [
+    {
+      "key": "open-1",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "1e5825945cb4fadf5bba1c9d2ff190b09b5f5882da07120478b6c442dc8f0cfe",
+      "responseHash": "359976b7b1012263bf18f2b177473e471b0b8f827e1074dfb2641f35924454e9",
+      "durationMs": 3045
+    },
+    {
+      "key": "record-1",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "e3e5be8553d46eab455f9bee51c30283a472dc8c9ecf7b4c04c612edeb935326",
+      "responseHash": "4a7857df8aeea9daeca0abdc85ebb32dad66a66ab373112a281cab2beaf61310",
+      "durationMs": 3837
+    },
+    {
+      "key": "sum-1",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "8a38db801753ad850f53926acf870e54b45bfa08fdfc8c18b519d1da6913a9f3",
+      "responseHash": "3c4bc2bba978ab97598e685117685ae7be58881f8307a36fc62d30736d33908b",
+      "durationMs": 3495
+    },
+    {
+      "key": "reject-1",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "3c87c092bc1a4fe0a870bac300713f78e342eef1be40be04b50003d40d2a6e14",
+      "responseHash": "97b2b15fc3bb6036ef46860c03c37839ee67d3e8059dc91fae2aafc93e958a14",
+      "durationMs": 3115
+    },
+    {
+      "key": "window-1",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "4df30a53393a637cffec2a3cca324314b4365d69d01a5fc57f616a5a6591858d",
+      "responseHash": "da2b526b84dbe501a9f7c3a4935acb5ed50a294c4efb0ec269a17fc2cb094bb2",
+      "durationMs": 3576
+    },
+    {
+      "key": "window-2",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "6bd71484516f5ec12170c2e2e1c78004d9dbc677fd5bef7a2e9ff1dbe4e956fc",
+      "responseHash": "cd903be249cbe6ff0eb259592f9172f0848c5b32fbd426e6f81e1b4674424c3b",
+      "durationMs": 3902
+    }
+  ],
+  "paidApiSpend": 0
+}

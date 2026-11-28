@@ -1,0 +1,22 @@
+diff --git a/01-state.mjs b/01-state.mjs
+index b5a6d7df22193a5f63d23d73ff638f7d1787de72..3de07b3f2770695edc921b5e74353ab328e0f09f 100644
+--- a/01-state.mjs
++++ b/01-state.mjs
+@@ -1,6 +1,15 @@
+ // Internal inventory status. Returned rows take priority. Only an earlier due date is late.
+ // Dates are ISO calendar dates. Each row contains due, today and returned.
+ export function loanState(row) {
+-	if (row.returned) return "BACK";
+-	return "OUT";
++    const dueDate = new Date(row.due);
++    const today = new Date(row.today);
++    const returned = row.returned;
++
++    if (returned) return "BACK";
++
++    if (dueDate < today) {
++        return "LATE";
++    }
++
++    return "OUT";
+ }

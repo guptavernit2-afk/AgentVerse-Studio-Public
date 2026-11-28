@@ -1,0 +1,10 @@
+{
+  "gate": "7",
+  "platformCommit": "7a67f6fd0c8e57ca5aaa570d8d8f0af87bb090c2",
+  "result": "FAIL",
+  "startedUtc": "2026-11-27T18:05:11.67Z",
+  "finishedUtc": "2026-11-27T18:15:06.679Z",
+  "step": "Browser lifecycle live",
+  "exit": 1,
+  "reason": "Local worker reported Process timeout. Two cumulative Windows checkouts were executing concurrently."
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Shelf Finder",
+  "entry": "Start tested preview",
+  "http": 200,
+  "separateLoopbackOrigin": true,
+  "save": "Saved",
+  "find": "B2"
+}

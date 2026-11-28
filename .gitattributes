@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Preserve the supplied Markdown bytes, including its intentional hard line breaks.
+PRD.md -text whitespace=-blank-at-eol

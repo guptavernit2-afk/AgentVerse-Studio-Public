@@ -1,0 +1,52 @@
+name: Cumulative offline verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  gate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Prepare public tools and package cache
+        run: |
+          $prep = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP "studio-prep")
+          $manager = Join-Path $prep "manager"
+          npm install --prefix $manager --ignore-scripts --no-audit --no-fund pnpm@11.25.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $cli = Join-Path $manager "node_modules/pnpm/bin/pnpm.mjs"
+          $store = Join-Path $prep "store"
+          $scanner = Join-Path $prep "scanner"
+          node scripts/prepare-scanner.mjs $scanner
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item -LiteralPath package.json,pnpm-workspace.yaml,pnpm-lock.yaml -Destination $prep
+          Push-Location $prep
+          node $cli install --frozen-lockfile --ignore-scripts --store-dir $store
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Pop-Location
+          "STUDIO_PNPM_CLI=$cli" >> $env:GITHUB_ENV
+          "STUDIO_PNPM_STORE=$store" >> $env:GITHUB_ENV
+          $exe = if ($IsWindows) { "gitleaks.exe" } else { "gitleaks" }
+          "STUDIO_GITLEAKS=$(Join-Path $scanner $exe)" >> $env:GITHUB_ENV
+      - name: Run mandatory offline checks
+        run: node scripts/verify.mjs 8d-offline
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: offline-gates-${{ matrix.os }}
+          path: .phase-output/*.json
+          include-hidden-files: true
+          if-no-files-found: error

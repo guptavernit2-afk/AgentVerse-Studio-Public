@@ -1,0 +1,43 @@
+{
+	"export": "activeCues",
+	"cases": [
+		{
+			"name": "adjacent boundary",
+			"args": [
+				[
+					{
+						"start": 0,
+						"end": 3,
+						"text": "Rain"
+					},
+					{
+						"start": 3,
+						"end": 6,
+						"text": "Steps"
+					}
+				],
+				3
+			],
+			"expected": ["Steps"]
+		},
+		{
+			"name": "gap",
+			"args": [[], 2],
+			"expected": []
+		},
+		{
+			"name": "exclusive end",
+			"args": [
+				[
+					{
+						"start": 5,
+						"end": 9,
+						"text": "Talk"
+					}
+				],
+				9
+			],
+			"expected": []
+		}
+	]
+}

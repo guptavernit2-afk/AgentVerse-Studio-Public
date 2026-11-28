@@ -1,0 +1,47 @@
+{
+  "base": "6d5b1c94ddab6b3d027f1db4be4596ad2cb92158",
+  "attempts": [
+    {
+      "id": "a9c3e26a-185f-4a6a-a636-f0cc5bc39074",
+      "mode": "LOCAL_QWEN",
+      "candidate": "e42918656b91d0ce46d574bc3a31704aab041932",
+      "turns": 1,
+      "patch": "diff --git a/src/page-count.mjs b/src/page-count.mjs\nindex d2f1049410b3441b578e26a80cf56a1a81dcfeba..0d67671431016cc2f6077a7a20355bd8a811c742 100644\n--- a/src/page-count.mjs\n+++ b/src/page-count.mjs\n@@ -1,3 +1,6 @@\n export function pageCount(totalItems, pageSize) {\n-  return Math.floor(totalItems / pageSize);\n+  if (totalItems === 0) {\n+    return 0;\n+  }\n+  return Math.floor((totalItems + pageSize - 1) / pageSize);\n }\n",
+      "issue": "Search results omit the last page whenever the last page is partially filled. Count every page containing an item. Empty results have zero pages.",
+      "responseSha256": "6a0c2bb2e64b1b72e8b41713cec57682a0cb7092ac4a8b74afb127dd8263bd74",
+      "originalSixPassed": true,
+      "additionalCase": {
+        "name": "largest safe item count split across pairs",
+        "pass": false,
+        "args": [
+          9007199254740991,
+          2
+        ],
+        "expected": 4503599627370496,
+        "actual": 4503599627370495
+      },
+      "eligibleUnderFinalSuite": false
+    },
+    {
+      "id": "d3191cac-c5be-48aa-aa7d-ed823b0ebbcd",
+      "mode": "LOCAL_QWEN",
+      "candidate": "aac3e2801cf0c925430994a359ac5e3fe957d0d1",
+      "turns": 1,
+      "patch": "diff --git a/src/page-count.mjs b/src/page-count.mjs\nindex d2f1049410b3441b578e26a80cf56a1a81dcfeba..18ef60e57d278bb6eeaadc0e9da293463e6f2684 100644\n--- a/src/page-count.mjs\n+++ b/src/page-count.mjs\n@@ -1,3 +1,3 @@\n export function pageCount(totalItems, pageSize) {\n-  return Math.floor(totalItems / pageSize);\n+  return Math.floor((totalItems + pageSize - 1) / pageSize);\n }\n",
+      "issue": "Count result pages, including a partially filled final page. Zero items have zero pages. The inputs are a nonnegative safe integer item count and a positive safe integer page size. A prior proposal added the page size before dividing, losing precision: for 9007199254740991 items at 2 per page it returned 4503599627370495 instead of 4503599627370496. Avoid that intermediate addition.",
+      "responseSha256": "7c68df53133e46153aefbc6b1c3c5a512db0a9c5fe57e998a05f45b037202940",
+      "originalSixPassed": true,
+      "additionalCase": {
+        "name": "largest safe item count split across pairs",
+        "pass": false,
+        "args": [
+          9007199254740991,
+          2
+        ],
+        "expected": 4503599627370496,
+        "actual": 4503599627370495
+      },
+      "eligibleUnderFinalSuite": false
+    }
+  ]
+}

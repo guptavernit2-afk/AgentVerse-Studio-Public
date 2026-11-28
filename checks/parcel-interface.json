@@ -1,0 +1,12 @@
+{
+  "integration": "handoff",
+  "stages": [
+    {"task":"reserve","method":"remainingSlots","input":"capacity and reserved count, both nonnegative integers","output":"nonnegative remaining count, clamped to zero"},
+    {"task":"badge","method":"parcelBadge","input":"remaining count from remainingSlots","output":"empty for zero, available for a positive count"}
+  ],
+  "cases": [
+    {"name":"partially reserved","args":[8,3],"expected":[5,"available"]},
+    {"name":"sold out","args":[8,8],"expected":[0,"empty"]},
+    {"name":"overbooked","args":[3,5],"expected":[0,"empty"]}
+  ]
+}

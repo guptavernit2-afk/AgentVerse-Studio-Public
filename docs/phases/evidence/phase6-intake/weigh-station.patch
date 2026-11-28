@@ -1,0 +1,17 @@
+diff --git a/net-weight.mjs b/net-weight.mjs
+index fdd1abb..549650f 100644
+--- a/net-weight.mjs
++++ b/net-weight.mjs
+@@ -1 +1,4 @@
+-export const netWeight = (gross, tare) => gross;
++export const netWeight = (gross, tare) => {
++  const net = gross - tare;
++  return Math.max(net, 0);
++};
+diff --git a/weight-label.mjs b/weight-label.mjs
+index 05b471b..11e110e 100644
+--- a/weight-label.mjs
++++ b/weight-label.mjs
+@@ -1 +1 @@
+-export const weightLabel = grams => String(grams);
++export const weightLabel = grams => String(grams) + ' g';

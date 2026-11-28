@@ -1,0 +1,237 @@
+diff --git a/client/form.css b/client/form.css
+new file mode 100644
+index 0000000..bcf359b
+--- /dev/null
++++ b/client/form.css
+@@ -0,0 +1,66 @@
++:root {
++	color-scheme: light;
++	font:
++		17px / 1.5 system-ui,
++		sans-serif;
++	color: #1d302b;
++	background: #f4f2eb;
++}
++* {
++	box-sizing: border-box;
++}
++body {
++	margin: 0 auto;
++	max-width: 44rem;
++	padding: clamp(1.2rem, 5vw, 4rem);
++}
++h1 {
++	font:
++		500 clamp(2.3rem, 7vw, 4rem) / 1.05 Georgia,
++		serif;
++	letter-spacing: -0.04em;
++}
++form {
++	background: #fffef9;
++	border: 1px solid #c6cfc4;
++	border-radius: 0.5rem;
++	padding: clamp(1rem, 4vw, 2rem);
++}
++label,
++input,
++output {
++	display: block;
++}
++label {
++	font-weight: 600;
++}
++input {
++	width: 100%;
++	font: inherit;
++	padding: 0.65rem;
++	margin: 0.3rem 0 1rem;
++	border: 1px solid #81968c;
++	border-radius: 0.25rem;
++}
++button {
++	background: #245844;
++	color: white;
++	padding: 0.7rem 1.2rem;
++	border: 0;
++	border-radius: 0.25rem;
++	font: inherit;
++	cursor: pointer;
++	margin: 0 0.4rem 0.4rem 0;
++}
++:focus-visible {
++	outline: 3px solid #b26a0f;
++	outline-offset: 3px;
++}
++#result {
++	display: block;
++	min-height: 1.6em;
++	margin-top: 1rem;
++	font-size: 1.5rem;
++	font-weight: 600;
++	overflow-wrap: anywhere;
++}
+diff --git a/client/form.js b/client/form.js
+new file mode 100644
+index 0000000..3effdd7
+--- /dev/null
++++ b/client/form.js
+@@ -0,0 +1,26 @@
++const form = document.querySelector("form");
++const result = document.getElementById("result");
++let busy = false;
++form.addEventListener("submit", async (event) => {
++	event.preventDefault();
++	if (busy) return;
++	busy = true;
++	const button = event.submitter ?? form.querySelector("button");
++	try {
++		const values = Array.from(
++			form.querySelectorAll("input"),
++			(field) => field.value,
++		);
++		const response = await fetch("/api/run", {
++			method: "POST",
++			headers: { "content-type": "application/json" },
++			body: JSON.stringify({ action: button.textContent.trim(), values }),
++		});
++		if (!response.ok) throw Error("Action failed");
++		result.textContent = (await response.json()).result;
++	} catch {
++		result.textContent = "Unable to run this action.";
++	} finally {
++		busy = false;
++	}
++});
+diff --git a/client/index.html b/client/index.html
+new file mode 100644
+index 0000000..3a17d86
+--- /dev/null
++++ b/client/index.html
+@@ -0,0 +1,22 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++    <meta charset="UTF-8">
++    <meta name="viewport" content="width=device-width, initial-scale=1.0">
++    <title>Print Ticket Desk</title>
++    <link rel="stylesheet" href="/client/form.css">
++</head>
++<body>
++    <main>
++        <h1>Print Ticket Desk</h1>
++        <form novalidate>
++            <label for="f0">Ticket</label>
++            <input type="text" id="f0">
++            <button type="submit">Issue</button>
++            <button type="submit">Redeem</button>
++        </form>
++        <output id="result" aria-live="polite"></output>
++    </main>
++    <script src="/client/form.js"></script>
++</body>
++</html>
+diff --git a/server.mjs b/server.mjs
+new file mode 100644
+index 0000000..86603db
+--- /dev/null
++++ b/server.mjs
+@@ -0,0 +1,66 @@
++import { createServer } from "node:http";
++import { readFileSync } from "node:fs";
++import { join } from "node:path";
++import { DatabaseSync } from "node:sqlite";
++import { operate } from "./server/operation.mjs";
++
++const config = {"fields":["Ticket"],"actions":["Issue","Redeem"],"persistent":true};
++const db = new DatabaseSync(
++	config.persistent
++		? join(process.env.STUDIO_DATA || ".", "form.sqlite")
++		: ":memory:",
++);
++db.exec(
++	"CREATE TABLE IF NOT EXISTS record (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
++);
++const store = {
++	get(key) {
++		return (
++			db.prepare("SELECT value FROM record WHERE key=?").get(key)?.value ?? null
++		);
++	},
++	set(key, value) {
++		db.prepare("INSERT OR REPLACE INTO record VALUES (?,?)").run(key, value);
++	},
++};
++const assets = new Map([
++	["/", ["client/index.html", "text/html"]],
++	["/client/form.js", ["client/form.js", "application/javascript"]],
++	["/client/form.css", ["client/form.css", "text/css"]],
++]);
++createServer(async (req, res) => {
++	try {
++		const asset = assets.get(req.url);
++		if (req.method === "GET" && asset) {
++			res
++				.writeHead(200, { "content-type": asset[1] })
++				.end(readFileSync(asset[0]));
++			return;
++		}
++		if (req.method !== "POST" || req.url !== "/api/run")
++			return res.writeHead(404).end();
++		let size = 0;
++		const chunks = [];
++		for await (const b of req) {
++			size += b.length;
++			if (size > 8192) return res.writeHead(413).end();
++			chunks.push(b);
++		}
++		const { action, values } = JSON.parse(Buffer.concat(chunks).toString());
++		if (
++			!config.actions.includes(action) ||
++			!Array.isArray(values) ||
++			values.length !== config.fields.length ||
++			values.some((v) => typeof v !== "string" || v.length > 1000)
++		)
++			return res.writeHead(400).end();
++		const result = operate(action, values, store);
++		if (typeof result !== "string" || result.length > 4096)
++			throw Error("Expected a short result string");
++		res
++			.writeHead(200, { "content-type": "application/json" })
++			.end(JSON.stringify({ result }));
++	} catch {
++		res.writeHead(400).end("Action failed");
++	}
++}).listen(Number(process.env.PORT || 3000), "127.0.0.1");
+diff --git a/server/operation.mjs b/server/operation.mjs
+new file mode 100644
+index 0000000..d00bca3
+--- /dev/null
++++ b/server/operation.mjs
+@@ -0,0 +1,27 @@
++export function operate(action, values, store) {
++  if (action === 'Issue') {
++    if (values[0] === '') {
++      return 'Missing ticket';
++    }
++    if (store.get('Ticket') === values[0]) {
++      return 'Already issued';
++    }
++    store.set('Ticket', values[0]);
++    return 'Issued';
++  } else if (action === 'Redeem') {
++    if (values[0] === '') {
++      return 'Missing ticket';
++    }
++    if (store.get('Ticket') === null) {
++      return 'Unknown ticket';
++    }
++    if (store.get('Ticket') === values[0]) {
++      store.set('Ticket', null);
++      return 'Redeemed';
++    } else {
++      return 'Already redeemed';
++    }
++  } else {
++    return 'Unknown action';
++  }
++}

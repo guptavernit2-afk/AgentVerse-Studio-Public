@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "sha": "173b33429c6e133a6848183efeb1fbce1b5f0ffb",
+  "suiteHash": "d362cebc366e70f0f16ed4c75fb92d2b67211ac490d9537ea870ad0ae1db3bc4",
+  "tests": 5,
+  "passed": 5,
+  "patchHash": "bd4f5a3f274a678b5339e200094fab7b6fa64e218c876b3a0f63767bfb6be19d",
+  "tapHash": "4a5d082f0348333a975cfd48e5822af3304b3ad21c4758a72dfeb21effa34d27",
+  "probe": {
+    "afterRestart": 3.75,
+    "measurements": 3,
+    "invalidRejected": 4
+  },
+  "localTurns": 23,
+  "patchTreeMatches": true,
+  "originalClean": true
+}

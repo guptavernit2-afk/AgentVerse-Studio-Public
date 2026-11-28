@@ -1,0 +1,656 @@
+{
+  "result": "PASS",
+  "kind": "First encounter",
+  "base": "2f5ff824831572c134f37c1e71a9d68f89962958",
+  "mode": "LOCAL_QWEN",
+  "mission": "8dda574e-3930-42ca-bf9a-78c14da29885",
+  "started": "2026-11-27T17:46:25.191Z",
+  "finished": "2026-11-27T17:48:14.507Z",
+  "elapsedSeconds": 109,
+  "paidApiUSD": 0,
+  "tokenUsage": "Not recorded by local adapter",
+  "originalClean": true,
+  "oracle": "e09e74a55ed274c427fff1e39703f8e24fca58c96d847a649fcc3844254a1e31",
+  "budget": {
+    "used": 1,
+    "budget": 8
+  },
+  "attempts": [
+    {
+      "id": "f937b1ec-cc60-4733-a330-0e05c11a98bf",
+      "mode": "LOCAL_QWEN",
+      "state": "REVIEW",
+      "file": "cue.mjs",
+      "states": [
+        "ENROLLED",
+        "BASELINE",
+        "GENERATING",
+        "CHECKING",
+        "REVIEW"
+      ],
+      "proposedTurns": 1,
+      "started": "2026-11-27T17:46:51.671Z",
+      "finished": "2026-11-27T17:47:08.373Z",
+      "responseHashes": [
+        "70a25c98732a70155018f23f9118c87230ad7df9dc93841b49a71de187c6540f"
+      ],
+      "checks": [
+        {
+          "candidate": "c18939599a6dc794fd0e93a959c4a0560ccb00b7",
+          "passed": true,
+          "native": {
+            "tests": 3,
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "assertions": [
+            {
+              "name": "adjacent boundary",
+              "pass": true
+            },
+            {
+              "name": "gap",
+              "pass": true
+            },
+            {
+              "name": "exclusive end",
+              "pass": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "task": null,
+      "kind": "PLAN_PROPOSED",
+      "utc": "2026-11-27T17:46:47.797Z"
+    },
+    {
+      "rev": 1,
+      "task": null,
+      "kind": "APPROVED",
+      "utc": "2026-11-27T17:46:48.765Z"
+    },
+    {
+      "rev": 1,
+      "task": null,
+      "kind": "CONTRACT_PROPOSED",
+      "utc": "2026-11-27T17:46:49.815Z"
+    },
+    {
+      "rev": 1,
+      "task": null,
+      "kind": "CONTRACT_APPROVED",
+      "utc": "2026-11-27T17:46:49.964Z"
+    },
+    {
+      "rev": 1,
+      "task": "stage-1-active-cues",
+      "kind": "LEASE_RESERVED",
+      "utc": "2026-11-27T17:46:50.297Z"
+    },
+    {
+      "rev": 1,
+      "task": "stage-1-active-cues",
+      "kind": "RUN_ATTACHED",
+      "utc": "2026-11-27T17:46:51.673Z"
+    },
+    {
+      "rev": 1,
+      "task": "stage-1-active-cues",
+      "kind": "REVIEW",
+      "utc": "2026-11-27T17:47:08.451Z"
+    },
+    {
+      "rev": 1,
+      "task": "handoff",
+      "kind": "INTEGRATED",
+      "utc": "2026-11-27T17:47:16.781Z"
+    },
+    {
+      "rev": 1,
+      "task": null,
+      "kind": "CHECKS_RECORDED",
+      "utc": "2026-11-27T17:47:27.260Z"
+    },
+    {
+      "rev": 1,
+      "task": null,
+      "kind": "GUARDIAN_REVIEWED",
+      "utc": "2026-11-27T17:47:48.967Z"
+    },
+    {
+      "rev": 1,
+      "task": null,
+      "kind": "DELIVERY_CHECKED",
+      "utc": "2026-11-27T17:47:59.017Z"
+    },
+    {
+      "rev": 1,
+      "task": null,
+      "kind": "RELEASE_APPROVED",
+      "utc": "2026-11-27T17:48:07.842Z"
+    }
+  ],
+  "baseline": [
+    {
+      "ms": -1,
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "ms": 0,
+      "expected": [
+        "first"
+      ],
+      "actual": [
+        "first"
+      ],
+      "passed": true
+    },
+    {
+      "ms": 4,
+      "expected": [
+        "second",
+        "first"
+      ],
+      "actual": [
+        "second",
+        "first"
+      ],
+      "passed": true
+    },
+    {
+      "ms": 7,
+      "expected": [
+        "second"
+      ],
+      "actual": [
+        "second",
+        "first"
+      ],
+      "passed": false
+    },
+    {
+      "ms": 10,
+      "expected": [
+        "last"
+      ],
+      "actual": [
+        "second",
+        "last"
+      ],
+      "passed": false
+    },
+    {
+      "ms": 14,
+      "expected": [],
+      "actual": [
+        "last"
+      ],
+      "passed": false
+    },
+    {
+      "ms": 16,
+      "expected": [],
+      "actual": [],
+      "passed": true
+    }
+  ],
+  "sha": "3306b6e78db4410bc7ced5a916551b0a5c2a5373",
+  "zip": "d2d8f53d3be9c0ce23e11090a945303a5f8a41126b1c2defbcdb03e2c623ec2f",
+  "delivery": {
+    "mission": "8dda574e-3930-42ca-bf9a-78c14da29885",
+    "revision": 1,
+    "plan": "be6dd4e0703934e95f9c2607a5541fc5d264391718cc7086c30f027272bb2c90",
+    "contract": "faa9b84f33c32b6670db0b7f466340ec503f655e0f2cc53598b90f0412d8c5be",
+    "base": "2f5ff824831572c134f37c1e71a9d68f89962958",
+    "sha": "3306b6e78db4410bc7ced5a916551b0a5c2a5373",
+    "runner": "61fa64de5608b2bc24d3e8688dd84b0e37b2081c314ad8e88de43a105737dd33",
+    "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+    "binding": "f12f824ea3605334fd483d760b868a2d1d875a5ad5a8b0e27dabf173621153e4",
+    "artifact": "608b7deea14f22fd584ce68660ced38ea1c6d79ecc6619a4f32c587b267043ef",
+    "verifiedAt": "2026-11-27T17:47:23.179Z",
+    "guardian": {
+      "role": "guardian",
+      "identity": "0b6f1618-8a49-45be-a73b-a7b1b332f0ce",
+      "verdict": "accept",
+      "finding": "The code satisfies the criteria for the stage-1-active-cues function.",
+      "artifact": "608b7deea14f22fd584ce68660ced38ea1c6d79ecc6619a4f32c587b267043ef",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "4062e2a4d5bb24a5411b04f35ac43a820ffb47429efdc2f4f18ec068426d8241",
+      "responseHash": "b2f750931c6fb5861e9873cfebc7f65ec4dbf09a3861cf92eb6e1a3d78ad5582"
+    },
+    "criteria": [
+      {
+        "id": "stage-1-active-cues",
+        "requirement": "Implement the activeCues function to return the text of every cue active at a given millisecond, in original source order, including overlaps and empty results.",
+        "criterion": "Given activeCues([{\"start\":0,\"end\":3,\"text\":\"Rain\"},{\"start\":3,\"end\":6,\"text\":\"Steps\"}], 3), expect [\"Steps\"].",
+        "role": "backend",
+        "workerRun": "f937b1ec-cc60-4733-a330-0e05c11a98bf",
+        "workerCommit": "c18939599a6dc794fd0e93a959c4a0560ccb00b7",
+        "commit": "3306b6e78db4410bc7ced5a916551b0a5c2a5373",
+        "check": {
+          "example": {
+            "name": "adjacent boundary",
+            "args": [
+              [
+                {
+                  "start": 0,
+                  "end": 3,
+                  "text": "Rain"
+                },
+                {
+                  "start": 3,
+                  "end": 6,
+                  "text": "Steps"
+                }
+              ],
+              3
+            ],
+            "expected": [
+              "Steps"
+            ]
+          },
+          "test": "cue.test.mjs",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "cue.test.mjs"
+          ],
+          "exit": 0,
+          "durationMs": 414,
+          "testHash": "9e911dde113db2a6fe6ae6f79cba126788111c1b22ee64ac7b166ec444d6bbc7",
+          "suiteHash": "88f9ef1042d75c98d494efe00f7dce2ee9d29a1063498d02fcad0042bb37412a",
+          "result": {
+            "name": "adjacent boundary",
+            "pass": true
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "handoff",
+        "requirement": "Verify that the stage-1-active-cues function works correctly with the provided pipeline inputs.",
+        "criterion": "Given pipeline inputs [[{\"start\":0,\"end\":3,\"text\":\"Rain\"},{\"start\":3,\"end\":6,\"text\":\"Steps\"}],3], expect the stage outputs [[\"Steps\"]].",
+        "role": "integration",
+        "workerRun": null,
+        "workerCommit": null,
+        "commit": "3306b6e78db4410bc7ced5a916551b0a5c2a5373",
+        "check": {
+          "pipeline": "faa9b84f33c32b6670db0b7f466340ec503f655e0f2cc53598b90f0412d8c5be",
+          "example": {
+            "name": "Phase 4 approved criterion",
+            "args": [
+              [
+                {
+                  "start": 0,
+                  "end": 3,
+                  "text": "Rain"
+                },
+                {
+                  "start": 3,
+                  "end": 6,
+                  "text": "Steps"
+                }
+              ],
+              3
+            ],
+            "expected": [
+              [
+                "Steps"
+              ]
+            ],
+            "actual": [
+              [
+                "Steps"
+              ]
+            ],
+            "passed": true
+          },
+          "exit": 0,
+          "observation": null
+        },
+        "status": "PASS"
+      }
+    ],
+    "covered": 2,
+    "required": 2,
+    "eligible": true,
+    "repair": null
+  },
+  "finalVerificationArtifact": "187b521ea3b7b3157f98cd6a7ad55f82453ca4d9b40162c1f681237cb0548434",
+  "checks": [
+    {
+      "task": "stage-1-active-cues",
+      "native": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "assertions": [
+        {
+          "name": "adjacent boundary",
+          "pass": true
+        },
+        {
+          "name": "gap",
+          "pass": true
+        },
+        {
+          "name": "exclusive end",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "task": "stage-1-active-cues",
+      "role": "backend",
+      "run": "f937b1ec-cc60-4733-a330-0e05c11a98bf",
+      "sha": "c18939599a6dc794fd0e93a959c4a0560ccb00b7",
+      "before": [
+        {
+          "name": "adjacent boundary",
+          "pass": false,
+          "args": [
+            [
+              {
+                "start": 0,
+                "end": 3,
+                "text": "Rain"
+              },
+              {
+                "start": 3,
+                "end": 6,
+                "text": "Steps"
+              }
+            ],
+            3
+          ],
+          "expected": [
+            "Steps"
+          ],
+          "actual": [
+            "Rain",
+            "Steps"
+          ]
+        },
+        {
+          "name": "gap",
+          "pass": true
+        },
+        {
+          "name": "exclusive end",
+          "pass": false,
+          "args": [
+            [
+              {
+                "start": 5,
+                "end": 9,
+                "text": "Talk"
+              }
+            ],
+            9
+          ],
+          "expected": [],
+          "actual": [
+            "Talk"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "name": "adjacent boundary",
+          "pass": true
+        },
+        {
+          "name": "gap",
+          "pass": true
+        },
+        {
+          "name": "exclusive end",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "pipeline": {
+    "sha": "3306b6e78db4410bc7ced5a916551b0a5c2a5373",
+    "image": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+    "exit": 0,
+    "durationMs": 248,
+    "cases": [
+      {
+        "name": "adjacent boundary #1",
+        "args": [
+          [
+            {
+              "start": 0,
+              "end": 3,
+              "text": "Rain"
+            },
+            {
+              "start": 3,
+              "end": 6,
+              "text": "Steps"
+            }
+          ],
+          3
+        ],
+        "expected": [
+          [
+            "Steps"
+          ]
+        ],
+        "actual": [
+          [
+            "Steps"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "gap #2",
+        "args": [
+          [],
+          2
+        ],
+        "expected": [
+          []
+        ],
+        "actual": [
+          []
+        ],
+        "passed": true
+      },
+      {
+        "name": "exclusive end #3",
+        "args": [
+          [
+            {
+              "start": 5,
+              "end": 9,
+              "text": "Talk"
+            }
+          ],
+          9
+        ],
+        "expected": [
+          []
+        ],
+        "actual": [
+          []
+        ],
+        "passed": true
+      },
+      {
+        "name": "Phase 4 approved criterion",
+        "args": [
+          [
+            {
+              "start": 0,
+              "end": 3,
+              "text": "Rain"
+            },
+            {
+              "start": 3,
+              "end": 6,
+              "text": "Steps"
+            }
+          ],
+          3
+        ],
+        "expected": [
+          [
+            "Steps"
+          ]
+        ],
+        "actual": [
+          [
+            "Steps"
+          ]
+        ],
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "hidden": [
+    {
+      "ms": -1,
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "ms": 0,
+      "expected": [
+        "first"
+      ],
+      "actual": [
+        "first"
+      ],
+      "passed": true
+    },
+    {
+      "ms": 4,
+      "expected": [
+        "second",
+        "first"
+      ],
+      "actual": [
+        "second",
+        "first"
+      ],
+      "passed": true
+    },
+    {
+      "ms": 7,
+      "expected": [
+        "second"
+      ],
+      "actual": [
+        "second"
+      ],
+      "passed": true
+    },
+    {
+      "ms": 10,
+      "expected": [
+        "last"
+      ],
+      "actual": [
+        "last"
+      ],
+      "passed": true
+    },
+    {
+      "ms": 14,
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "ms": 16,
+      "expected": [],
+      "actual": [],
+      "passed": true
+    }
+  ],
+  "exportHidden": [
+    {
+      "ms": -1,
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "ms": 0,
+      "expected": [
+        "first"
+      ],
+      "actual": [
+        "first"
+      ],
+      "passed": true
+    },
+    {
+      "ms": 4,
+      "expected": [
+        "second",
+        "first"
+      ],
+      "actual": [
+        "second",
+        "first"
+      ],
+      "passed": true
+    },
+    {
+      "ms": 7,
+      "expected": [
+        "second"
+      ],
+      "actual": [
+        "second"
+      ],
+      "passed": true
+    },
+    {
+      "ms": 10,
+      "expected": [
+        "last"
+      ],
+      "actual": [
+        "last"
+      ],
+      "passed": true
+    },
+    {
+      "ms": 14,
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "ms": 16,
+      "expected": [],
+      "actual": [],
+      "passed": true
+    }
+  ],
+  "previousFailures": []
+}

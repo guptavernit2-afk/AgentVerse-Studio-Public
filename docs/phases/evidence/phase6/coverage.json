@@ -1,0 +1,146 @@
+[
+  {
+    "file": "check.ts",
+    "lines": 98.21,
+    "branches": 77.78,
+    "functions": 100
+  },
+  {
+    "file": "contracts.ts",
+    "lines": 100,
+    "branches": 81.13,
+    "functions": 100
+  },
+  {
+    "file": "events.ts",
+    "lines": 100,
+    "branches": 100,
+    "functions": 100
+  },
+  {
+    "file": "fixture.ts",
+    "lines": 98.13,
+    "branches": 73.47,
+    "functions": 100
+  },
+  {
+    "file": "integration-ledger.ts",
+    "lines": 95.82,
+    "branches": 84.11,
+    "functions": 97.56
+  },
+  {
+    "file": "integration.ts",
+    "lines": 81.43,
+    "branches": 76,
+    "functions": 80
+  },
+  {
+    "file": "journal.ts",
+    "lines": 95.33,
+    "branches": 82.05,
+    "functions": 100
+  },
+  {
+    "file": "local-module.ts",
+    "lines": 100,
+    "branches": 84.21,
+    "functions": 100
+  },
+  {
+    "file": "local-process.ts",
+    "lines": 96.34,
+    "branches": 81.58,
+    "functions": 83.33
+  },
+  {
+    "file": "merge-git.ts",
+    "lines": 100,
+    "branches": 72,
+    "functions": 100
+  },
+  {
+    "file": "mission-runner.ts",
+    "lines": 97.44,
+    "branches": 71.79,
+    "functions": 100
+  },
+  {
+    "file": "missions.ts",
+    "lines": 99.21,
+    "branches": 89.13,
+    "functions": 100
+  },
+  {
+    "file": "planner.ts",
+    "lines": 98.33,
+    "branches": 89.72,
+    "functions": 100
+  },
+  {
+    "file": "preview.ts",
+    "lines": 89.81,
+    "branches": 77.55,
+    "functions": 92.31
+  },
+  {
+    "file": "projects.ts",
+    "lines": 97.71,
+    "branches": 83.78,
+    "functions": 100
+  },
+  {
+    "file": "proof.ts",
+    "lines": 98.03,
+    "branches": 87.98,
+    "functions": 100
+  },
+  {
+    "file": "release.ts",
+    "lines": 99.19,
+    "branches": 82.46,
+    "functions": 100
+  },
+  {
+    "file": "steering.ts",
+    "lines": 100,
+    "branches": 86.67,
+    "functions": 95
+  },
+  {
+    "file": "town-server.ts",
+    "lines": 97.35,
+    "branches": 84.38,
+    "functions": 85
+  },
+  {
+    "file": "town-source.ts",
+    "lines": 93.15,
+    "branches": 84.96,
+    "functions": 90
+  },
+  {
+    "file": "town-types.ts",
+    "lines": 98.84,
+    "branches": 77.27,
+    "functions": 100
+  },
+  {
+    "file": "workbench.ts",
+    "lines": 99.15,
+    "branches": 78.57,
+    "functions": 100
+  },
+  {
+    "file": "workspace.ts",
+    "lines": 99.29,
+    "branches": 78.38,
+    "functions": 100
+  },
+  {
+    "file": "all files",
+    "lines": 97.12,
+    "branches": 83.52,
+    "functions": 96.9
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "result": "PASS",
+  "gate": "1-offline",
+  "platformCommit": "37241127ff74609f945b05dff1b80cbcb1303969",
+  "environment": {
+    "platform": "linux",
+    "release": "6.18.58.1-microsoft-standard-WSL2",
+    "node": "v26.13.1"
+  },
+  "startedUtc": "2026-11-27T13:57:51.560Z",
+  "steps": [
+    {
+      "name": "Gate 0A",
+      "argv": [
+        "node",
+        "scripts/verify.mjs",
+        "0A"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "Protected suite tamper control",
+      "argv": [
+        "node",
+        "scripts/check-gate-failure.mjs"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "Phase 1 offline regressions",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/phase1.test.ts"
+      ],
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        "ok 1 - enrollment refuses dirty trees, unsafe paths, protected test files and overlapping roots",
+        "ok 2 - junction or symlink to the original cannot enroll or escape into a worker",
+        "ok 3 - out-of-scope proposals and a worker with modified checks cannot produce a commit",
+        "ok 4 - SQLite rejects duplicate dispatch, forged transitions, invalid JSON and sequence gaps",
+        "ok 5 - reopening a crashed supervisor records uncertainty once and never redispatches",
+        "ok 6 - process timeout kills and reaps the actual child",
+        "ok 7 - another CLI process cancels an active child; late completion cannot create a candidate",
+        "ok 8 - one bounded repair, durable diff review, unchanged original, artifact tamper detection",
+        "ok 9 - a green baseline and exhausted attempt budget both stop the run"
+      ]
+    }
+  ],
+  "live": "NOT RUN in offline lane",
+  "finishedUtc": "2026-11-27T13:58:09.342Z"
+}

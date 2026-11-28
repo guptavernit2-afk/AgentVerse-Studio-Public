@@ -1,0 +1,22 @@
+{
+  "mode": "MOCK fault injection on disposable copies of LOCAL_QWEN evidence",
+  "platform": "19dec68ea766da07e98f7be0ed35078c9f93e726",
+  "controls": [
+    {
+      "key": "cue-clock",
+      "restoredPartial": "PASS",
+      "changedChecks": "REJECTED",
+      "movedReference": "REJECTED",
+      "revokedApproval": "REJECTED",
+      "partialPreview": "DENIED"
+    },
+    {
+      "key": "ticket-desk",
+      "restoredPartial": "PASS",
+      "changedChecks": "REJECTED",
+      "movedReference": "REJECTED",
+      "revokedApproval": "REJECTED",
+      "partialPreview": "DENIED"
+    }
+  ]
+}

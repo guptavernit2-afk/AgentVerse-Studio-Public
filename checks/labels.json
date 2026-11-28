@@ -1,0 +1,12 @@
+{
+  "criterion": "LABELS-01@1",
+  "requirement": "Return an array of trimmed lowercase labels, drop empty labels and remove duplicates while preserving first-seen order. The input is an array of strings. Leave the input array unchanged.",
+  "cases": [
+    {"id":"empty","input":[],"expected":[]},
+    {"id":"mixed-case","input":[" FrontEnd ","FRONTEND"," docs "],"expected":["frontend","docs"]},
+    {"id":"whitespace","input":["","   ","\t"," bug "],"expected":["bug"]},
+    {"id":"order","input":["Z","a","z","B","A"],"expected":["z","a","b"]},
+    {"id":"interior-spaces","input":[" Good First Issue ","good first issue","UI UX"],"expected":["good first issue","ui ux"]},
+    {"id":"object-key-labels","input":["constructor"," __proto__ ","Constructor","toString"],"expected":["constructor","__proto__","tostring"]}
+  ]
+}

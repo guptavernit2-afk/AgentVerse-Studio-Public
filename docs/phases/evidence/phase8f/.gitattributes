@@ -1,0 +1,2 @@
+# Preserve Git patches byte-for-byte, including the worker's original CRLF blobs.
+*.patch -text whitespace=cr-at-eol

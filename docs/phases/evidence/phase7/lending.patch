@@ -1,0 +1,38 @@
+diff --git a/01-state.mjs b/01-state.mjs
+index b5a6d7d..227de84 100644
+--- a/01-state.mjs
++++ b/01-state.mjs
+@@ -1,6 +1,9 @@
+ // Internal inventory status. Returned rows take priority. Only an earlier due date is late.
+ // Dates are ISO calendar dates. Each row contains due, today and returned.
+ export function loanState(row) {
+-	if (row.returned) return "BACK";
+-	return "OUT";
++    if (row.returned) return "BACK";
++    const dueDate = new Date(row.due);
++    const today = new Date(row.today);
++    if (dueDate < today) return "LATE";
++    return "OUT";
+ }
+diff --git a/02-wire.mjs b/02-wire.mjs
+index 2ee4b27..fc906f3 100644
+--- a/02-wire.mjs
++++ b/02-wire.mjs
+@@ -1,5 +1,3 @@
+-// Translate internal inventory states to the HTTP response consumed by the browser.
+-// OUT -> open, BACK -> returned, LATE -> overdue. The public property name is status.
+ export function wireStatus(state) {
+-	return { status: state };
++return state === 'OUT' ? {'status':'open'} : state === 'BACK' ? {'status':'returned'} : state === 'LATE' ? {'status':'overdue'} : null;
+ }
+diff --git a/03-view.mjs b/03-view.mjs
+index 3536316..8590e68 100644
+--- a/03-view.mjs
++++ b/03-view.mjs
+@@ -1,4 +1,4 @@
+-// Presentation for the browser list. The text field is the label. The overdue flag drives the list filter.
+ export function loanView(dto) {
+-	return { text: dto.status, overdue: false };
++return {text: dto.status === 'overdue' ? 'Overdue' : dto.status === 'returned' ? 'Returned' : 'On loan', overdue: dto.status === 'overdue'};
++return {text: dto.status === 'overdue' ? 'Overdue' : dto.status === 'returned' ? 'Returned' : 'On loan', overdue: dto.status === 'overdue'};
+ }

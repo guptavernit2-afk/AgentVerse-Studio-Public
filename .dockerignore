@@ -1,0 +1,11 @@
+**
+!package.json
+!pnpm-workspace.yaml
+!pnpm-lock.yaml
+!scripts/
+scripts/**
+!scripts/prepare-scanner.mjs
+!scripts/ci/
+scripts/ci/**
+!scripts/ci/Dockerfile
+!scripts/ci/linux-check.sh

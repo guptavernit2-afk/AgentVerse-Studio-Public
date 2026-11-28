@@ -1,0 +1,17 @@
+{
+  "candidate": "ef2b76340e33c9a4f6a5a653067c2d6313678b05",
+  "injected": "84e9a512540987026c6e4543167bdaa61dd12c18",
+  "mode": "MOCK",
+  "mutation": "Appended a comment to the protected suite in a disposable clone",
+  "argv": [
+    "node",
+    "scripts/verify.mjs",
+    "0A"
+  ],
+  "gateResult": "FAIL",
+  "gateExit": 1,
+  "failedStep": "integration",
+  "failedExit": 1,
+  "diagnostic": "Protected acceptance suite changed",
+  "subsequentBuildDispatched": false
+}

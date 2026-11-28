@@ -1,0 +1,314 @@
+{
+  "mission": "bd08de5d-15b1-4156-967c-8debf65510d6",
+  "candidate": "b85d89bb6715f40e47a4fd3c3bcaed5de8620a75",
+  "timezone": "UTC",
+  "events": [
+    {
+      "utc": "2026-11-27T17:29:20.126Z",
+      "revision": 1,
+      "source": "mission",
+      "event": "PLAN_PROPOSED",
+      "task": null
+    },
+    {
+      "utc": "2026-11-27T17:29:21.546Z",
+      "revision": 1,
+      "source": "mission",
+      "event": "APPROVED",
+      "task": null
+    },
+    {
+      "utc": "2026-11-27T17:29:22.121Z",
+      "revision": 1,
+      "source": "mission",
+      "event": "CONTRACT_PROPOSED",
+      "task": null
+    },
+    {
+      "utc": "2026-11-27T17:29:22.235Z",
+      "revision": 1,
+      "source": "mission",
+      "event": "CONTRACT_APPROVED",
+      "task": null
+    },
+    {
+      "utc": "2026-11-27T17:29:22.700Z",
+      "revision": 1,
+      "source": "mission",
+      "event": "LEASE_RESERVED",
+      "task": "stage-1-net-weight"
+    },
+    {
+      "utc": "2026-11-27T17:29:23.555Z",
+      "revision": 1,
+      "source": "mission",
+      "event": "RUN_ATTACHED",
+      "task": "stage-1-net-weight",
+      "run": "a5eb30f6-aff5-4cde-a6c0-fbdfd31122a1"
+    },
+    {
+      "utc": "2026-11-27T17:29:23.555Z",
+      "revision": 1,
+      "source": "worker",
+      "task": "stage-1-net-weight",
+      "run": "a5eb30f6-aff5-4cde-a6c0-fbdfd31122a1",
+      "event": "ENROLLED"
+    },
+    {
+      "utc": "2026-11-27T17:29:23.832Z",
+      "revision": 1,
+      "source": "worker",
+      "task": "stage-1-net-weight",
+      "run": "a5eb30f6-aff5-4cde-a6c0-fbdfd31122a1",
+      "event": "BASELINE"
+    },
+    {
+      "utc": "2026-11-27T17:29:25.243Z",
+      "revision": 1,
+      "source": "worker",
+      "task": "stage-1-net-weight",
+      "run": "a5eb30f6-aff5-4cde-a6c0-fbdfd31122a1",
+      "event": "GENERATING"
+    },
+    {
+      "utc": "2026-11-27T17:29:30.934Z",
+      "revision": 1,
+      "source": "worker",
+      "task": "stage-1-net-weight",
+      "run": "a5eb30f6-aff5-4cde-a6c0-fbdfd31122a1",
+      "event": "CHECKING"
+    },
+    {
+      "utc": "2026-11-27T17:29:33.158Z",
+      "revision": 1,
+      "source": "worker",
+      "task": "stage-1-net-weight",
+      "run": "a5eb30f6-aff5-4cde-a6c0-fbdfd31122a1",
+      "event": "REVIEW"
+    },
+    {
+      "utc": "2026-11-27T17:29:33.206Z",
+      "revision": 1,
+      "source": "mission",
+      "event": "REVIEW",
+      "task": "stage-1-net-weight"
+    },
+    {
+      "utc": "2026-11-27T17:29:34.361Z",
+      "revision": 1,
+      "source": "mission",
+      "event": "LEASE_RESERVED",
+      "task": "stage-2-weight-label"
+    },
+    {
+      "utc": "2026-11-27T17:29:35.218Z",
+      "revision": 1,
+      "source": "worker",
+      "task": "stage-2-weight-label",
+      "run": "deab44f2-5208-4195-b025-a0052b189c57",
+      "event": "ENROLLED"
+    },
+    {
+      "utc": "2026-11-27T17:29:35.221Z",
+      "revision": 1,
+      "source": "mission",
+      "event": "RUN_ATTACHED",
+      "task": "stage-2-weight-label",
+      "run": "deab44f2-5208-4195-b025-a0052b189c57"
+    },
+    {
+      "utc": "2026-11-27T17:29:35.486Z",
+      "revision": 1,
+      "source": "worker",
+      "task": "stage-2-weight-label",
+      "run": "deab44f2-5208-4195-b025-a0052b189c57",
+      "event": "BASELINE"
+    },
+    {
+      "utc": "2026-11-27T17:29:36.880Z",
+      "revision": 1,
+      "source": "worker",
+      "task": "stage-2-weight-label",
+      "run": "deab44f2-5208-4195-b025-a0052b189c57",
+      "event": "GENERATING"
+    },
+    {
+      "utc": "2026-11-27T17:29:38.296Z",
+      "revision": 1,
+      "source": "mission",
+      "event": "WORK_FENCED",
+      "task": "stage-2-weight-label",
+      "run": "deab44f2-5208-4195-b025-a0052b189c57"
+    },
+    {
+      "utc": "2026-11-27T17:29:38.297Z",
+      "revision": 2,
+      "source": "mission",
+      "event": "PLAN_PROPOSED",
+      "task": null
+    },
+    {
+      "utc": "2026-11-27T17:29:38.302Z",
+      "revision": 1,
+      "source": "worker",
+      "task": "stage-2-weight-label",
+      "run": "deab44f2-5208-4195-b025-a0052b189c57",
+      "event": "CANCELLING"
+    },
+    {
+      "utc": "2026-11-27T17:29:38.303Z",
+      "revision": 1,
+      "source": "worker",
+      "task": "stage-2-weight-label",
+      "run": "deab44f2-5208-4195-b025-a0052b189c57",
+      "event": "CANCELLED"
+    },
+    {
+      "utc": "2026-11-27T17:29:38.305Z",
+      "revision": 1,
+      "source": "mission",
+      "event": "STALE",
+      "task": "stage-2-weight-label"
+    },
+    {
+      "utc": "2026-11-27T17:29:38.868Z",
+      "revision": 2,
+      "source": "mission",
+      "event": "APPROVED",
+      "task": null
+    },
+    {
+      "utc": "2026-11-27T17:29:39.490Z",
+      "revision": 2,
+      "source": "mission",
+      "event": "CONTRACT_PROPOSED",
+      "task": null
+    },
+    {
+      "utc": "2026-11-27T17:29:40.008Z",
+      "revision": 2,
+      "source": "mission",
+      "event": "CANDIDATE_RETAINED",
+      "task": "stage-1-net-weight",
+      "commit": "4718e99722ade484ad089c7821baf27ddcd43c48"
+    },
+    {
+      "utc": "2026-11-27T17:29:40.008Z",
+      "revision": 2,
+      "source": "mission",
+      "event": "CONTRACT_APPROVED",
+      "task": null
+    },
+    {
+      "utc": "2026-11-27T17:29:40.397Z",
+      "revision": 2,
+      "source": "mission",
+      "event": "LEASE_RESERVED",
+      "task": "stage-2-weight-label"
+    },
+    {
+      "utc": "2026-11-27T17:29:41.343Z",
+      "revision": 2,
+      "source": "worker",
+      "task": "stage-2-weight-label",
+      "run": "c0983d00-2170-4994-825a-5a4aaae5e8f2",
+      "event": "ENROLLED"
+    },
+    {
+      "utc": "2026-11-27T17:29:41.345Z",
+      "revision": 2,
+      "source": "mission",
+      "event": "RUN_ATTACHED",
+      "task": "stage-2-weight-label",
+      "run": "c0983d00-2170-4994-825a-5a4aaae5e8f2"
+    },
+    {
+      "utc": "2026-11-27T17:29:41.588Z",
+      "revision": 2,
+      "source": "worker",
+      "task": "stage-2-weight-label",
+      "run": "c0983d00-2170-4994-825a-5a4aaae5e8f2",
+      "event": "BASELINE"
+    },
+    {
+      "utc": "2026-11-27T17:29:43.114Z",
+      "revision": 2,
+      "source": "worker",
+      "task": "stage-2-weight-label",
+      "run": "c0983d00-2170-4994-825a-5a4aaae5e8f2",
+      "event": "GENERATING"
+    },
+    {
+      "utc": "2026-11-27T17:29:48.722Z",
+      "revision": 2,
+      "source": "worker",
+      "task": "stage-2-weight-label",
+      "run": "c0983d00-2170-4994-825a-5a4aaae5e8f2",
+      "event": "CHECKING"
+    },
+    {
+      "utc": "2026-11-27T17:29:51.091Z",
+      "revision": 2,
+      "source": "worker",
+      "task": "stage-2-weight-label",
+      "run": "c0983d00-2170-4994-825a-5a4aaae5e8f2",
+      "event": "REVIEW"
+    },
+    {
+      "utc": "2026-11-27T17:29:51.142Z",
+      "revision": 2,
+      "source": "mission",
+      "event": "REVIEW",
+      "task": "stage-2-weight-label"
+    },
+    {
+      "utc": "2026-11-27T17:30:01.540Z",
+      "revision": 2,
+      "source": "mission",
+      "event": "INTEGRATED",
+      "task": "handoff"
+    },
+    {
+      "utc": "2026-11-27T17:30:15.282Z",
+      "revision": 2,
+      "source": "mission",
+      "event": "CHECKS_RECORDED",
+      "task": null
+    },
+    {
+      "utc": "2026-11-27T17:30:37.567Z",
+      "revision": 2,
+      "source": "mission",
+      "event": "GUARDIAN_REVIEWED",
+      "task": null
+    },
+    {
+      "utc": "2026-11-27T17:30:52.486Z",
+      "revision": 2,
+      "source": "mission",
+      "event": "DELIVERY_CHECKED",
+      "task": null
+    },
+    {
+      "utc": "2026-11-27T17:31:41.379Z",
+      "revision": 2,
+      "source": "mission",
+      "event": "RELEASE_REJECTED",
+      "task": null
+    },
+    {
+      "utc": "2026-11-27T17:31:53.137Z",
+      "revision": 2,
+      "source": "mission",
+      "event": "RELEASE_APPROVED",
+      "task": null
+    },
+    {
+      "utc": "2026-11-27T17:32:16.130Z",
+      "revision": 2,
+      "source": "mission",
+      "event": "RESTORE_CHECKED",
+      "task": null
+    }
+  ]
+}

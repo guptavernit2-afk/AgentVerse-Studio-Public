@@ -1,0 +1,86 @@
+{
+  "mode": "LOCAL_INFERENCE",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "modelRevision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+  "weightsSha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "runner": "llama-completion b12811 CPU",
+  "platformSource": "d5efa2f267eb5d18a2b466bcc87fe8ce70b0a200",
+  "criterion": "LABELS-01@1",
+  "checkSha256": "c1e70b8b9895b885cb8d672b931ebbfd43fb9f290cd3f7eddd12793630a120e1",
+  "verifierImage": "node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255",
+  "promptSha256": "027e03b85a60386772ec7a8b27942699da8189fbd2b6b85363aea5e8195032b9",
+  "attempts": 1,
+  "modelExit": 0,
+  "inferenceMs": 2670,
+  "paidApiCalls": 0,
+  "originalClean": true,
+  "result": "FAILED_CHECKS",
+  "before": {
+    "commit": "32ad75dfe4915b02036a68dbf4cc799c92c04fba",
+    "tree": "c33f724752a2d03be282740d2f648743753705d0",
+    "nodeExit": 0,
+    "passed": 1,
+    "total": 6,
+    "cases": [
+      {
+        "id": "empty",
+        "pass": true
+      },
+      {
+        "id": "mixed-case",
+        "pass": false
+      },
+      {
+        "id": "whitespace",
+        "pass": false
+      },
+      {
+        "id": "order",
+        "pass": false
+      },
+      {
+        "id": "interior-spaces",
+        "pass": false
+      },
+      {
+        "id": "object-key-labels",
+        "pass": false
+      }
+    ]
+  },
+  "after": {
+    "commit": "571d5fe1b8b539613b3badd66893e22c4b567c33",
+    "tree": "d97d4f6d383ee9e397151e99ba10b598616f542d",
+    "nodeExit": 0,
+    "passed": 1,
+    "total": 6,
+    "cases": [
+      {
+        "id": "empty",
+        "pass": true
+      },
+      {
+        "id": "mixed-case",
+        "pass": false
+      },
+      {
+        "id": "whitespace",
+        "pass": false
+      },
+      {
+        "id": "order",
+        "pass": false
+      },
+      {
+        "id": "interior-spaces",
+        "pass": false
+      },
+      {
+        "id": "object-key-labels",
+        "pass": false
+      }
+    ]
+  },
+  "diff": "diff --git a/labels.mjs b/labels.mjs\nindex b47943c..dcb633b 100644\n--- a/labels.mjs\n+++ b/labels.mjs\n@@ -1,3 +1,3 @@\n-export function normalizeLabels(labels) {\n-  return labels;\n+export function normalizeLabels(labels) {\r\n+  return labels.filter(label => label.trim().length > 0).map(label => label.toLowerCase());\r\n }\n",
+  "response": "```javascript\r\nexport function normalizeLabels(labels) {\r\n  return labels.filter(label => label.trim().length > 0).map(label => label.toLowerCase());\r\n}\r\n```"
+}

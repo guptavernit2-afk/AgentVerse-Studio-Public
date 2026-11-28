@@ -1,0 +1,9 @@
+# 0002 · Test the documented App Server interface first
+
+Provisional for live use. The official TypeScript SDK wraps CLI execution and supports starting, streaming, continuing and resuming local threads. The MVP needs an interactive approval channel, active-turn steering, interruption and terminal notifications. Probe App Server over private stdio first. Add a second transport only if measured capability gaps justify it.
+
+Phase 0A permits version inspection and local protocol schema generation only. The probe checks the exact 0.172.0 CLI and eight method names in its generated JSON, records a schema digest and starts zero provider sessions. The deterministic offline adapter emits only MOCK start/tool/end observations. The compiled fixture independently measures success. Neither a schema entry nor an interrupt acknowledgment demonstrates effective cancellation or child-process cleanup.
+
+Live capability remains unqualified on every OS. Gate 0B must exercise two separate sessions/workspaces, scope instructions, distinguish interruption from confirmed terminal state, reject invalid auth without fallback and observe cleanup. Keep credentials on the trusted transport. Prefer a separately authorized project API credential for a programmatic spike. Confirm account entitlements, model, billing and reported usage with the owner. Unknown usage remains unknown. Proposed live limit is two sessions, one turn per session, five minutes per turn and zero automatic retries. No monetary cap without an enforceable control.
+
+Sources: [SDK](https://github.com/openai/codex/tree/rust-v0.172.0/sdk/typescript), [App Server](https://learn.chatgpt.com/docs/app-server), [platform overview](https://developers.openai.com/blog/codex-as-a-platform), [auth](https://learn.chatgpt.com/docs/auth), [pinned release](https://github.com/openai/codex/releases/tag/rust-v0.172.0).

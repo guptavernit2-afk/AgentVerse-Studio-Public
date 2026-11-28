@@ -1,0 +1,16 @@
+# Phase 0 risks and check ownership
+
+| Asset or decision | Failure mode | Control and evidence |
+| --- | --- | --- |
+| Verified requirement | Worker self-reports success or changes tests | Owner/platform-provided protected suite frozen before implementation, suite hash pinned, independent Node process, exact commit and tree digests. Gate tests altered suite, false completion and unexpected package script. |
+| Host and original repo | Overlapping paths or shared mutable objects | External sibling dirs, independent Git object copies, canonical-root, junction and multiply-linked input tests. Original HEAD, bytes and clean state checked after run. |
+| Verifier | Unexpected candidate code runs as host user | Only the two fixed source contents, exact one-file tree, regular Git mode and protected oracle qualify for this disposable spike. A general runner needs containment and independent authority in later phases. |
+| Provider secret and network | Target commands inherit privileged transport access | Gate 0B to exercise the trust diagram in ADR 0003. Mode unavailable until measured on the chosen configuration. |
+| Evidence and Git history | Credential, private transcript or run checkout stored in repo | The gate scans all tracked files, checks sensitive names, tests scanner detection with a harmless synthetic pattern, and scans sanitized proof. Gates store selected observations and counts. Tokens, private logs and target clones stay out of version control. Detector coverage is finite. |
+| Revision and review authority | A stale SHA or model instruction causes privileged change | Scope review to a fresh session and immutable candidate. Hostile text can affect wording but cannot grant permission or turn a failed check green. Phase 2 transition table, Phase 3 expected-head update and Phase 4 negative tests are required. |
+| Clocks, retries and cleanup | Duplicate dispatch, orphan commands or unbounded usage | Document elapsed project time separately from worker-time accounting. Gate 0B observes actual cleanup and reported usage. Before the scheduler phase, specify pause semantics, bounded retries and unknown-state fencing. |
+| Dependencies | Agent-controlled install/build configuration gains verifier authority | Frozen lockfile, scripts disabled in preparation, public dependencies pinned and isolated known fixture. Phase 0A has no external target dependencies. Scope owner-approved preparation and execution environment before supporting generated apps. |
+
+The later approval schema should carry the author, criterion IDs, immutable suite revision and content hash. An approved independent suite can come from the owner or a separate drafting step. Guardian's review session stays read-only and separate from the implementer's transcript. Reviewers may inspect relevant unchanged source. Only a new approved suite revision can change the independent acceptance rule.
+
+Offline results support the specific fixture on the tested machines. They do not qualify host isolation for arbitrary programs. A recorded capability without a live observation is explicitly marked unverified. The threat model also covers future origin checks, data retention, stale completion and crash recovery as required in PRD §§8–11.

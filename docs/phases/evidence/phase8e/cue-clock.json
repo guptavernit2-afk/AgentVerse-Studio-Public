@@ -1,0 +1,449 @@
+{
+  "status": "FAIL",
+  "profile": "LOCAL_QWEN",
+  "approvedDigest": "f6687b4ee944ad96968992da38a9ac81206248ba57f0900c76b7d5133049f5df",
+  "approvedPlan": {
+    "title": "Radio Cue Clock",
+    "fields": [
+      "Seconds"
+    ],
+    "actions": [
+      "Format"
+    ],
+    "storage": "No saved records",
+    "persistent": false,
+    "steps": [
+      {
+        "action": "Format",
+        "values": [
+          "0"
+        ],
+        "expected": "0:00"
+      },
+      {
+        "action": "Format",
+        "values": [
+          "9"
+        ],
+        "expected": "0:09"
+      },
+      {
+        "action": "Format",
+        "values": [
+          "60"
+        ],
+        "expected": "1:00"
+      },
+      {
+        "action": "Format",
+        "values": [
+          "125"
+        ],
+        "expected": "2:05"
+      },
+      {
+        "action": "Format",
+        "values": [
+          "-1"
+        ],
+        "expected": "Invalid seconds"
+      },
+      {
+        "action": "Format",
+        "values": [
+          "2.5"
+        ],
+        "expected": "Invalid seconds"
+      },
+      {
+        "action": "Format",
+        "values": [
+          ""
+        ],
+        "expected": "Invalid seconds"
+      }
+    ]
+  },
+  "baseline": {
+    "original": "1f3dccf79cb650fea6dd5a35bc2c0097b9f33d45",
+    "suiteHash": "e67b3192802d6ac2d7e8591029e83628cf05efa7246f986caf75d8dd5a9db7e4",
+    "status": 404,
+    "requested": 1
+  },
+  "buildRequests": 1,
+  "buildHttpStatus": 409,
+  "successfulBuildReceipt": false,
+  "preview": "Withheld by workbench",
+  "rounds": [
+    {
+      "round": 1,
+      "candidate": "76c2a03b217dac30c394f3ce3d89e33be280dc5c",
+      "suiteHash": "e67b3192802d6ac2d7e8591029e83628cf05efa7246f986caf75d8dd5a9db7e4",
+      "api": {
+        "planned": 7,
+        "passed": 1,
+        "failed": 6,
+        "notRun": 0,
+        "observations": [
+          {
+            "step": 1,
+            "passed": false,
+            "detail": "Expected \"0:00\", received HTTP 200 {\"result\":\"00:00\"}"
+          },
+          {
+            "step": 2,
+            "passed": false,
+            "detail": "Expected \"0:09\", received HTTP 200 {\"result\":\"00:09\"}"
+          },
+          {
+            "step": 3,
+            "passed": false,
+            "detail": "Expected \"1:00\", received HTTP 200 {\"result\":\"01:00\"}"
+          },
+          {
+            "step": 4,
+            "passed": false,
+            "detail": "Expected \"2:05\", received HTTP 200 {\"result\":\"02:05\"}"
+          },
+          {
+            "step": 5,
+            "passed": true,
+            "detail": "Invalid seconds"
+          },
+          {
+            "step": 6,
+            "passed": false,
+            "detail": "Expected \"Invalid seconds\", received HTTP 200 {\"result\":\"00:02\"}"
+          },
+          {
+            "step": 7,
+            "passed": false,
+            "detail": "Expected \"Invalid seconds\", received HTTP 200 {\"result\":\"NaN:NaN\"}"
+          }
+        ]
+      },
+      "browser": {
+        "planned": 7,
+        "passed": 0,
+        "failed": 1,
+        "notRun": 6,
+        "observations": [
+          {
+            "step": 1,
+            "passed": false,
+            "detail": "TimeoutError: page.waitForFunction: Timeout 3000ms exceeded."
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "candidate": "794c37605c4f9bb1d0f475424d1859cac55febe2",
+      "suiteHash": "e67b3192802d6ac2d7e8591029e83628cf05efa7246f986caf75d8dd5a9db7e4",
+      "api": {
+        "planned": 7,
+        "passed": 0,
+        "failed": 7,
+        "notRun": 0,
+        "observations": [
+          {
+            "step": 1,
+            "passed": false,
+            "detail": "Expected \"0:00\", received HTTP 200 {\"result\":\"00\"}"
+          },
+          {
+            "step": 2,
+            "passed": false,
+            "detail": "Expected \"0:09\", received HTTP 200 {\"result\":\"09\"}"
+          },
+          {
+            "step": 3,
+            "passed": false,
+            "detail": "Expected \"1:00\", received HTTP 200 {\"result\":\"60\"}"
+          },
+          {
+            "step": 4,
+            "passed": false,
+            "detail": "Expected \"2:05\", received HTTP 200 {\"result\":\"125\"}"
+          },
+          {
+            "step": 5,
+            "passed": false,
+            "detail": "Expected \"Invalid seconds\", received HTTP 200 {\"result\":\"-1\"}"
+          },
+          {
+            "step": 6,
+            "passed": false,
+            "detail": "Expected \"Invalid seconds\", received HTTP 200 {\"result\":\"2.5\"}"
+          },
+          {
+            "step": 7,
+            "passed": false,
+            "detail": "Expected \"Invalid seconds\", received HTTP 200 {\"result\":\"00\"}"
+          }
+        ]
+      },
+      "browser": {
+        "planned": 7,
+        "passed": 0,
+        "failed": 1,
+        "notRun": 6,
+        "observations": [
+          {
+            "step": 1,
+            "passed": false,
+            "detail": "TimeoutError: page.waitForFunction: Timeout 3000ms exceeded."
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "candidate": "fc2149bd4d089ce7a1e780c5653efeea9d8150b9",
+      "suiteHash": "e67b3192802d6ac2d7e8591029e83628cf05efa7246f986caf75d8dd5a9db7e4",
+      "api": {
+        "planned": 7,
+        "passed": 1,
+        "failed": 6,
+        "notRun": 0,
+        "observations": [
+          {
+            "step": 1,
+            "passed": false,
+            "detail": "Expected \"0:00\", received HTTP 200 {\"result\":\"00\"}"
+          },
+          {
+            "step": 2,
+            "passed": false,
+            "detail": "Expected \"0:09\", received HTTP 200 {\"result\":\"09\"}"
+          },
+          {
+            "step": 3,
+            "passed": false,
+            "detail": "Expected \"1:00\", received HTTP 200 {\"result\":\"60\"}"
+          },
+          {
+            "step": 4,
+            "passed": false,
+            "detail": "Expected \"2:05\", received HTTP 200 {\"result\":\"125\"}"
+          },
+          {
+            "step": 5,
+            "passed": false,
+            "detail": "Expected \"Invalid seconds\", received HTTP 200 {\"result\":\"-1\"}"
+          },
+          {
+            "step": 6,
+            "passed": false,
+            "detail": "Expected \"Invalid seconds\", received HTTP 200 {\"result\":\"2.5\"}"
+          },
+          {
+            "step": 7,
+            "passed": true,
+            "detail": "Invalid seconds"
+          }
+        ]
+      },
+      "browser": {
+        "planned": 7,
+        "passed": 0,
+        "failed": 1,
+        "notRun": 6,
+        "observations": [
+          {
+            "step": 1,
+            "passed": false,
+            "detail": "TimeoutError: page.waitForFunction: Timeout 3000ms exceeded."
+          }
+        ]
+      }
+    }
+  ],
+  "workerReceipts": [
+    {
+      "role": "backend",
+      "file": "server/operation.mjs",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "durationMs": 8377,
+      "structuredRepair": false,
+      "promptHash": "f765cdeac4c3b54689e4ae7ad80fa9bd5d5ea594378e1ecb086fa6db8ed91935",
+      "responseHash": "30585eb4075d452e2a6cd2337afbf871d9e517d582a33ece7e08621a256759fc",
+      "sourceHash": "a251e2255e24fcb712cda1d23420f1197a6d7b53739e96ced317fa3955220517",
+      "sha": "007c0d6e50b64cd17522cc0492f55ef517359bba",
+      "reviewer": null
+    },
+    {
+      "role": "frontend",
+      "file": "client/index.html",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "durationMs": 9258,
+      "structuredRepair": false,
+      "promptHash": "74a1c3c84169f6467ec12de3919680ba75109ca2c998b3e9c4d3cee2983492b5",
+      "responseHash": "fa2970a5599111730a7ac7614f52c810761609ae82e22fd52c9248661ad3c524",
+      "sourceHash": "99a098499693b4ab0ac969bb136aecc4ea07338275ce589d9e5d89b7e5038b29",
+      "sha": "76c2a03b217dac30c394f3ce3d89e33be280dc5c",
+      "reviewer": null
+    },
+    {
+      "role": "backend",
+      "file": "server/operation.mjs",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "durationMs": 11861,
+      "structuredRepair": true,
+      "promptHash": "805efd385c92df3863584a02ad1d8552dd3434ef3de7d25696801a510eb8f975",
+      "responseHash": "356797c14b5fca4cd1ca798d445683b6145a25dfc6ab6341bf8e665918322bec",
+      "sourceHash": "c8176cd14822e3e24e2378ae4e3af951c03b02256d9f8bb501c0622125f9f71f",
+      "sha": "794c37605c4f9bb1d0f475424d1859cac55febe2",
+      "reviewer": {
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+        "durationMs": 19773,
+        "promptHash": "45b79cc9f8fa19c7cca6c689d81b4cdb982f1ef8b4550df5321f66255a7c7ea2",
+        "responseHash": "a592fa09058a96324eef830dbcc52d49cd61860ed644f2234b851f971f20cc4f"
+      }
+    },
+    {
+      "role": "backend",
+      "file": "server/operation.mjs",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "durationMs": 11333,
+      "structuredRepair": true,
+      "promptHash": "3ee910abf1bed010dafe226f2bbdfcea570c8560b4b614b60c7771dbfdb6e15e",
+      "responseHash": "b15c5b41fd1dd7f22b681e910c42937d9a183eaa5d414d40e4023e8940c355dd",
+      "sourceHash": "ac37fa8aaa419e1ca272c023955272a8ff903c4390c6c5939153a05799446178",
+      "sha": "fc2149bd4d089ce7a1e780c5653efeea9d8150b9",
+      "reviewer": {
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+        "durationMs": 22234,
+        "promptHash": "36084fbc3cd21697dafbc92bf60afb64b2b3cf60aca589ada07c05c1c5957db6",
+        "responseHash": "f4183f5171907a178f824a5978c769d8c29cbb44ba5962add1a4cff2c76053a2"
+      }
+    }
+  ],
+  "finalCandidate": "fc2149bd4d089ce7a1e780c5653efeea9d8150b9",
+  "candidateTree": "4a8fd995286e3ce281f3bdfb02abb81e68cf5c6b",
+  "patchSha256": "079096f5e7d0f81eef71c1899299897a27a3d15044dfa2967cdc77a253b8bcb6",
+  "originalClean": true,
+  "replayCommit": "046a925cb0dad116647440e809818d894156fc3c",
+  "replayTree": "4a8fd995286e3ce281f3bdfb02abb81e68cf5c6b",
+  "publicReplay": {
+    "api": {
+      "planned": 7,
+      "passed": 1,
+      "failed": 6,
+      "notRun": 0,
+      "observations": [
+        {
+          "step": 1,
+          "passed": false,
+          "detail": "Expected \"0:00\", received HTTP 200 {\"result\":\"00\"}"
+        },
+        {
+          "step": 2,
+          "passed": false,
+          "detail": "Expected \"0:09\", received HTTP 200 {\"result\":\"09\"}"
+        },
+        {
+          "step": 3,
+          "passed": false,
+          "detail": "Expected \"1:00\", received HTTP 200 {\"result\":\"60\"}"
+        },
+        {
+          "step": 4,
+          "passed": false,
+          "detail": "Expected \"2:05\", received HTTP 200 {\"result\":\"125\"}"
+        },
+        {
+          "step": 5,
+          "passed": false,
+          "detail": "Expected \"Invalid seconds\", received HTTP 200 {\"result\":\"-1\"}"
+        },
+        {
+          "step": 6,
+          "passed": false,
+          "detail": "Expected \"Invalid seconds\", received HTTP 200 {\"result\":\"2.5\"}"
+        },
+        {
+          "step": 7,
+          "passed": true,
+          "detail": "Invalid seconds"
+        }
+      ]
+    },
+    "browser": {
+      "planned": 7,
+      "passed": 0,
+      "failed": 1,
+      "notRun": 6,
+      "observations": [
+        {
+          "step": 1,
+          "passed": false,
+          "detail": "TimeoutError: page.waitForFunction: Timeout 3000ms exceeded."
+        }
+      ]
+    }
+  },
+  "heldOutReplay": {
+    "api": {
+      "planned": 5,
+      "passed": 0,
+      "failed": 5,
+      "notRun": 0,
+      "observations": [
+        {
+          "step": 1,
+          "passed": false,
+          "detail": "Expected \"1:01\", received HTTP 200 {\"result\":\"61\"}"
+        },
+        {
+          "step": 2,
+          "passed": false,
+          "detail": "Expected \"59:59\", received HTTP 200 {\"result\":\"3599\"}"
+        },
+        {
+          "step": 3,
+          "passed": false,
+          "detail": "Expected \"60:00\", received HTTP 200 {\"result\":\"3600\"}"
+        },
+        {
+          "step": 4,
+          "passed": false,
+          "detail": "Expected \"61:07\", received HTTP 200 {\"result\":\"3667\"}"
+        },
+        {
+          "step": 5,
+          "passed": false,
+          "detail": "Expected \"Invalid seconds\", received HTTP 200 {\"result\":\"music\"}"
+        }
+      ]
+    },
+    "browser": {
+      "planned": 5,
+      "passed": 0,
+      "failed": 1,
+      "notRun": 4,
+      "observations": [
+        {
+          "step": 1,
+          "passed": false,
+          "detail": "TimeoutError: page.waitForFunction: Timeout 3000ms exceeded."
+        }
+      ]
+    }
+  },
+  "screenshot": {
+    "action": "Format",
+    "values": [
+      "125"
+    ],
+    "expected": "2:05",
+    "observed": "125",
+    "candidate": "fc2149bd4d089ce7a1e780c5653efeea9d8150b9"
+  }
+}

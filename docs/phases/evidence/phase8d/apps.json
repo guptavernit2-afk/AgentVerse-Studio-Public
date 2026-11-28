@@ -1,0 +1,523 @@
+[
+  {
+    "title": "Seed Tray Planner",
+    "brief": "Seed Tray Planner. No storage. Fields: Seedlings, Cells per tray. Button: Calculate. Enter positive whole numbers and show the minimum number of whole trays, rounding up. Display only the number. Examples in order: 25 and 12 gives \"3\". 24 and 12 gives \"2\". 1 and 12 gives \"1\". 0 and 12 gives \"Invalid counts\". 5 and 0 gives \"Invalid counts\". 2.5 and 12 gives \"Invalid counts\". Blank Seedlings and 12 gives \"Invalid counts\".",
+    "plan": {
+      "title": "Seed Tray Planner",
+      "fields": [
+        "Seedlings",
+        "Cells per tray"
+      ],
+      "actions": [
+        "Calculate"
+      ],
+      "storage": "No saved records",
+      "persistent": false,
+      "steps": [
+        {
+          "action": "Calculate",
+          "values": [
+            "25",
+            "12"
+          ],
+          "expected": "3"
+        },
+        {
+          "action": "Calculate",
+          "values": [
+            "24",
+            "12"
+          ],
+          "expected": "2"
+        },
+        {
+          "action": "Calculate",
+          "values": [
+            "1",
+            "12"
+          ],
+          "expected": "1"
+        },
+        {
+          "action": "Calculate",
+          "values": [
+            "0",
+            "12"
+          ],
+          "expected": "Invalid counts"
+        },
+        {
+          "action": "Calculate",
+          "values": [
+            "5",
+            "0"
+          ],
+          "expected": "Invalid counts"
+        },
+        {
+          "action": "Calculate",
+          "values": [
+            "2.5",
+            "12"
+          ],
+          "expected": "Invalid counts"
+        },
+        {
+          "action": "Calculate",
+          "values": [
+            "",
+            "12"
+          ],
+          "expected": "Invalid counts"
+        }
+      ]
+    },
+    "revision": 1,
+    "previous": null,
+    "digest": "04f997b6556855651c7e55c11852a4e3b1a28926e338391850118e9accbd1501",
+    "decision": "approved",
+    "approvedUtc": "2026-11-28T04:28:32.374Z",
+    "implementation": "LOCAL_QWEN",
+    "planReceipts": [
+      {
+        "stage": "form-plan",
+        "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "durationMs": 12984,
+        "promptHash": "af0088410a8f01da214bae5cfabb39f21019577015e86e46dd387c8bbbb41ca8",
+        "responseHash": "3165c57f71a9d4e46bb3e8551504607d5098b2dd88fc4f610267f8954e6280b5"
+      }
+    ],
+    "base": "b97054a2198db3dcd580a78c5ed4c29f10fa4277",
+    "candidate": "d7f64920c9c6b899eba3bc2a50cdae79b6a76dbd",
+    "suiteHash": "31e4ff0160f8cf0ba560f84dc55249085b41948029b53144bb6cb38280ebd3de",
+    "patchHash": "2f19de5945024801e4e1a2dba9a97d318fed210ecae6ba925be9824d8f49d27f",
+    "originalClean": true,
+    "displayedPatchMatched": true,
+    "previewCases": 7,
+    "baseline": {
+      "original": "b97054a2198db3dcd580a78c5ed4c29f10fa4277",
+      "suiteHash": "31e4ff0160f8cf0ba560f84dc55249085b41948029b53144bb6cb38280ebd3de",
+      "status": 404,
+      "requested": 1
+    },
+    "history": [
+      {
+        "round": 1,
+        "sha": "e8643008d182267ddd697ba19c445066b6a34bc8",
+        "apiPassed": 6,
+        "browserPassed": 5,
+        "required": 7
+      },
+      {
+        "round": 2,
+        "sha": "d7f64920c9c6b899eba3bc2a50cdae79b6a76dbd",
+        "apiPassed": 7,
+        "browserPassed": 7,
+        "required": 7
+      }
+    ],
+    "successfulRunTurns": [
+      {
+        "role": "backend",
+        "structuredRepair": false,
+        "reviewer": null,
+        "file": "server/operation.mjs",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+        "durationMs": 14974,
+        "promptHash": "ed7d9ddff7e70763a40da420e4cc5edf4bca659f6fc08acbda26caf222d6b089",
+        "responseHash": "e51995c200dd668b9c84d7ef62dd115e28a745a510a0190cf24ce9ef2603b15e",
+        "sourceHash": "e1a6d56276c7ae9bdc98a0907385239ed08b0658b5d49069ac121b1c5d985886",
+        "sha": "9b8ab55999a7195285549c75ab053f81e5d10a6b"
+      },
+      {
+        "role": "frontend",
+        "structuredRepair": false,
+        "reviewer": null,
+        "file": "client/index.html",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+        "durationMs": 21184,
+        "promptHash": "e29f7b2f8cd65d80a80e6548f217571fd1d01e451eab24b27ac1125712eba1cf",
+        "responseHash": "27840f09f24b6e2fa61d6a5501308a1f50a060740037af9abaacd23765572eb5",
+        "sourceHash": "fe295971bfec2b14250132ffcad2df421e8d33f531d7c0dd9a2ff74577e1b3fe",
+        "sha": "e8643008d182267ddd697ba19c445066b6a34bc8"
+      },
+      {
+        "role": "backend",
+        "structuredRepair": true,
+        "reviewer": {
+          "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+          "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+          "durationMs": 21998,
+          "promptHash": "f305cb1d7c45897a3584d1de2075e4e70c502760794641d5d91bd34bd2587800",
+          "responseHash": "78095a6fbbc0952cb437355f4c4edee046546658e7bb59cf83930e0519bf3a3f"
+        },
+        "file": "server/operation.mjs",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+        "durationMs": 12072,
+        "promptHash": "bab11eba23604bc232b676f3fcdc2f3afb0f98bdcb38412bab200a40f9b625f0",
+        "responseHash": "75c1f0cdcd82db0f8f9606b7e27a3f4f44ffc0c5e1a3e1c5722de3dfabc83dbf",
+        "sourceHash": "4c22f2da63d7b916fdc6a4b1aa3e180e827b8b41cac814efdbae0eb9152c4e28",
+        "sha": "d7f64920c9c6b899eba3bc2a50cdae79b6a76dbd"
+      }
+    ],
+    "earlierDevelopmentRuns": [
+      {
+        "result": "FAILED",
+        "attempts": [
+          {
+            "sha": "cb5cf708b81c0b33c22052e9edaefe7d4397a3ca",
+            "apiPassed": 0,
+            "browserPassed": 0,
+            "firstFailure": "App failed its startup health check"
+          },
+          {
+            "sha": "cb5cf708b81c0b33c22052e9edaefe7d4397a3ca",
+            "apiPassed": 0,
+            "browserPassed": 0,
+            "firstFailure": "App failed its startup health check"
+          },
+          {
+            "sha": "cb5cf708b81c0b33c22052e9edaefe7d4397a3ca",
+            "apiPassed": 0,
+            "browserPassed": 0,
+            "firstFailure": "App failed its startup health check"
+          }
+        ]
+      },
+      {
+        "result": "FAILED",
+        "attempts": [
+          {
+            "sha": "918d058ab614b1f77d41dbad2a844702c23984c8",
+            "apiPassed": 0,
+            "browserPassed": 0,
+            "firstFailure": "App failed its startup health check"
+          },
+          {
+            "sha": "918d058ab614b1f77d41dbad2a844702c23984c8",
+            "apiPassed": 0,
+            "browserPassed": 0,
+            "firstFailure": "App failed its startup health check"
+          },
+          {
+            "sha": "918d058ab614b1f77d41dbad2a844702c23984c8",
+            "apiPassed": 0,
+            "browserPassed": 0,
+            "firstFailure": "App failed its startup health check"
+          }
+        ]
+      },
+      {
+        "result": "FAILED",
+        "attempts": [
+          {
+            "sha": "fb0a8c4344dce8ef0aa47cc0dd37e238596ce65c",
+            "apiPassed": 6,
+            "browserPassed": 5,
+            "firstFailure": "Expected \"Invalid counts\", received HTTP 200 {\"result\":\"1\"}"
+          },
+          {
+            "sha": "996ef914f4823caaadd681cfd0894f7f747c0987",
+            "apiPassed": 4,
+            "browserPassed": 3,
+            "firstFailure": "Expected \"Invalid counts\", received HTTP 200 {\"result\":\"0\"}"
+          },
+          {
+            "sha": "dcaf78311ffeaad59b30ef2dc6e62af069d66835",
+            "apiPassed": 3,
+            "browserPassed": 3,
+            "firstFailure": "Expected \"Invalid counts\", received HTTP 200 {\"result\":\"0\"}"
+          }
+        ]
+      },
+      {
+        "result": "FAILED",
+        "attempts": [
+          {
+            "sha": "22c0832ddefc11cc745908cb200f059ab421252b",
+            "apiPassed": 6,
+            "browserPassed": 5,
+            "firstFailure": "Expected \"Invalid counts\", received HTTP 200 {\"result\":\"1\"}"
+          },
+          {
+            "sha": "d702c0550fcf8ba6eeb44d70eb678b947c7873fd",
+            "apiPassed": 6,
+            "browserPassed": 5,
+            "firstFailure": "Expected \"Invalid counts\", received HTTP 200 {\"result\":\"1\"}"
+          },
+          {
+            "sha": "d702c0550fcf8ba6eeb44d70eb678b947c7873fd",
+            "apiPassed": 6,
+            "browserPassed": 5,
+            "firstFailure": "Expected \"Invalid counts\", received HTTP 200 {\"result\":\"1\"}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Shelf Finder",
+    "brief": "Shelf Finder. Fields: Item, Shelf. Buttons: Save, Find. Save an item location in SQLite. Match item names ignoring capitalization and surrounding spaces. Saving again moves the item. Trim shelf text. A blank shelf gives \"Missing details\" and preserves the previous location. Remember entries after restart. Ordered checks: Save Atlas with B2 gives \"Saved\". Find atlas with empty Shelf gives \"B2\". Save ATLAS with C4 gives \"Saved\". Find Atlas gives \"C4\". Save Atlas with empty Shelf gives \"Missing details\". Find atlas gives \"C4\". Find Compass gives \"Not found\".",
+    "plan": {
+      "title": "Shelf Finder",
+      "fields": [
+        "Item",
+        "Shelf"
+      ],
+      "actions": [
+        "Save",
+        "Find"
+      ],
+      "storage": "Local SQLite key/value records, retained across app restarts",
+      "persistent": true,
+      "steps": [
+        {
+          "action": "Save",
+          "values": [
+            "Atlas",
+            "B2"
+          ],
+          "expected": "Saved"
+        },
+        {
+          "action": "Find",
+          "values": [
+            "Atlas",
+            ""
+          ],
+          "expected": "B2"
+        },
+        {
+          "action": "Save",
+          "values": [
+            "ATLAS",
+            "C4"
+          ],
+          "expected": "Saved"
+        },
+        {
+          "action": "Find",
+          "values": [
+            "ATLAS",
+            ""
+          ],
+          "expected": "C4"
+        },
+        {
+          "action": "Save",
+          "values": [
+            "Atlas",
+            ""
+          ],
+          "expected": "Missing details"
+        },
+        {
+          "action": "Find",
+          "values": [
+            "Atlas",
+            ""
+          ],
+          "expected": "C4"
+        },
+        {
+          "action": "Find",
+          "values": [
+            "Compass",
+            ""
+          ],
+          "expected": "Not found"
+        }
+      ]
+    },
+    "revision": 2,
+    "previous": "058600c28188af4afe460ec1faaf15d941eb147be377e382e15d8a77b07b32d8",
+    "digest": "b986960145d9841c6bd614c21ee0af6e34b365b34cb101596e70ca4da649ef45",
+    "decision": "approved",
+    "approvedUtc": "2026-11-28T04:28:34.488Z",
+    "implementation": "LOCAL_QWEN",
+    "planReceipts": [
+      {
+        "stage": "form-plan",
+        "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "durationMs": 12606,
+        "promptHash": "a532b297111cc370f4eff2232346d145a609a5f1b11255b7fbf0b68598a8b203",
+        "responseHash": "739216cb7da2dada059613ea664d75369a18efe188598b4e000280e6f08aeb1a"
+      }
+    ],
+    "base": "3e95e68bb7648df909e2012001a14b58584b9304",
+    "candidate": "e71bbbe2ce8ec5f48e2083e4bc9c7b9781169527",
+    "suiteHash": "6e427b4db6dcd7a375ea1b1539377817f67e32378e8808110ed88a42d0462c57",
+    "patchHash": "cdcd4f2294a4951789999a50d67ad49354dbc078d832015baa9cac4004bd58dc",
+    "originalClean": true,
+    "displayedPatchMatched": true,
+    "previewCases": 7,
+    "baseline": {
+      "original": "3e95e68bb7648df909e2012001a14b58584b9304",
+      "suiteHash": "6e427b4db6dcd7a375ea1b1539377817f67e32378e8808110ed88a42d0462c57",
+      "status": 404,
+      "requested": 1
+    },
+    "history": [
+      {
+        "round": 1,
+        "sha": "51d9f56e169de79bb446dc5582be0b184ab49f57",
+        "apiPassed": 0,
+        "browserPassed": 0,
+        "required": 7
+      },
+      {
+        "round": 2,
+        "sha": "e71bbbe2ce8ec5f48e2083e4bc9c7b9781169527",
+        "apiPassed": 7,
+        "browserPassed": 7,
+        "required": 7
+      }
+    ],
+    "successfulRunTurns": [
+      {
+        "role": "backend",
+        "structuredRepair": false,
+        "reviewer": null,
+        "file": "server/operation.mjs",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+        "durationMs": 25896,
+        "promptHash": "938be3b334afd3697fbdd25353d414a2dae9b479631dbbef213eede08923e5d7",
+        "responseHash": "ebfce95d4a2287d87bbe410774a13a4c73120e83bd17ff899ce41cc0e90373dc",
+        "sourceHash": "18641188b8b21e346e48c4757a4f20fc933c1ff517bc529c31d2ff48ce5b3906",
+        "sha": "7ad8ff3be6dcaad8cfeec73c0e40d370ebed421e"
+      },
+      {
+        "role": "frontend",
+        "structuredRepair": false,
+        "reviewer": null,
+        "file": "client/index.html",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+        "durationMs": 19610,
+        "promptHash": "8a9d45ece949051b0b14c6e0a1ea23828e012f04cea0511f63451a9d1adb6e21",
+        "responseHash": "0ad8e6ce58ff0163c3d070745d69df779c28ac2512219c7b57443c7590007f5c",
+        "sourceHash": "126efcfbd05893aa720a1e6e680b31e66c7113cdc345c8d30b4389c891056ba4",
+        "sha": "51d9f56e169de79bb446dc5582be0b184ab49f57"
+      },
+      {
+        "role": "backend",
+        "structuredRepair": true,
+        "reviewer": {
+          "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+          "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+          "durationMs": 23904,
+          "promptHash": "c6b194ab3039f5fd65c6f2b9340b5200fa33ae4405ae21869895c5795782b8c5",
+          "responseHash": "0bc1cb0a354df2e953f4b2f6a4936f0ff8768f3ee30328e3bcbdf091c4bf9786"
+        },
+        "file": "server/operation.mjs",
+        "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+        "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+        "durationMs": 20913,
+        "promptHash": "28a421d106595eccafdc590789c2933c27bd16f059076be35a3fad4100cea5d4",
+        "responseHash": "b9de695773126c6d43c78440af566961ef95dcc6a0ae064ccd25180ca11435b0",
+        "sourceHash": "d49e634890f72712a302850e725914ba11ebcd2bd6720e7a0e9c0aa02e370bc0",
+        "sha": "e71bbbe2ce8ec5f48e2083e4bc9c7b9781169527"
+      }
+    ],
+    "earlierDevelopmentRuns": [
+      {
+        "result": "FAILED",
+        "attempts": [
+          {
+            "sha": "2508f44a12d80ea8ef5066b2fa2747bd09a1d1ab",
+            "apiPassed": 0,
+            "browserPassed": 0,
+            "firstFailure": "App failed its startup health check"
+          },
+          {
+            "sha": "2508f44a12d80ea8ef5066b2fa2747bd09a1d1ab",
+            "apiPassed": 0,
+            "browserPassed": 0,
+            "firstFailure": "App failed its startup health check"
+          },
+          {
+            "sha": "2508f44a12d80ea8ef5066b2fa2747bd09a1d1ab",
+            "apiPassed": 0,
+            "browserPassed": 0,
+            "firstFailure": "App failed its startup health check"
+          }
+        ]
+      },
+      {
+        "result": "FAILED",
+        "attempts": [
+          {
+            "sha": "2f99274ef8b230ab3eeb5b83d3eb290e3673988b",
+            "apiPassed": 0,
+            "browserPassed": 0,
+            "firstFailure": "App failed its startup health check"
+          },
+          {
+            "sha": "2f99274ef8b230ab3eeb5b83d3eb290e3673988b",
+            "apiPassed": 0,
+            "browserPassed": 0,
+            "firstFailure": "App failed its startup health check"
+          },
+          {
+            "sha": "2f99274ef8b230ab3eeb5b83d3eb290e3673988b",
+            "apiPassed": 0,
+            "browserPassed": 0,
+            "firstFailure": "App failed its startup health check"
+          }
+        ]
+      },
+      {
+        "result": "FAILED",
+        "attempts": [
+          {
+            "sha": "0db84243863f24ee6ab8499a1b90e7af08f28422",
+            "apiPassed": 0,
+            "browserPassed": 0,
+            "firstFailure": "App failed its startup health check"
+          },
+          {
+            "sha": "a2ddb8263ca2a4cb8d77894ed5052a05e4f43bfb",
+            "apiPassed": 0,
+            "browserPassed": 0,
+            "firstFailure": "Expected \"Saved\", received HTTP 200 {\"result\":\"atlasb2\"}"
+          },
+          {
+            "sha": "90aba438d29dc850a39d9d111af3411bcddcc643",
+            "apiPassed": 0,
+            "browserPassed": 0,
+            "firstFailure": "Expected \"Saved\", received HTTP 200 {\"result\":\"AtlasB2\"}"
+          }
+        ]
+      },
+      {
+        "result": "FAILED",
+        "attempts": [
+          {
+            "sha": "6b1838b1be11b2f13d1807a6290709b34b408b90",
+            "apiPassed": 0,
+            "browserPassed": 0,
+            "firstFailure": "App failed its startup health check"
+          },
+          {
+            "sha": "2810420af3703d87b6d777f57d6a8239b1c4319d",
+            "apiPassed": 2,
+            "browserPassed": 1,
+            "firstFailure": "Expected \"B2\", received HTTP 200 {\"result\":\"b2\"}"
+          },
+          {
+            "sha": "81ce5ce820a6b42fbbcc85d5baa54281f18e8b06",
+            "apiPassed": 2,
+            "browserPassed": 1,
+            "firstFailure": "Expected \"B2\", received HTTP 200 {\"result\":\"b2\"}"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,334 @@
+{
+  "summary": {
+    "base": "858e756be4ba3669b5fabcb5072d15796ae4b39d",
+    "sha": "173b33429c6e133a6848183efeb1fbce1b5f0ffb",
+    "patchHash": "bd4f5a3f274a678b5339e200094fab7b6fa64e218c876b3a0f63767bfb6be19d",
+    "suiteHash": "d362cebc366e70f0f16ed4c75fb92d2b67211ac490d9537ea870ad0ae1db3bc4",
+    "passed": 5,
+    "gate": "PASS",
+    "probe": {
+      "afterRestart": 3.75,
+      "measurements": 3,
+      "invalidRejected": 4
+    },
+    "turns": 23,
+    "roles": {
+      "backend": 10,
+      "frontend": 13
+    },
+    "stats": " client/rainjournal.css  | 19 ++++++++++++++++++\n client/rainjournal.html | 37 +++++++++++++++++++++++++++++++++++\n client/rainjournal.js   | 39 +++++++++++++++++++++++++++++++++++++\n server.mjs              | 52 +++++++++++++++++++++++++++++++++++++++++++++++++\n server/rainjournal.js   | 31 +++++++++++++++++++++++++++++\n 5 files changed, 178 insertions(+)\n",
+    "originalClean": true
+  },
+  "attempts": [
+    {
+      "sha": "2b9b6484a2bf83b85c60bcd2c03786eac6f21dac",
+      "outcome": "STARTUP_FAILED",
+      "browserTestsRun": 0
+    },
+    {
+      "sha": "56f4b0279ca578a33612b6ab40caf5722436a61a",
+      "outcome": "STARTUP_FAILED",
+      "browserTestsRun": 0
+    },
+    {
+      "sha": "7f5ff09e09d91cdcf86acaf461ece3292e65128c",
+      "outcome": "FAILED",
+      "tests": 5,
+      "pass": 0,
+      "fail": 5,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    {
+      "sha": "31a00fcc0878f40a5e376d1f7622aa0fc92ff3b0",
+      "outcome": "FAILED",
+      "tests": 5,
+      "pass": 1,
+      "fail": 4,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    {
+      "sha": "15d284f87353c50610ce871f2a3d764f2043e12d",
+      "outcome": "FAILED",
+      "tests": 5,
+      "pass": 2,
+      "fail": 3,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    {
+      "sha": "173b33429c6e133a6848183efeb1fbce1b5f0ffb",
+      "outcome": "PASSED",
+      "tests": 5,
+      "passed": 5
+    }
+  ],
+  "turns": [
+    {
+      "role": "backend",
+      "file": "server/rainjournal.js",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "d2299cedeae57154a0bc7a066b99b5ec8772eeaeaca4d50537850353f3ffc3fb",
+      "responseHash": "7c31d4c78a1390a4b42fa3035212a06363d78e71a034752eb7d4b3eaa7792818",
+      "sourceHash": "afc024af6ef740a637c7fc79dacc31bf8a82ecf7ee3892b97e976d1ca49f828d",
+      "durationMs": 14177,
+      "commit": "cbf845533eb7774eeca886e5d5a234919cc8a558"
+    },
+    {
+      "role": "backend",
+      "file": "server.mjs",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "a00d32e2b4c1b405b3132921c76e8010277b6ea0f7d6ce728f372366af1d8296",
+      "responseHash": "b10aacf54fbb8469d82afd26ec759e832fc0357a0e81fb6ba686986dfcd9be0a",
+      "sourceHash": "1330033e1dc34138dad6fd15ed5e40c30eba1a942f2cfa69c522ece7a2e14b25",
+      "durationMs": 35369,
+      "commit": "d00047e89e4936d54232729b62f05b6cc7e63d8d"
+    },
+    {
+      "role": "backend",
+      "file": "server.mjs",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "8308fc640ded40144dd230c509ff84f2817ca628bf619226f7ea2b6bc363b8e7",
+      "responseHash": "6a42dacec80d5d9b53d7993e493237fa16566b01bf5fd65082e0609bb696a449",
+      "sourceHash": "1d4b3836431130c6006a4bdf449783bb79376de59f61b642702ed456e3fbecfd",
+      "durationMs": 23837,
+      "commit": "f4fbcd1cb8e9415060fc44de37c9abac027b30ad"
+    },
+    {
+      "role": "frontend",
+      "file": "client/rainjournal.js",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "17838c43b718e772b8f23be0abf327f6cbe221278baf9b08bc2c04e0a65717c1",
+      "responseHash": "77d01273720da38085f3e48b505d8f688ef4483b12e949af48808de4b245bf3e",
+      "sourceHash": "09fa8a53c4363e99dd51fab75bb5ff6753618436951dfdd2d769736c9e6d4720",
+      "durationMs": 24082,
+      "commit": "56f4b0279ca578a33612b6ab40caf5722436a61a"
+    },
+    {
+      "role": "backend",
+      "file": "server.mjs",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "3bf9a101cd34de6e04b5be882c453a177b59ad7ccc16463bc62cc4558c4a0ad6",
+      "responseHash": "f711d15e554f53561dca63cf0485b21e5663ff0287ff484bcb859b52087b43bf",
+      "sourceHash": "ec860fd48738b7d65e032eed6ce85a52fc49514ea91800845e660d14cd8a6d3d",
+      "durationMs": 28438,
+      "commit": "392bc413b90e487ccdc0de7707ec92f9b60520eb"
+    },
+    {
+      "role": "frontend",
+      "file": "client/rainjournal.js",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "f3605218cd36d55cb2faf310c46b41c2d6bba0587c8cb56346de44a2d631085d",
+      "responseHash": "8a9888a0ead3c0816c4862d0ec9c84dd2736d6021c26b5e24943872581b34ba9",
+      "sourceHash": "6c13c8de496fad7bffdd0be7ba578d1c01aa9a3fac122263c224b41cd2490cb3",
+      "durationMs": 27924,
+      "commit": "1788af7b3194f586f0332269f07bbbe1517cfcd2"
+    },
+    {
+      "role": "frontend",
+      "file": "client/rainjournal.html",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "0697f2b6a1940917cff569c33d9e9ee2fac38165e57cf9195d85a8c2e0611810",
+      "responseHash": "4941de46eb952b80b954dc4736d3040e9544d4d88aa41acf7d5a5dc328fa484e",
+      "sourceHash": "80b1608408332aff9010e6b9ce5a49e93f98751fb4e7e0bea82560dddf1f4102",
+      "durationMs": 11973,
+      "commit": "739e958bf8759de722b43ed60bd727c06b98743a"
+    },
+    {
+      "role": "frontend",
+      "file": "client/rainjournal.js",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "85e306e26d521e20bfae048eb47df20a8f70a3711aacb2737e62531f752101d9",
+      "responseHash": "87a6e87970ed7412a42f25e41baff5a28593eea0c723f23dc4b7df428109e76d",
+      "sourceHash": "7b06040725ea0a450cdf0f4a263c82ff467d4764defe237284679d49278f3002",
+      "durationMs": 25797,
+      "commit": "31a00fcc0878f40a5e376d1f7622aa0fc92ff3b0"
+    },
+    {
+      "role": "backend",
+      "file": "server.mjs",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "cdd9a902f363dea4ca129792e4825520e53ca19b6e5661fa07f56c52ee9dbe37",
+      "responseHash": "0594521e60526fea1d3054ba2b8f4f47ff4641aecede2ad725286cff7c109fcc",
+      "sourceHash": "0748acfa2fcac7603c58a29bf07e18621cc22a886594a2a5ad0a6ebebf23118d",
+      "durationMs": 26664,
+      "commit": "54617651e3856ea1fa57804f5c6845e4579a2d72"
+    },
+    {
+      "role": "frontend",
+      "file": "client/rainjournal.css",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "3228f5cd3b779c4be6d8ae63e5d1f1430b3423250ce8b29f15994962abce516f",
+      "responseHash": "f1d8aa4163279f5c9bdb7c59e7e4ec88fdf643c2b31ff4b160b78b95af4b2494",
+      "sourceHash": "b1b127ba108010d9ea805e5be9131474d4ef1273a6ec7f99bc9246e953498950",
+      "durationMs": 27964,
+      "commit": "71ee71d9b0cb2509422dbcc6fd3964f8d46e7206"
+    },
+    {
+      "role": "frontend",
+      "file": "client/rainjournal.js",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "363bb071e96cd081a66c823570c789c28efd655ddc26b9f867a2b1bd7ae13316",
+      "responseHash": "59f57be4df0217d823136cfbfa965e82253665de680eddb0e6edba722fd4eb8f",
+      "sourceHash": "d6034b7a65a529bf61cf85d9af03942cf40fc526ec0eac360ee75edff750ef2d",
+      "durationMs": 27952,
+      "commit": "2085a2b41665502b43e6eac69158b934f1c6b190"
+    },
+    {
+      "role": "frontend",
+      "file": "client/rainjournal.html",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "74b50f1e6f677512f637977611990c724eaf392007ba76ee24f4fd33c382f89f",
+      "responseHash": "76f0277bf55eb841360a66251f61fb145083a48354161e3b4c4be14844483f6c",
+      "sourceHash": "4a856dc161290773f84eea8ea960c008d5bb78718cb6bd8744fd956f0be80b1e",
+      "durationMs": 24371,
+      "commit": "2a8485a71a6e6ebf35aadf580d2013b12bd0e799"
+    },
+    {
+      "role": "frontend",
+      "file": "client/rainjournal.js",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "e2c7c78d3c0bc1bbc605dfecd952256a0b5e21ec9afb29ac337257b65cfca07d",
+      "responseHash": "c16f8241a3ef3653db8d70efec340c936669b6552dbae0c43a834af30c3eb713",
+      "sourceHash": "0f6f80cfe694b196abb30ed74184b38ee895527e6e5c7c027a1f81f62862f50b",
+      "durationMs": 23187,
+      "commit": "15d284f87353c50610ce871f2a3d764f2043e12d"
+    },
+    {
+      "role": "frontend",
+      "file": "client/rainjournal.html",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "824e6139b1a4160c13ee64064d0d7dc591a94e9f1356711544c94c77aa281e43",
+      "responseHash": "466444f12294cc0886431fec45e4b12c97d433b9c0531c4a8302e3eb4b939fb9",
+      "sourceHash": "3532814fb49d3b1933a3531581cb1084c1a0521a3cb523666b32a3dece57c272",
+      "durationMs": 20272,
+      "commit": "e435c617f70116bfb672ed9e5fa4fd9dd9b6f68a"
+    },
+    {
+      "role": "backend",
+      "file": "server/rainjournal.js",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "ad48110acc55887a5aff19ec63c7ea776d5a47b7d5b267e0f9b25bff82dc2309",
+      "responseHash": "f2774e0f46c9774a5057dc48765efab9381121c4e40f50cc955d6e10225df6f6",
+      "sourceHash": "cd3bd7321083a3151f1dae41dc9dfbf9b014c1d47177507a1a34dcb2f6a50ba0",
+      "durationMs": 17371,
+      "commit": "5f65afa204306d23e196ad07d6035ac427803718"
+    },
+    {
+      "role": "frontend",
+      "file": "client/rainjournal.js",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "601e0be45419ff9b141a9bc6c7357254424935d4c29f495abcbab365fcef559b",
+      "responseHash": "1dde9b145f1dd63782d739e627610f90ab61ff30ccf01457f01c55b96b136395",
+      "sourceHash": "e2abeb930f42b98495022d9f9212a2a7818f4e2727c276e89e6e8200174f1f5a",
+      "durationMs": 29590,
+      "commit": "c63b3265ff25e27c9fb2feb39d133274b887ca9d"
+    },
+    {
+      "role": "backend",
+      "file": "server/rainjournal.js",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "79523b22dbf6cab3a81ce3aa19d2d6e6d3f7f45e42ca609c1305e5cbba30896a",
+      "responseHash": "13f91614287473159b35e3690221723715e9ad383deee88d84399f14758d8390",
+      "sourceHash": "9b29001f9600d1d58125476503a745370714acc27f1f4de2ab64a865d68a435b",
+      "durationMs": 15299,
+      "commit": "c20b21c35a0507ae7d6dd93f2782508aa1e4f746"
+    },
+    {
+      "role": "backend",
+      "file": "server.mjs",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "3de68eefa5e71b546edfffe0131bfc07550d1705bafaf64cee2373f0ec5a3fc1",
+      "responseHash": "a5a14036468fc00632ec9d4c519d87a9deee23bb8e36ea979ed595898fa21074",
+      "sourceHash": "688ed411acb4573f93e4461d04bc2aa73e53cc1aacb29c7a467d4d8658e90292",
+      "durationMs": 24448,
+      "commit": "425c9d6b85b2ecd55b6293b505105156b57664f2"
+    },
+    {
+      "role": "frontend",
+      "file": "client/rainjournal.css",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "2758664695dedbbe61d78eca87dd73d917fb8c6bc90a9efc2eef4e503db1dcb4",
+      "responseHash": "d59937ded569cb05cd2c4b626e456b0ad78514024e9d600f5980c36fa0f91d7c",
+      "sourceHash": "56613985505d2caa98f0de1528f445be15dc1213ea1310d8bc8780b17e57d333",
+      "durationMs": 31105,
+      "commit": "7f5ff09e09d91cdcf86acaf461ece3292e65128c"
+    },
+    {
+      "role": "frontend",
+      "file": "client/rainjournal.css",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "54192ca2562abedbd06ebbc8fdf77cc144403e86c28929b66a22a52ba8fc9120",
+      "responseHash": "67e6d7a0de7bf9af2fb0d4d3338aa01cd122d0e3b66a0313654ecfdd4ff9046c",
+      "sourceHash": "fa6df9aa482e335609a00deb1c1651baaf00f88594c6975d01b2b96049e3c2e8",
+      "durationMs": 30820,
+      "commit": "2b9b6484a2bf83b85c60bcd2c03786eac6f21dac"
+    },
+    {
+      "role": "frontend",
+      "file": "client/rainjournal.html",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "4d15d8ad7dd5d435f634b992bbd0c696c19c852cf93208a5d02016cde1b93ab4",
+      "responseHash": "e40b00d5d23645734180cae109242ec834f3fd487f990539a5515176504c9204",
+      "sourceHash": "ead47fedb30a902ee32a35668c676f8703e9f7986032ba2c29fb8b34addcba9a",
+      "durationMs": 15190,
+      "commit": "529ac86d6cfcbaba3c56a6abec9e32df2ab42315"
+    },
+    {
+      "role": "backend",
+      "file": "server.mjs",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "f32a2550c45f619333ae49c3943042c0a9276416afa56fdfe0ff2ff5c7214601",
+      "responseHash": "097df8f1d35cc9e23a237f0b45df99ed2429f2b88484dbc803b91e2c6925fe08",
+      "sourceHash": "142cd9cc83f7ae5d11dcdf1238c99c7bd516e9481058f2427da2289492234bff",
+      "durationMs": 28887,
+      "commit": "173b33429c6e133a6848183efeb1fbce1b5f0ffb"
+    },
+    {
+      "role": "backend",
+      "file": "server.mjs",
+      "runtime": "version: 1.1.0-dev (build 12811, commit 00d5c142c)",
+      "model": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "promptHash": "826be6c91ae2729ea0247b00328eb25d0bc2149081752c0d0877a9f78511f4d8",
+      "responseHash": "a9ee2fda6a72ae36e01107b089999a843a74560277257ecdf28384ec5bab66c5",
+      "sourceHash": "86bb199004b5993115cad47e143ea1c9655d31e61d379a16a3169d41e96d1fa1",
+      "durationMs": 29932,
+      "commit": "7d5e144514cfe546df07be50988ec4aba12f676c"
+    }
+  ],
+  "reviewPane": {
+    "sha": "173b33429c6e133a6848183efeb1fbce1b5f0ffb",
+    "displayedPatchHash": "bd4f5a3f274a678b5339e200094fab7b6fa64e218c876b3a0f63767bfb6be19d",
+    "equal": true
+  },
+  "previewWidth": {
+    "scroll": 390,
+    "client": 390
+  }
+}
