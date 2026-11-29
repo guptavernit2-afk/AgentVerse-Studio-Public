@@ -4,6 +4,8 @@
 
 Give AgentVerse a public GitHub repository and describe a change. You approve the plan. The agents edit a disposable copy, test it in a browser and give you a working preview and a patch when the checks pass.
 
+![Live AgentVerse repository builder with a GitHub URL, an example change request and the Generate plan button](docs/phases/evidence/hosted-builder/live-builder.png)
+
 ## Try your first build
 
 1. Open the live builder and select **Use example repo**. It fills in a real GitHub repo and asks for a paragraph to say “Welcome aboard, crew!”. You can also paste your own repo and describe one visible change.
@@ -55,10 +57,6 @@ AgentVerse Studio is a local coding workbench for one developer. Bring a small b
 
 **Trying the local edition?** Download the [Shelf Finder ZIP](https://raw.githubusercontent.com/guptavernit2-afk/AgentVerse-Studio-Public/local-preview-2/examples/shelf-finder.zip), extract it, and run `node server.mjs` from that folder with Node **26.13.1**. Then open [Shelf Finder on your computer](http://127.0.0.1:3000). The example needs no API key, model download or dependency installation. [Public local release and both example downloads](https://github.com/guptavernit2-afk/AgentVerse-Studio-Public/releases/tag/local-preview-2)
 
-![Harbor District with the Shelf Finder build status, interactive map and agent roster](docs/phases/evidence/ui-review/harbor.png)
-
-The local workbench shown here has reopened Shelf Finder. **Review build** opens its tested revision and delivery actions. [Desktop and mobile review checks](docs/phases/ui-review.md)
-
 ## Local workbench workflows
 
 | Workflow | Starting point | What you get |
@@ -74,8 +72,8 @@ The desktop workbench runs on loopback for one developer. Its live build workflo
 
 | Example | Try this | Files |
 | --- | --- | --- |
-| **Shelf Finder** | Save **Atlas** at **B2**, then find **atlas** with the shelf field empty. The answer should be **B2**. Change it to **C4**, restart the app and check that it remembers the change. | [Runnable ZIP](examples/shelf-finder.zip) · [Tested diff](docs/phases/evidence/phase8d/shelf-finder.patch) · [Screenshot](docs/phases/evidence/phase8d/shelf-finder.png) |
-| **Seed Tray Planner** | Enter **25** seedlings and **12** cells per tray. **Calculate** should return **3**. A zero cell count should return **Invalid counts**. | [Runnable ZIP](examples/seed-trays.zip) · [Tested diff](docs/phases/evidence/phase8d/seed-trays.patch) · [Screenshot](docs/phases/evidence/phase8d/seed-trays.png) |
+| **Shelf Finder** | Save **Atlas** at **B2**, then find **atlas** with the shelf field empty. The answer should be **B2**. Change it to **C4**, restart the app and check that it remembers the change. | [Runnable ZIP](examples/shelf-finder.zip) · [Tested diff](docs/phases/evidence/phase8d/shelf-finder.patch) |
+| **Seed Tray Planner** | Enter **25** seedlings and **12** cells per tray. **Calculate** should return **3**. A zero cell count should return **Invalid counts**. | [Runnable ZIP](examples/seed-trays.zip) · [Tested diff](docs/phases/evidence/phase8d/seed-trays.patch) |
 
 Install Node **26.13.1** and use a browser. Extract a ZIP into a fresh folder, open a terminal in that folder, and run `node server.mjs`. The Windows PowerShell commands below start Shelf Finder from a checkout of this repository.
 
