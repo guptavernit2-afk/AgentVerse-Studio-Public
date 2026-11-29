@@ -53,7 +53,7 @@ flowchart LR
     test -->|Attempts exhausted| report["Review checks and retained diff"]
 ```
 
-The public site runs fresh builds. **Recorded example** replays an earlier Seed Tray Planner run. For setup, limits and trial evidence, see the [hosted product brief](docs/hosted-builder-prd.md) and [hosted verification report](docs/phases/hosted-builder-release.md).
+The public site runs fresh builds. You can also [walk through an earlier Seed Tray Planner build](https://agentverse-studio-demo.vercel.app/replay.html). For setup, limits and trial evidence, see the [hosted product brief](docs/hosted-builder-prd.md) and [hosted verification report](docs/phases/hosted-builder-release.md).
 
 ## Local workbench
 
