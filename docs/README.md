@@ -6,6 +6,8 @@
 
 | I want to… | Start here |
 | --- | --- |
+| Try a build in my browser | [Hosted quick start](../README.md#try-your-first-build) · [Live builder](https://agentverse-studio-demo.vercel.app/) |
+| Inspect the public release | [Hosted verification report](phases/hosted-builder-release.md) · [Product brief and hosting notes](hosted-builder-prd.md) |
 | Run AgentVerse or a bundled app | [Quick start and troubleshooting](../README.md#run-a-finished-app) |
 | Understand how approval, repair and delivery work | [Architecture diagrams](../README.md#architecture) · [Form build decision](adr/0016-approved-form-build.md) |
 | Enroll an existing JavaScript repository | [Project intake](adr/0010-project-intake.md) · [Steering and delivery](adr/0011-steering-delivery.md) |

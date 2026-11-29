@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101816">
+  <meta name="description" content="Explore AgentVerse's Harbor District, replay a verified agent repair, and try the working Seed Tray Planner.">
+  <title>Harbor District · AgentVerse Studio</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./studio.css">
+  <script src="./studio.mjs" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#mission">Skip to mission</a>
+<header><div class="top wrap">
+  <a class="brand" href="./"><img src="./assets/mark.svg" width="34" height="34" alt="">AgentVerse <span>STUDIO</span></a>
+  <nav aria-label="Main navigation"><a href="#mission">Workspace</a><a href="#calculator">Calculator</a><a class="release" href="https://github.com/guptavernit2-afk/AgentVerse-Studio-Public/releases/tag/local-preview-2">GitHub release</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="intro"><div><div class="eyebrow">Agent workspace</div><h1>Harbor District</h1>
+  <p>Follow one build from plan to repair, then try the app the agents shipped.</p></div><span class="version">LOCAL PREVIEW 02</span></div>
+  <div class="workspace">
+    <section class="district panel" aria-labelledby="map-title">
+      <div class="panel-bar"><h2 id="map-title">District map</h2><span class="micro">5 stations</span></div>
+      <div class="map"><img src="./assets/harbor.png" width="480" height="255" alt="Pixel-art island with five agent stations surrounding the Harbor District fountain."></div>
+      <div class="crew"><h3>Station directory</h3><div id="stations"></div><p id="station-detail" aria-live="polite">Captain · Mission planning at Command Hall</p></div>
+    </section>
+    <section class="mission panel" id="mission" aria-labelledby="mission-title">
+      <div class="panel-bar"><h2>Mission control</h2><span class="recorded">Recorded build</span></div>
+      <div class="mission-inner">
+        <div class="eyebrow">Form app</div><h2 id="mission-title">Seed Tray Planner</h2>
+        <p class="summary">Calculate how many whole trays a batch of seedlings needs.</p>
+        <ol class="steps" id="steps" aria-label="Replay stages"><li>Plan</li><li>Build</li><li>Review</li></ol>
+        <div id="stage" aria-live="polite" aria-atomic="false"><p>Loading the recorded plan…</p></div>
+        <noscript>Enable JavaScript to replay the build and use the calculator.</noscript>
+      </div>
+    </section>
+  </div>
+  <section id="calculator" class="calculator panel" aria-labelledby="calculator-title">
+    <div><div class="eyebrow">Working preview</div><h2 id="calculator-title">Try the calculator</h2><p>Enter positive whole numbers. Partial trays round up.</p></div>
+    <form id="calc-form" novalidate>
+      <label>Seedlings<input id="seedlings" name="seedlings" inputmode="decimal" type="text" value="25"></label>
+      <label>Cells per tray<input id="cells" name="cells" inputmode="decimal" type="text" value="12"></label>
+      <button class="primary" type="submit">Calculate</button>
+    </form>
+    <div class="answer"><span>Trays needed</span><output id="result" for="seedlings cells" aria-live="polite">—</output></div>
+  </section>
+</main>
+<footer class="wrap"><span>AgentVerse Studio</span><a href="https://github.com/guptavernit2-afk/AgentVerse-Studio-Public/releases/tag/local-preview-2">Build your own app locally</a></footer>
+</body></html>

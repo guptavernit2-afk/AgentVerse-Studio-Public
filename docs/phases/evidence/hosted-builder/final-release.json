@@ -1,0 +1,119 @@
+{
+  "implementation": "63f7ed82dd9d20f7104f77a351c9642bdc4d4f45",
+  "deployment": "dpl_9pRFzP8C872HK3hKTmvTBiTArDoS",
+  "site": "https://agentverse-studio-demo.vercel.app/",
+  "plan": "Vercel Hobby",
+  "hostedControlTests": 9,
+  "offlineWorkbench": {
+    "windows": {
+      "gate": "8d-offline",
+      "result": "PASS",
+      "counts": {
+        "pass": 66,
+        "fail": 0,
+        "skipped": 0
+      },
+      "finishedUtc": "2026-11-29T09:51:18.246Z"
+    },
+    "linux": {
+      "gate": "8d-offline",
+      "result": "PASS",
+      "counts": {
+        "pass": 66,
+        "fail": 0,
+        "skipped": 0
+      },
+      "finishedUtc": "2026-11-29T09:49:23.778Z"
+    }
+  },
+  "productionBuild": {
+    "url": "https://github.com/octocat/Spoon-Knife",
+    "commit": "d0dd1f61b33d64e29d8bc1372a94ef6a2fee76a9",
+    "provider": "free",
+    "plan": {
+      "title": "Change paragraph text",
+      "summary": "The paragraph text has been changed to exactly 'Welcome aboard, crew!'. The other elements and styling remain unchanged.",
+      "target": "index.html",
+      "checks": [
+        {
+          "name": "Check paragraph text",
+          "selector": "p",
+          "property": "text",
+          "expected": "Welcome aboard, crew!",
+          "actions": []
+        }
+      ]
+    },
+    "baseline": [
+      {
+        "name": "Check paragraph text",
+        "passed": false,
+        "observed": "Fork me? Fork you, @octocat!"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "results": [
+          {
+            "name": "Check paragraph text",
+            "passed": true,
+            "observed": "Welcome aboard, crew!"
+          }
+        ],
+        "kept": true
+      }
+    ],
+    "results": [
+      {
+        "name": "Check paragraph text",
+        "passed": true,
+        "observed": "Welcome aboard, crew!"
+      }
+    ],
+    "previewText": "Welcome aboard, crew!",
+    "downloadVerified": true,
+    "gitApplyVerified": true,
+    "patchSha256": "f8d1ebe01846afa61267427a2f5645f6666e6e34d4ac374ec8b4f9ba5f937190"
+  },
+  "flashcard": {
+    "repo": "https://github.com/Yang0218/hello-world",
+    "commit": "78fec883e60246d3abc3f450779c6c5e6249bb64",
+    "approvedPlan": {
+      "title": "Reversible Geography Flashcard",
+      "summary": "A simple flashcard with a question and answer, and a button to flip between them.",
+      "target": "index.html",
+      "checks": [
+        {
+          "name": "Flip card",
+          "selector": "#card",
+          "property": "text",
+          "expected": "Tokyo",
+          "actions": [
+            {
+              "type": "click",
+              "selector": "#flip",
+              "value": ""
+            }
+          ]
+        }
+      ]
+    },
+    "patchSha256": "bd1e6e2f7346af819c861e0cad5d3954d4b57019292f309421d558f4d3ee4e67",
+    "publishedHtmlSha256": "d8dbfad67c42ca77e13250da0edb7b4fa017ef52ac80f73c405cabc20ab9823b",
+    "liveChecks": [
+      "What is the capital of Japan?",
+      "Tokyo",
+      "What is the capital of Japan?",
+      "Tokyo"
+    ]
+  },
+  "publicChecks": [
+    "Signed-out build and tested patch download",
+    "Live flashcard, three flips",
+    "Direct-file entry opens the live site",
+    "Mobile width and model settings",
+    "Refused absent and altered approvals",
+    "Recorded example calculator"
+  ]
+}

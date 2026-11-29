@@ -1,0 +1,55 @@
+{
+  "url": "https://agentverse-studio-demo.vercel.app",
+  "which": "existing",
+  "head": "d0dd1f61b33d64e29d8bc1372a94ef6a2fee76a9",
+  "plan": {
+    "title": "Change paragraph text",
+    "summary": "The paragraph text has been changed to exactly 'Welcome aboard, crew!'. The other elements and styling remain unchanged.",
+    "target": "index.html",
+    "checks": [
+      {
+        "name": "Check paragraph text",
+        "selector": "p",
+        "property": "text",
+        "expected": "Welcome aboard, crew!",
+        "actions": []
+      }
+    ]
+  },
+  "build": {
+    "status": 200,
+    "verified": true,
+    "baseline": [
+      {
+        "name": "Check paragraph text",
+        "passed": false,
+        "observed": "Fork me? Fork you, @octocat!"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "results": [
+          {
+            "name": "Check paragraph text",
+            "passed": true,
+            "observed": "Welcome aboard, crew!"
+          }
+        ],
+        "kept": true
+      }
+    ],
+    "results": [
+      {
+        "name": "Check paragraph text",
+        "passed": true,
+        "observed": "Welcome aboard, crew!"
+      }
+    ]
+  },
+  "preview": "passed",
+  "patchApplies": true,
+  "gitApplyCheck": true,
+  "generatedFileSha256": "1c264848566366c36f4c75ec0d5631eae5335789b848497e2b61e14e8d615cb9",
+  "patchSha256": "f8d1ebe01846afa61267427a2f5645f6666e6e34d4ac374ec8b4f9ba5f937190"
+}

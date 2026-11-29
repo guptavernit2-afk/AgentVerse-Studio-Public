@@ -1,0 +1,39 @@
+===================================================================
+--- /dev/null
++++ b/index.html
+@@ -0,0 +1,35 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++    <meta charset="UTF-8">
++    <meta name="viewport" content="width=device-width, initial-scale=1.0">
++    <title>Reversible Geography Flashcard</title>
++    <style>
++        #card {
++            width: 200px;
++            height: 200px;
++            border: 1px solid #000;
++            display: flex;
++            justify-content: center;
++            align-items: center;
++            font-size: 24px;
++            cursor: pointer;
++        }
++    </style>
++</head>
++<body>
++    <div id="card">What is the capital of Japan?</div>
++    <button id="flip">Flip card</button>
++
++    <script>
++        document.getElementById('flip').addEventListener('click', function() {
++            const card = document.getElementById('card');
++            if (card.textContent === 'What is the capital of Japan?') {
++                card.textContent = 'Tokyo';
++            } else {
++                card.textContent = 'What is the capital of Japan?';
++            }
++        });
++    </script>
++</body>
++</html>

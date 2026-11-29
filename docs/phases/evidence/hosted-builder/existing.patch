@@ -1,0 +1,14 @@
+===================================================================
+--- a/index.html
++++ b/index.html
+@@ -12,9 +12,9 @@
+ <img src="forkit.gif" id="octocat" alt="" />
+ 
+ <!-- Feel free to change this text here -->
+ <p>
+-  Fork me? Fork you, @octocat!
++  Welcome aboard, crew!
+ </p>
+ 
+ </body>
+ </html>

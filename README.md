@@ -1,16 +1,65 @@
 # AgentVerse Studio
 
+**[Open the live builder](https://agentverse-studio-demo.vercel.app/)** · [Try the geography flashcard it built](https://agentverse-studio-demo.vercel.app/flashcard.html) · [Run the local workbench](#start-the-workbench)
+
+Give AgentVerse a public GitHub repository and describe a change. You approve the plan. The agents edit a disposable copy, test it in a browser and give you a working preview and a patch when the checks pass.
+
+## Try your first build
+
+1. Open the live builder and select **Use example repo**. It fills in a real GitHub repo and asks for a paragraph to say “Welcome aboard, crew!”. You can also paste your own repo and describe one visible change.
+2. Select **Generate plan**. Check the commit, target file and expected result. **Edit request** takes you back to your brief if a check would pass for the wrong behavior.
+3. Select **Approve plan & build**. AgentVerse checks the original page, makes an edit and tests it in Chromium. If a check fails, the agent gets one repair attempt.
+4. Open **Build review**. Try the passing preview, then open **File diff** and select **Download patch**. If a check still fails, the review shows what the browser observed.
+
+To use the patch, open a clean checkout at the commit shown in the plan. Save the downloaded patch there, check it, then apply it and review the changed files.
+
+```sh
+git apply --check agentverse.patch
+git apply agentverse.patch
+git status --short
+```
+
+## What fits the hosted builder?
+
+| | Hosted edition |
+| --- | --- |
+| Starting repo | A public GitHub repo with a small standalone HTML page and local CSS or classic JavaScript. A new repo with a committed README, license or Git ignore file also works. Set **HTML entry page** for a nested page. |
+| Change size | One target file per build. Give one concrete interaction and the text or field value you expect. Framework builds, private repos and backend services are outside this release. |
+| Cost and sign-in | The default Qwen worker uses Vercel Hobby capacity. You can build without an account or API key while quota is available. Optional OpenAI usage is billed to the key you enter under **Entry page and model settings**. |
+| What you keep | A patch against the pinned Git commit. Download it before closing the tab. Approval and preview tickets last 30 minutes. You decide whether to apply, commit or push the result. |
+
+For example, the agents turned a README-and-license starter into a geography flashcard by adding 35 lines to `index.html`. Click **Flip card** to see **Tokyo**, then click again to return to the question. [Working example](https://agentverse-studio-demo.vercel.app/flashcard.html) · [Exact patch](browser-demo/assets/flashcard.patch)
+
+## How a hosted build works
+
+```mermaid
+flowchart LR
+    repo["Public GitHub commit + request"] --> plan["Planning agent proposes a file and browser checks"]
+    plan --> review{"Approve plan?"}
+    review -->|Edit request| plan
+    review -->|Approve| edit["Check original and edit a disposable copy"]
+    edit --> test{"Chromium checks pass?"}
+    test -->|Yes| preview["Try preview and download patch"]
+    test -->|First failure| repair["Repair using observed failures"]
+    repair --> test
+    test -->|Attempts exhausted| report["Review checks and retained diff"]
+```
+
+The public site runs fresh builds. **Recorded example** replays an earlier Seed Tray Planner run. For setup, limits and trial evidence, see the [hosted product brief](docs/hosted-builder-prd.md) and [hosted verification report](docs/phases/hosted-builder-release.md).
+
+## Local workbench
+
 AgentVerse Studio is a local coding workbench for one developer. Bring a small bug or a form app idea, approve the plan, then review the exact Git commit that passed its checks. A passing form can open in preview and download as a runnable ZIP. Planning and repairs run on your CPU with a **$0 paid-API budget**.
 
 [Try a finished app](#run-a-finished-app) · [Start the workbench](#start-the-workbench) · [Follow a build](#plan-build-and-review-a-form) · [See the architecture](#architecture) · [Read the verification results](#verification)
 
-**Trying it from GitHub?** [Open the current release](https://github.com/guptavernit2-afk/AgentVerse-Studio-Public/releases/tag/local-preview-2) for the workbench and both example apps. Download the [Shelf Finder ZIP](https://raw.githubusercontent.com/guptavernit2-afk/AgentVerse-Studio-Public/local-preview-2/examples/shelf-finder.zip), extract it, and run `node server.mjs` from that folder with Node **26.13.1**. Then open [Shelf Finder on your computer](http://127.0.0.1:3000). The example needs no API key, model download or dependency installation.
+**Trying the local edition?** Download the [Shelf Finder ZIP](https://raw.githubusercontent.com/guptavernit2-afk/AgentVerse-Studio-Public/local-preview-2/examples/shelf-finder.zip), extract it, and run `node server.mjs` from that folder with Node **26.13.1**. Then open [Shelf Finder on your computer](http://127.0.0.1:3000). The example needs no API key, model download or dependency installation. [Public local release and both example downloads](https://github.com/guptavernit2-afk/AgentVerse-Studio-Public/releases/tag/local-preview-2)
 
 ![Harbor District with the Shelf Finder build status, interactive map and agent roster](docs/phases/evidence/ui-review/harbor.png)
 
 The local workbench shown here has reopened Shelf Finder. **Review build** opens its tested revision and delivery actions. [Desktop and mobile review checks](docs/phases/ui-review.md)
 
-## What you can use today
+## Local workbench workflows
 
 | Workflow | Starting point | What you get |
 | --- | --- | --- |
@@ -19,7 +68,7 @@ The local workbench shown here has reopened Shelf Finder. **Review build** opens
 | **Repair existing code** | A clean, dependency-free JavaScript repository with protected regression cases | Scoped worker changes, per-task outcomes, a combined diff and an owner-reviewed delivery flow. [Supported intake contract](docs/adr/0010-project-intake.md) |
 | **Explore a mission** | A running workbench | Harbor District and its archived mission. The sample mission walk-through is available without starting inference. [Town guide](docs/adr/0009-town.md) |
 
-The supported release is single-user and runs on loopback. The live build workflow was exercised on Windows x64. Linux x64 passed the cumulative offline suite. New ideas can fail acceptance even after repairs. [Current scope and limits](docs/phases/final-closeout.md)
+The desktop workbench runs on loopback for one developer. Its live build workflow was exercised on Windows x64. Linux x64 passed the cumulative offline suite. [Local release scope and limits](docs/phases/final-closeout.md)
 
 ## Run a finished app
 
@@ -57,7 +106,7 @@ Shelf Finder stores its records in `form.sqlite` in the directory you run it fro
 
 ### Open Harbor District
 
-To get the reviewed GitHub version, clone the `local-preview-2` tag. If you already have this version, start in the directory containing this README and `package.json`.
+To get the published local workbench, clone the `local-preview-2` tag. If you already have a checkout, start in the directory containing this README and `package.json`.
 
 ~~~powershell
 git clone --branch local-preview-2 --depth 1 https://github.com/guptavernit2-afk/AgentVerse-Studio-Public.git
@@ -214,7 +263,7 @@ The verifier runs candidate apps as a non-root user with the container network d
 | Extracted Seed Tray Planner | **24/24 API and Edge observations** across approved and independent examples. |
 | Export boundaries | Stale revisions, altered evidence and both incomplete builds were refused. |
 | Earlier blind ideas | Radio Cue Clock and Print Ticket Desk **failed acceptance** after repairs. Their retained diffs and observations are available. |
-| Release scope | The ZIP checks replayed existing **LOCAL_QWEN** output. Fresh model generation on the frozen release, Codex Gate 0B and public deployment were **NOT RUN**. |
+| Local release scope | The ZIP checks replayed existing **LOCAL_QWEN** output. Fresh model generation on that frozen local release and Codex Gate 0B were **NOT RUN**. The hosted edition has its own verification report above. |
 
 [Release closeout and exact revisions](docs/phases/final-closeout.md) · [Blind results and retained diffs](docs/phases/8f-closeout.md) · [GitHub Actions workflow](.github/workflows/offline.yml)
 
@@ -224,6 +273,7 @@ From a development checkout with dependencies installed, run `pnpm lint`, `pnpm 
 
 | Path | What belongs here |
 | --- | --- |
+| [`browser-demo/`](browser-demo/) | Live site, approval and build functions, offline worker setup and browser verification |
 | [`web/`](web/) | Harbor District, intake, review and download controls |
 | [`src/`](src/) | Runtime, Git isolation, planners, build and verification logic |
 | [`checks/`](checks/) | Protected checks, app scaffolds and fixed fixture inputs |

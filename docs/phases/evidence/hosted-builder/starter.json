@@ -1,0 +1,61 @@
+{
+  "url": "https://agentverse-studio-demo.vercel.app",
+  "which": "starter",
+  "head": "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d",
+  "plan": {
+    "title": "Interactive Counter",
+    "summary": "Create an interactive counter in index.html. A button #add labeled Add one increments visible #count from 0 by one per click. Check that clicking #add once makes #count read exactly 1.",
+    "target": "index.html",
+    "checks": [
+      {
+        "name": "Show count",
+        "selector": "#count",
+        "property": "text",
+        "expected": "1",
+        "actions": [
+          {
+            "type": "click",
+            "selector": "#add",
+            "value": ""
+          }
+        ]
+      }
+    ]
+  },
+  "build": {
+    "status": 200,
+    "verified": true,
+    "baseline": [
+      {
+        "name": "Show count",
+        "passed": false,
+        "observed": "Browser action or selector failed"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "results": [
+          {
+            "name": "Show count",
+            "passed": true,
+            "observed": "1"
+          }
+        ],
+        "kept": true
+      }
+    ],
+    "results": [
+      {
+        "name": "Show count",
+        "passed": true,
+        "observed": "1"
+      }
+    ]
+  },
+  "preview": "passed",
+  "patchApplies": true,
+  "gitApplyCheck": true,
+  "generatedFileSha256": "753635858dafd78bff2fe137dedd4dd8e093322aab35c5cecea108ab21f66bcb",
+  "patchSha256": "290ef3decd606abdce509d4937737d81d16ecf9de354ec810c316e861f57666c"
+}

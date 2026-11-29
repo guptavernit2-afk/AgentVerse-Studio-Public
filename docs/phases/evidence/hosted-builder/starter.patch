@@ -1,0 +1,31 @@
+===================================================================
+--- /dev/null
++++ b/index.html
+@@ -0,0 +1,27 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++    <meta charset="UTF-8">
++    <meta name="viewport" content="width=device-width, initial-scale=1.0">
++    <title>Interactive Counter</title>
++    <style>
++        #count {
++            font-size: 24px;
++            margin-top: 20px;
++        }
++    </style>
++</head>
++<body>
++    <h1>Interactive Counter</h1>
++    <button id="add">Add one</button>
++    <p id="count">0</p>
++
++    <script>
++        document.getElementById('add').addEventListener('click', function() {
++            const countElement = document.getElementById('count');
++            const currentCount = parseInt(countElement.textContent, 10);
++            countElement.textContent = currentCount + 1;
++        });
++    </script>
++</body>
++</html>

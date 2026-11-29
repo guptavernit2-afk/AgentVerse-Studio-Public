@@ -1,0 +1,105 @@
+{
+  "title": "Seed Tray Planner",
+  "steps": [
+    {
+      "action": "Calculate",
+      "values": [
+        "25",
+        "12"
+      ],
+      "expected": "3"
+    },
+    {
+      "action": "Calculate",
+      "values": [
+        "24",
+        "12"
+      ],
+      "expected": "2"
+    },
+    {
+      "action": "Calculate",
+      "values": [
+        "1",
+        "12"
+      ],
+      "expected": "1"
+    },
+    {
+      "action": "Calculate",
+      "values": [
+        "0",
+        "12"
+      ],
+      "expected": "Invalid counts"
+    },
+    {
+      "action": "Calculate",
+      "values": [
+        "5",
+        "0"
+      ],
+      "expected": "Invalid counts"
+    },
+    {
+      "action": "Calculate",
+      "values": [
+        "2.5",
+        "12"
+      ],
+      "expected": "Invalid counts"
+    },
+    {
+      "action": "Calculate",
+      "values": [
+        "",
+        "12"
+      ],
+      "expected": "Invalid counts"
+    }
+  ],
+  "rounds": [
+    {
+      "sha": "4acc6363bce11021f1d1953a10e491c7d369c686",
+      "api": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "browser": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "sha": "825a3b38ea1f760360f40750983e37bfca352a27",
+      "api": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "browser": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "diff": "diff --git a/server/operation.mjs b/server/operation.mjs\nindex 8b0bb60..cb03e9b 100644\n--- a/server/operation.mjs\n+++ b/server/operation.mjs\n@@ -1,4 +1,12 @@\n export function operate(action, values, store) {\n+  if (action === \"Calculate\") {\n+    const a = Number(values[0]);\n+    if (!values[0].trim() || !Number.isSafeInteger(a) || a <= 0) return \"Invalid counts\";\n+    const b = Number(values[1]);\n+    if (!values[1].trim() || !Number.isSafeInteger(b) || b <= 0) return \"Invalid counts\";\n+    values = [String(a), String(b)];\n+  }\n+\n   if (action === 'Calculate') {\n     const seedlings = parseInt(values[0], 10);\n     const cellsPerTray = parseInt(values[1], 10);\n"
+}
