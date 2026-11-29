@@ -6,6 +6,12 @@ Give AgentVerse a public GitHub repository and describe a change. You approve th
 
 ![Live AgentVerse repository builder with a GitHub URL, an example change request and the Generate plan button](docs/phases/evidence/hosted-builder/live-builder.png)
 
+## Project repositories
+
+Use **[AgentVerse-Studio-Public](https://github.com/guptavernit2-afk/AgentVerse-Studio-Public)** for the current source, releases and issues. It is the maintained public home of AgentVerse Studio.
+
+The original private development repository (`Agentverse-studio`) is archived. The separate [Agentverse-lab simulator](https://github.com/guptavernit2-afk/Agentverse-lab) is also archived and its code is available to browse.
+
 ## Try your first build
 
 1. Open the live builder and select **Use example repo**. It fills in a real GitHub repo and asks for a paragraph to say “Welcome aboard, crew!”. You can also paste your own repo and describe one visible change.
