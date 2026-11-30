@@ -1,0 +1,22 @@
+name: Hosted worker environment
+on:
+  pull_request:
+    paths:
+      - 'browser-demo/server/**'
+      - 'browser-demo/.env.example'
+      - '.github/workflows/hosted-worker-env.yml'
+permissions:
+  contents: read
+jobs:
+  template:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check the hosted worker template against its source
+        uses: guptavernit2-afk/devkit_lab@215e1b34a9ad6874f8cde63c0668aa689e16441a # v0.4.0
+        with:
+          root: browser-demo
+          scan: server
+          template-only: 'on'
